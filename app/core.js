@@ -54,6 +54,8 @@
     [/^Too many wrong PINs/, 'צופיל מאל א פאלשער קאוד. שיקט א נייעם.'],
     [/^Too many PINs were sent/, 'מען האט שוין געשיקט צופיל קאודס צו דעם נומער. ביטע ווארט 15 מינוט.'],
     [/^Too many look-ups/, 'צופיל מאל פרובירט. ביטע ווארט א פאר מינוט.'],
+    [/^We did not find a locker for this cell/, 'מיר האבן נישט געטראפן קיין לאקער אויף דעם סעלפאון נומער. ביטע רופט די שול אפיס.'],
+    [/^Locker renewals are not open/, 'מען קען נאך נישט באצאלן פאר לאקערס. ביטע רופט די שול אפיס.'],
     [/^We did not find that phone number/, 'מיר האבן נישט געטראפן דעם נומער. ביטע רעדט מיט׳ן אפיס.'],
     [/^Please enter the full 10-digit phone number|^Please enter your full 10-digit phone number/, 'ביטע לייגט אריין א גאנצן טעלעפאן נומער (10 ציפערן).'],
     [/^Please enter your own cell phone number/, 'ביטע לייגט אריין אייער אייגענעם סעלפאון נומער.'],

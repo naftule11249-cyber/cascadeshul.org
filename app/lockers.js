@@ -26,7 +26,7 @@
   var callLine = function () { return V && V.phone ? '<br><span dir="ltr">' + esc(V.phone) + '</span>' : ''; };
 
   async function load() {
-    if (!CODE) return C.closed('דער לינק איז נישט גאנץ. ביטע עפנט אים נאכאמאל פון דעם טעקסט.');
+    if (!CODE) return C.show('s-find');
     try { V = await api('view'); }
     catch (e) { return C.closed(e.message); }
     var st = V.status;
@@ -163,5 +163,55 @@
       BUSY = false; C.busy(go, false); payLabel(); go.disabled = WAY === 'card' && !V.demo && !HOSTED; err(e.message);
     }
   };
+  /* no link? find the locker by his cell: phone -> code to that cell -> his locker(s) */
+  var F = {};
+  var ferr = function (id, m) { $(id).textContent = m || ''; };
+  async function fpost(path, body) {
+    var r;
+    try { r = await fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
+    catch (e) { throw new Error('ס׳איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.'); }
+    var j = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error(C.yi(j.error) || 'ס׳איז עפעס נישט גוט געגאנגען. ביטע פרובירט נאכאמאל.');
+    return j;
+  }
+  function fgot(j) {
+    F.to = String(j.to || '').slice(-4);
+    if (j.step === 'choose') { $('fpin-to').textContent = F.to; return C.show('s-fpin'); }
+    $('fcode-to').textContent = j.via === 'call' ? 'מיר רופן יעצט אייער סעלפאון וואס ענדיגט זיך מיט ' + F.to + '. לייגט אריין דעם קאוד וואס איר הערט.' : 'מיר האבן געשיקט א קאוד צו אייער סעלפאון וואס ענדיגט זיך מיט ' + F.to + '. לייגט עס אריין דא.';
+    $('fcode').value = ''; ferr('fcode-err'); C.show('s-fcode');
+  }
+  $('fph-go').onclick = async function () {
+    var p = $('fph').value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+    if (p.length !== 10) return ferr('fph-err', 'ביטע לייגט אריין א גאנצן סעלפאון נומער (10 ציפערן).');
+    F.phone = p; ferr('fph-err'); C.busy(this, true, 'א מאמענט...');
+    try { fgot(await fpost('find', { phone: p })); } catch (e) { ferr('fph-err', e.message); }
+    C.busy(this, false, 'ווייטער');
+  };
+  $('fph').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('fph-go').click(); });
+  async function fsend(via, btn) {
+    ferr('fpin-err'); C.busy(btn, true);
+    try { fgot(await fpost('find', { phone: F.phone, via: via })); } catch (e) { ferr('fpin-err', e.message); }
+    C.busy(btn, false);
+  }
+  $('fpin-sms').onclick = function () { fsend('sms', this); };
+  $('fpin-call').onclick = function () { fsend('call', this); };
+  $('fcode').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 5); if (this.value.length === 5) $('fcode-go').click(); });
+  $('fcode-again').onclick = function () { $('fpin-to').textContent = F.to; C.show('s-fpin'); };
+  function open(c) { CODE = c; history.replaceState(history.state, '', '?c=' + c); load(); }
+  $('fcode-go').onclick = async function () {
+    var c = $('fcode').value; if (c.length !== 5) return ferr('fcode-err', 'דער קאוד האט 5 ציפערן.');
+    C.busy(this, true, 'א מאמענט...');
+    try {
+      var L = (await fpost('found', { phone: F.phone, code: c })).lockers || [];
+      if (L.length === 1) open(L[0].c);
+      else {
+        $('fpick-list').innerHTML = L.map(function (x, i) { return '<button class="btn lt" data-i="' + i + '">לאקער <bdi dir="ltr">' + esc(x.locker) + '</bdi></button>'; }).join('');
+        [].forEach.call($('fpick-list').querySelectorAll('button'), function (b) { b.onclick = function () { open(L[+b.dataset.i].c); }; });
+        C.show('s-fpick');
+      }
+    } catch (e) { ferr('fcode-err', e.message); $('fcode').value = ''; }
+    C.busy(this, false, 'ווייטער');
+  };
+
   load();
 })();

@@ -1,0 +1,62 @@
+{
+  "_help": "Edit the words and links here, then run: node _build/build.js  (status: live = opens the link, soon = shows 'בקרוב' and does not open)",
+  "address": "553 Marcy Ave · Brooklyn, NY 11206",
+  "tiles": [
+    {
+      "title": "זמנים און מנינים",
+      "en": "Zmanim & minyanim for today",
+      "icon": "clock",
+      "href": "https://minyan.cascadeshul.org/",
+      "status": "live",
+      "sms": {
+        "number": "+19298287677",
+        "show": "(929) 828-7677",
+        "line1": "שיקט א טעקסט צו",
+        "line2": "און באקומט די צייט און שטיבל פון די קומענדיגע מנין"
+      }
+    },
+    {
+      "title": "זמנים פון שערן",
+      "en": "This week's haircut times",
+      "icon": "scissors",
+      "href": "",
+      "status": "info",
+      "feed": "https://beis-horaah-hotline-5699.twil.io/sheren",
+      "feedStrip": "זמנים פון שערן",
+      "sms": {
+        "number": "+19298287677",
+        "show": "(929) 828-7677",
+        "line1": "שיקט א טעקסט ״שערן״ צו",
+        "line2": "און באקומט די זמנים פון די וואך"
+      },
+      "group": "shtiebel"
+    },
+    {
+      "title": "לאקערס",
+      "en": "Renew and pay for your locker",
+      "icon": "locker",
+      "href": "/lockers/",
+      "status": "soon"
+    },
+    {
+      "title": "באצאלן א חשבון",
+      "en": "See your balance and pay — a PIN goes to your cell",
+      "icon": "bill",
+      "href": "/pay/",
+      "status": "live"
+    },
+    {
+      "title": "געבן א נדבה",
+      "en": "Give to the shul's funds",
+      "icon": "heart",
+      "href": "/give/",
+      "status": "live"
+    }
+  ],
+  "groups": {
+    "shtiebel": {
+      "title": "",
+      "en": "More"
+    }
+  }
+}

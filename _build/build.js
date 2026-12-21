@@ -440,7 +440,33 @@ const givePage = appPage({
 });
 const lockersPage = appPage({
   title: 'לאקערס', en: 'Renew your locker', docTitle: 'Locker · Cascade Shul', js: 'lockers.js',
-  steps: `<section class="step panel" id="s-main" hidden>
+  steps: `<section class="step panel" id="s-find" hidden>
+    ${bar('לייגט אריין אייער סעלפאון', false)}
+    <p class="lead">מיר וועלן שיקן א קאוד צו אייער סעלפאון, און איר וועט זען אייער לאקער.</p>
+    <input class="in ltr" id="fph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(347) 555-0123" data-focus>
+    <p class="err" id="fph-err"></p>
+    <button class="btn" id="fph-go">ווייטער</button>
+  </section>
+  <section class="step panel" id="s-fpin" hidden>
+    ${bar('אייער לאקער')}
+    <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון וואס ענדיגט זיך מיט <b id="fpin-to"></b>.</p>
+    <button class="btn" id="fpin-sms">שיקט מיר א טעקסט</button>
+    <button class="btn lt" id="fpin-call">רופט מיך</button>
+    <p class="err" id="fpin-err"></p>
+  </section>
+  <section class="step panel" id="s-fcode" hidden>
+    ${bar('אייער לאקער')}
+    <p class="lead" id="fcode-to"></p>
+    <input class="in pin" id="fcode" inputmode="numeric" autocomplete="one-time-code" maxlength="5" placeholder="•••••" data-focus>
+    <p class="err" id="fcode-err"></p>
+    <button class="btn" id="fcode-go">ווייטער</button>
+    <button class="link" id="fcode-again" type="button">שיקט נאכאמאל</button>
+  </section>
+  <section class="step panel" id="s-fpick" hidden>
+    ${bar('קלייבט אויס דעם לאקער')}
+    <div id="fpick-list"></div>
+  </section>
+  <section class="step panel" id="s-main" hidden>
     <p class="demo" hidden>Test mode — nothing will be charged</p>
     <p class="who" id="who" dir="auto" style="text-align:center;margin:0 0 2px"></p>
     <p class="cap">אייער לאקער פון פאריגן יאר</p>
