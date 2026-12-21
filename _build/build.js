@@ -475,7 +475,7 @@ const lockersPage = appPage({
     <p class="cap">אייער לאקער פון פאריגן יאר</p>
     <div class="tags"><div class="tagb"><small>לאקער</small><b id="lk" dir="ltr"></b></div><div class="tagb"><small id="yr"></small><b id="pr" dir="ltr"></b></div></div>
     <div id="more" hidden>
-      <p class="hint" style="margin-top:0">איר האט נאך לאקערס. וועלכע ווילט איר אויך ווידער נעמען?</p>
+      <p class="hint" style="margin-top:0">איר האט נאך לאקערס. וועלכע ווילט איר אויך נאכמאל ארויס נעמען?</p>
       <div id="more-list"></div>
     </div>
     <p class="cap" id="when"></p>

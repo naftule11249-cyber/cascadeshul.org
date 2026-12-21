@@ -62,7 +62,7 @@
   function keepLabel() {
     $('more-list').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', !!ALSO[b.dataset.c]); });
     var n = alsoList().length; $('lk2').textContent = [V.locker].concat(alsoList().map(function (x) { return x.locker; })).join(', ');
-    $('keep').innerHTML = (n ? 'איך וויל זיי ווידער נעמען – באצאלן ' : 'איך וויל אים ווידער נעמען – באצאלן ') + '<small dir="ltr">' + money(lockSum()) + '</small>';
+    $('keep').innerHTML = (n ? 'איך וויל נאכמאל ארויס נעמען די לאקערס ' : 'איך וויל נאכמאל ארויס נעמען די לאקער ') + '<small dir="ltr">' + money(lockSum()) + '</small>';
   }
   /* his other open balances: optional, paid with the same card after the locker - all now, or monthly */
   var items = function () { return V.other && V.other.items ? V.other.items : []; };
