@@ -269,6 +269,37 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
 #res-ref{margin:8px 0 0;font-size:12.5px;color:var(--muted);direction:ltr}
 .lock{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;font-size:12.5px;color:var(--muted);direction:ltr}
 .lock svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.demo{margin:0 0 12px;padding:8px 10px;border-radius:10px;background:#FBF1DC;color:#8A5A10;font-size:13px;font-weight:600;text-align:center;direction:ltr}
+.tags{display:flex;justify-content:center;gap:10px;margin:14px 0 8px}
+.tagb{min-width:120px;padding:10px 16px;border-radius:13px;background:#F8F5E9;border:1px solid #E9E2C6;text-align:center}
+.tagb small{display:block;font-size:12px;color:var(--muted)}
+.tagb b{display:block;font-size:24px;margin-top:2px}
+#keep small,#go small{font-size:17px;font-weight:600;margin-inline-start:4px;display:inline;color:#E9DFB8}
+.bad{color:#9B2C1F}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.seg button{font:inherit;font-size:14.5px;font-weight:600;padding:10px 6px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--brown);cursor:pointer}
+.seg button.on{border-color:var(--brown);box-shadow:inset 0 0 0 1px var(--brown);background:#F6F1DD}
+.seg button[hidden]{display:none}
+.seg:has(button[hidden]){grid-template-columns:1fr}
+#mon-row select{margin-top:10px;font-size:16px}
+.sum2{margin:14px 0 4px;padding:10px 14px;border-radius:12px;background:#F8F5E9;border:1px solid #E9E2C6;font-size:14.5px}
+.sum2 div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.sum2 .tot{font-weight:700;font-size:16px;border-top:1px solid #E2D9B9;margin-top:6px;padding-top:7px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ways:has(.way[hidden]){grid-template-columns:1fr}
+.way{font:inherit;padding:13px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--brown);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.way b{font-size:15.5px}
+.way small{font-size:11.5px;color:var(--muted)}
+.way.on{border-color:var(--brown);box-shadow:inset 0 0 0 1px var(--brown);background:#F6F1DD}
+.hf{height:50px;border:1px solid #DCD3B4;border-radius:12px;padding:0 12px;background:#FFFEFA;display:flex;align-items:center;overflow:hidden}
+.hf iframe{width:100%!important;height:46px!important}
+.mark .w{display:none}
+#s-done.no .mark,#s-done.wait .mark{background:#F4F0E2;color:var(--muted);border-color:var(--line)}
+#s-done.no .mark .v,#s-done.wait .mark .v{display:none}
+#s-done.no .mark .x{display:block}
+#s-done.wait .mark .w{display:block}
+.xnote{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.5}
+.xnote.ok{background:#EEF4E6;color:#2F5320}.xnote.bad{background:#F8ECE8;color:#9B2C1F}
 `;
 const backBtn = `<button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button>`;
 const st = (t) => heb(t, { weight: 'medium', size: 40, cls: 'st' });
@@ -407,7 +438,62 @@ const givePage = appPage({
   ${cardStep('געבן מיט א צדקה קארטל')}
   ${resultStep}`,
 });
-for (const [dir, page] of [['pay', payPage], ['give', givePage]]) {
+const lockersPage = appPage({
+  title: 'לאקערס', en: 'Renew your locker', docTitle: 'Locker · Cascade Shul', js: 'lockers.js',
+  steps: `<section class="step panel" id="s-main" hidden>
+    <p class="demo" hidden>Test mode — nothing will be charged</p>
+    <p class="who" id="who" dir="auto" style="text-align:center;margin:0 0 2px"></p>
+    <p class="cap">אייער לאקער פון פאריגן יאר</p>
+    <div class="tags"><div class="tagb"><small>לאקער</small><b id="lk" dir="ltr"></b></div><div class="tagb"><small id="yr"></small><b id="pr" dir="ltr"></b></div></div>
+    <p class="cap" id="when"></p>
+    <button class="btn" id="keep"></button>
+    <button class="btn lt" id="nope">איך דארף עס נישט מער</button>
+    <p class="hint" style="text-align:center">דער לאקער ווערט נאר אפגעהאלטן ווען עס איז באצאלט.</p>
+  </section>
+  <section class="step panel" id="s-pay" hidden>
+    <div class="bar">${backBtn}<span class="who">לאקער <bdi dir="ltr" id="lk2"></bdi></span></div>
+    <p class="demo" hidden>Test mode — nothing will be charged</p>
+    <div id="bal" hidden>
+      <p class="hint" style="margin-top:0">אייערע אנדערע אפענע חובות — צייכנט אן וואס איר ווילט באצאלן אויך (נישט מוז).</p>
+      <div id="bal-list"></div>
+      <div id="bal-how" hidden>
+        <div class="seg"><button type="button" id="h-now" class="on">אלעס יעצט</button><button type="button" id="h-mon">חודש׳ליך</button></div>
+        <div id="mon-row" hidden><select class="in" id="months"></select><p class="cap" id="permo" style="margin-top:6px"></p></div>
+      </div>
+    </div>
+    <div class="sum2" id="sum"></div>
+    <label class="f">וויאזוי ווילט איר באצאלן?</label>
+    <div class="ways">
+      <button class="way" id="w-charity" data-w="charity" type="button"><b>צדקה קארטל</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
+      <button class="way" id="w-card" data-w="card" type="button"><b>קרעדיט קארטל</b><small dir="ltr">Credit card</small></button>
+    </div>
+    <div id="f-charity" hidden>
+      <div class="cardf">
+        <div class="n"><label class="f" for="cc-num">קארטל נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
+        <div><label class="f" for="cc-exp">גילטיג ביז</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
+        <div><label class="f" for="cc-cvv">CVV, אויב ס׳איז דא</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
+      </div>
+    </div>
+    <div id="f-card" hidden dir="ltr">
+      <label class="f">Card number</label><div class="hf" id="CrecitCardNumberId"></div>
+      <div class="cardf"><div><label class="f">Expiry</label><div class="hf" id="expDateId"></div></div><div><label class="f">CVV</label><div class="hf" id="cvvId"></div></div></div>
+    </div>
+    <p class="err" id="perr"></p>
+    <button class="btn" id="go" hidden></button>
+    <p class="hint" style="text-align:center">דער לאקער ווערט באצאלט איינמאל, אינגאנצן.</p>
+    ${lock}
+  </section>
+  <section class="step panel" id="s-done" hidden style="text-align:center">
+    <div class="mark"><svg class="v" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><svg class="w" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+    <h2 id="d-h" style="margin:0 0 8px;font-size:22px"></h2><p id="d-m" style="margin:0;font-size:15.5px;line-height:1.6"></p><p id="d-ref" class="cap" style="margin-top:8px;direction:ltr"></p>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+  </section>
+  <section class="step panel" id="s-closed" hidden>
+    <p class="lead" id="closed-msg"></p>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+  </section>`,
+});
+for (const [dir, page] of [['pay', payPage], ['give', givePage], ['lockers', lockersPage]]) {
   fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
   fs.writeFileSync(path.join(ROOT, dir, 'index.html'), page);
   console.log(dir + '/index.html', page.length, 'bytes');
