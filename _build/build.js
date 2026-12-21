@@ -372,7 +372,7 @@ const payPage = appPage({
     <button class="btn" id="ph-go">ווייטער</button>
   </section>
   <section class="step panel" id="s-pin" hidden>
-    ${bar('עפענען אייער חשבון')}
+    ${bar('אייער חשבון')}
     <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון וואס ענדיגט זיך מיט <b id="pin-to"></b>.</p>
     <button class="btn" id="pin-sms">שיקט מיר א טעקסט</button>
     <button class="btn lt" id="pin-call">רופט מיך</button>
@@ -380,7 +380,7 @@ const payPage = appPage({
     <p class="hint">אזוי קען נאר איר זען אייער חשבון.</p>
   </section>
   <section class="step panel" id="s-code" hidden>
-    ${bar('עפענען אייער חשבון')}
+    ${bar('אייער חשבון')}
     <p class="lead" id="code-to"></p>
     <input class="in pin" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="5" placeholder="•••••" data-focus>
     <p class="err" id="code-err"></p>
@@ -480,7 +480,7 @@ const lockersPage = appPage({
     <div class="bar">${backBtn}<span class="who">לאקער <bdi dir="ltr" id="lk2"></bdi></span></div>
     <p class="demo" hidden>Test mode — nothing will be charged</p>
     <div id="bal" hidden>
-      <p class="hint" style="margin-top:0">איר זענט אויך שולדיג די זאכן. אויב איר ווילט, קענט איר זיי באצאלן מיט׳ן לאקער.</p>
+      <p class="hint" style="margin-top:0">איר זענט אויך נאך שולדיג דאס. אויב איר ווילט, קענט איר עס באצאלן מיט׳ן לאקער.</p>
       <div id="bal-list"></div>
       <div id="bal-how" hidden>
         <div class="seg"><button type="button" id="h-now" class="on">אלעס היינט</button><button type="button" id="h-mon">יעדן חודש א טייל</button></div>

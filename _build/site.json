@@ -12,7 +12,7 @@
         "number": "+19298287677",
         "show": "(929) 828-7677",
         "line1": "שיקט א טעקסט צו",
-        "line2": "און באקומט די צייט און שטיבל פון די קומענדיגע מנין"
+        "line2": "און באקומט ווען און וואו ס׳איז דער נעקסטער מנין"
       }
     },
     {
@@ -40,7 +40,7 @@
     },
     {
       "title": "באצאלן א חשבון",
-      "en": "See your balance and pay — a PIN goes to your cell",
+      "en": "See your balance and pay",
       "icon": "bill",
       "href": "/pay/",
       "status": "live"
