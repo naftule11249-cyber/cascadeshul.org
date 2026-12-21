@@ -50,7 +50,8 @@
     if (st === 'declined') $('when').innerHTML += '<br><span class="bad">די לעצטע קארד איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.</span>';
     document.querySelectorAll('.demo').forEach(function (d) { d.hidden = !V.demo; });
     LINK = !V.ways.card && !!V.cardLink;
-    $('w-card').hidden = !(V.ways.card || LINK); $('w-charity').hidden = !V.ways.charity;
+    var BILLED = (V.cardWaiting || []).indexOf(V.locker) >= 0;
+    $('w-card').hidden = !(V.ways.card || LINK); $('w-charity').hidden = !V.ways.charity || BILLED;
     if (V.cardWaiting && V.cardWaiting.length) $('when').innerHTML += '<br><span>אויב איר האט שוין באצאלט מיט א קרעדיט קארד, קען עס נעמען א פאר מינוט ביז עס ווייזט זיך דא.</span>';
     drawBal();
     C.show('s-main');
@@ -120,7 +121,7 @@
 
   $('keep').onclick = function () {
     C.show('s-pay');
-    var only = V.ways.card && !V.ways.charity ? 'card' : !V.ways.card && V.ways.charity ? 'charity' : '';
+    var only = (V.cardWaiting || []).indexOf(V.locker) >= 0 && LINK ? 'card' : V.ways.card && !V.ways.charity ? 'card' : !V.ways.card && V.ways.charity ? 'charity' : '';
     if (only) pick(only);
   };
   $('nope').onclick = async function () {
