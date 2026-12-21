@@ -402,6 +402,7 @@ const payPage = appPage({
       <div id="other-wrap"><label class="f" for="other">אדער שרייבט וויפיל איר ווילט באצאלן</label>
         <div class="other"><div class="money" style="flex:1"><input class="in ltr" id="other" inputmode="decimal" autocomplete="off" placeholder="0.00"></div><button class="btn lt" id="other-go">באצאלן</button></div></div>
       <button class="btn lt" id="pay-month">צעטיילן אויף חדשים<small>א טייל היינט, און דער רעשט יעדן חודש</small></button>
+      <a class="btn lt" id="pay-cc" hidden>באצאלן מיט א קרעדיט קארד<small>עס עפנט זיך Donor Fuse</small></a>
       <p class="err" id="bal-err"></p>
     </div>
   </section>
@@ -504,6 +505,7 @@ const lockersPage = appPage({
         <div><label class="f" for="cc-cvv">CVV (אויב דא)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
       </div>
     </div>
+    <p class="hint" id="f-cardlink" hidden>מיר שיקן אייך צו Donor Fuse, דארט באצאלט איר מיט א קרעדיט קארד. דער לאקער ווערט אייערס ווען ס׳איז באצאלט.</p>
     <div id="f-card" hidden dir="ltr">
       <label class="f">Card number</label><div class="hf" id="CrecitCardNumberId"></div>
       <div class="cardf"><div><label class="f">Expiry</label><div class="hf" id="expDateId"></div></div><div><label class="f">CVV</label><div class="hf" id="cvvId"></div></div></div>

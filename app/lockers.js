@@ -5,7 +5,7 @@
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var API = (local ? 'http://localhost:8789' : 'https://shul-kiosk.cylc11206.workers.dev') + '/api/renew/';
   var CODE = new URLSearchParams(location.search).get('c') || location.hash.slice(1) || '';
-  var V = null, ALSO = {}, WAY = '', BUSY = false, HOSTED = false, PICK = {}, MODE = 'now', EXTRA = null;
+  var V = null, LINK = false, ALSO = {}, WAY = '', BUSY = false, HOSTED = false, PICK = {}, MODE = 'now', EXTRA = null;
   var money = function (n) { n = +n || 0; return '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : String(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
   var usDate = function (d) { if (!d) return ''; var p = d.split('-'); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
   var lr = function (t) { return '\u2066' + t + '\u2069'; };
@@ -49,7 +49,9 @@
     $('when').innerHTML = V.deadline ? 'באצאלט ביז <b>' + esc((V.deadlineYi || '').replace(/ \(.*\)$/, '')) + '</b><br><span dir="ltr">' + esc(usDate(V.deadline)) + '</span>' : '';
     if (st === 'declined') $('when').innerHTML += '<br><span class="bad">די לעצטע קארד איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.</span>';
     document.querySelectorAll('.demo').forEach(function (d) { d.hidden = !V.demo; });
-    $('w-card').hidden = !V.ways.card; $('w-charity').hidden = !V.ways.charity;
+    LINK = !V.ways.card && !!V.cardLink;
+    $('w-card').hidden = !(V.ways.card || LINK); $('w-charity').hidden = !V.ways.charity;
+    if (V.cardWaiting && V.cardWaiting.length) $('when').innerHTML += '<br><span>אויב איר האט שוין באצאלט מיט א קרעדיט קארד, קען עס נעמען א פאר מינוט ביז עס ווייזט זיך דא.</span>';
     drawBal();
     C.show('s-main');
   }
@@ -105,7 +107,7 @@
     if (WAY) payLabel();
   }
   function todayTotal() { var s = pickedSum(), n = +$('months').value || 0; return Math.round((lockSum() + (any() ? (MODE === 'mon' && n ? s / n : s) : 0)) * 100) / 100; }
-  function payLabel() { $('go').innerHTML = 'באצאלן <small dir="ltr">' + money(todayTotal()) + '</small>'; }
+  function payLabel() { $('go').innerHTML = (WAY === 'card' && LINK ? 'ווייטער צו באצאלן' : 'באצאלן') + ' <small dir="ltr">' + money(todayTotal()) + '</small>'; }
   $('h-now').onclick = function () { MODE = 'now'; balChanged(); };
   $('h-mon').onclick = function () { if (!monthsOk().length) return; MODE = 'mon'; balChanged(); };
   $('months').onchange = balChanged;
@@ -130,10 +132,12 @@
     if (BUSY) return;
     WAY = w; err('');
     document.querySelectorAll('.way').forEach(function (b) { b.classList.toggle('on', b.dataset.w === w); });
-    $('f-card').hidden = w !== 'card'; $('f-charity').hidden = w !== 'charity';
+    $('f-card').hidden = w !== 'card' || LINK; $('f-charity').hidden = w !== 'charity'; $('f-cardlink').hidden = !(w === 'card' && LINK);
+    $('bal').hidden = (w === 'card' && LINK) || !items().length;
+    if (w === 'card' && LINK) { PICK = {}; balChanged(); }
     $('go').hidden = false; payLabel();
-    $('go').disabled = w === 'card' && !V.demo && !HOSTED;
-    if (w === 'card') hosted();
+    $('go').disabled = w === 'card' && !LINK && !V.demo && !HOSTED;
+    if (w === 'card' && !LINK) hosted();
   }
   async function hosted() {
     if (V.demo) { ['CrecitCardNumberId', 'expDateId', 'cvvId'].forEach(function (id) { $(id).innerHTML = '<span style="color:#B9B09A;letter-spacing:.3em">• • • •</span>'; }); return; }
@@ -154,6 +158,12 @@
       if (c.number.length < 12) return err('ביטע שרייבט דעם גאנצן קארד נומער.');
       if (!c.ok) return err('ביטע שרייבט דעם Exp (MM/YY).');
       pay = { charity: { number: c.number, exp: c.exp, cvv: c.cvv } };
+    }
+    if (WAY === 'card' && LINK) {
+      BUSY = true; C.busy(go, true, 'א מאמענט...');
+      try { var k = await api('cardbill', { also: alsoList().map(function (x) { return x.c; }) }); location.href = k.link; }
+      catch (e) { err(e.message); BUSY = false; C.busy(go, false); payLabel(); }
+      return;
     }
     BUSY = true; C.busy(go, true, 'א מאמענט...');
     try {

@@ -65,6 +65,7 @@
   /* 5 - the balance, and what to pay */
   function bal(i) {
     var m = B.m = B.members[i], due = m.balance > 0.004;
+    $('pay-cc').hidden = !(due && m.payLink); if (m.payLink) $('pay-cc').href = m.payLink;
     B.sel = []; B.months = 0;
     $('bal-name').textContent = m.name;
     $('bal-amt').textContent = money(Math.max(0, m.balance));
