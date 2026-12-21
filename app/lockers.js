@@ -39,7 +39,7 @@
     $('yr').textContent = V.year;
     $('pr').textContent = money(V.price);
     $('keep').innerHTML = 'איך האלט אים – באצאלן <small dir="ltr">' + money(V.price) + '</small>';
-    $('when').innerHTML = V.deadline ? 'באצאלט ביז ' + lr(esc(usDate(V.deadline))) : '';
+    $('when').innerHTML = V.deadline ? 'באצאלט ביז <b>' + esc((V.deadlineYi || '').replace(/ \(.*\)$/, '')) + '</b><br><span dir="ltr">' + esc(usDate(V.deadline)) + '</span>' : '';
     if (st === 'declined') $('when').innerHTML += '<br><span class="bad">די לעצטע קארד איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.</span>';
     document.querySelectorAll('.demo').forEach(function (d) { d.hidden = !V.demo; });
     $('w-card').hidden = !V.ways.card; $('w-charity').hidden = !V.ways.charity;
