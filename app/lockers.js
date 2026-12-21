@@ -5,7 +5,7 @@
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var API = (local ? 'http://localhost:8789' : 'https://shul-kiosk.cylc11206.workers.dev') + '/api/renew/';
   var CODE = new URLSearchParams(location.search).get('c') || location.hash.slice(1) || '';
-  var V = null, WAY = '', BUSY = false, HOSTED = false, PICK = {}, MODE = 'now', EXTRA = null;
+  var V = null, ALSO = {}, WAY = '', BUSY = false, HOSTED = false, PICK = {}, MODE = 'now', EXTRA = null;
   var money = function (n) { n = +n || 0; return '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : String(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
   var usDate = function (d) { if (!d) return ''; var p = d.split('-'); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
   var lr = function (t) { return '\u2066' + t + '\u2069'; };
@@ -30,7 +30,10 @@
     try { V = await api('view'); }
     catch (e) { return C.closed(e.message); }
     var st = V.status;
-    if (st === 'paid') return done('ok', 'באצאלט – יישר כח!', 'לאקער <b dir="ltr">' + esc(V.locker) + '</b> איז אייערס פאר ' + esc(V.year) + '.' + extraNote(), V.ref ? 'Confirmation: ' + V.ref : '');
+    if (st === 'paid') {
+      var all = [V.locker].concat((V.mine || []).filter(function (x) { return x.status === 'paid'; }).map(function (x) { return x.locker; }));
+      return done('ok', 'באצאלט – יישר כח!', (all.length > 1 ? 'לאקערס ' : 'לאקער ') + all.map(function (l) { return '<b dir="ltr">' + esc(l) + '</b>'; }).join(', ') + (all.length > 1 ? ' זענען' : ' איז') + ' אייערס פאר ' + esc(V.year) + '.' + extraNote(), V.ref ? 'Confirmation: ' + V.ref : '');
+    }
     if (st === 'no') return done('no', 'פארשריבן', 'מיר האבן פארשריבן אז איר דארפט נישט דעם לאקער. אויב ס׳איז א טעות, ביטע רופט די שול אפיס.' + callLine());
     if (st === 'unclear') return done('wait', 'ביטע רופט די אפיס', 'מיר ווייסן נישט צי ס׳איז דורכגעגאנגען. ביטע רופט די שול אפיס איידער איר באצאלט נאכאמאל.' + callLine());
     if (st === 'released' || st === 'late') return done('no', 'די צייט איז פארביי', 'די צייט צו באצאלן פאר׳ן לאקער איז שוין פארביי. ביטע רופט די שול אפיס.' + callLine());
@@ -38,7 +41,11 @@
     $('lk').textContent = $('lk2').textContent = V.locker;
     $('yr').textContent = V.year;
     $('pr').textContent = money(V.price);
-    $('keep').innerHTML = 'איך האלט אים – באצאלן <small dir="ltr">' + money(V.price) + '</small>';
+    var more = (V.mine || []).filter(function (x) { return x.status !== 'paid'; });
+    $('more').hidden = !more.length;
+    $('more-list').innerHTML = more.map(function (x) { if (!(x.c in ALSO)) ALSO[x.c] = true; return '<button class="item" data-c="' + esc(x.c) + '"><span class="ck"></span><span class="tx"><span class="l">לאקער <bdi dir="ltr">' + esc(x.locker) + '</bdi></span></span><b>' + money(x.price) + '</b></button>'; }).join('');
+    $('more-list').querySelectorAll('button').forEach(function (b) { b.onclick = function () { if (BUSY) return; ALSO[b.dataset.c] = !ALSO[b.dataset.c]; keepLabel(); balChanged(); }; });
+    keepLabel();
     $('when').innerHTML = V.deadline ? 'באצאלט ביז <b>' + esc((V.deadlineYi || '').replace(/ \(.*\)$/, '')) + '</b><br><span dir="ltr">' + esc(usDate(V.deadline)) + '</span>' : '';
     if (st === 'declined') $('when').innerHTML += '<br><span class="bad">די לעצטע קארד איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.</span>';
     document.querySelectorAll('.demo').forEach(function (d) { d.hidden = !V.demo; });
@@ -47,6 +54,13 @@
     C.show('s-main');
   }
 
+  var alsoList = function () { return (V.mine || []).filter(function (x) { return x.status !== 'paid' && ALSO[x.c]; }); };
+  var lockSum = function () { return Math.round(alsoList().reduce(function (a, x) { return a + x.price; }, V.price) * 100) / 100; };
+  function keepLabel() {
+    $('more-list').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', !!ALSO[b.dataset.c]); });
+    var n = alsoList().length; $('lk2').textContent = [V.locker].concat(alsoList().map(function (x) { return x.locker; })).join(', ');
+    $('keep').innerHTML = (n ? 'איך האלט זיי – באצאלן ' : 'איך האלט אים – באצאלן ') + '<small dir="ltr">' + money(lockSum()) + '</small>';
+  }
   /* his other open balances: optional, paid with the same card after the locker - all now, or monthly */
   var items = function () { return V.other && V.other.items ? V.other.items : []; };
   var picked = function () { return items().filter(function (i) { return PICK[i.id]; }); };
@@ -85,12 +99,12 @@
       $('permo').textContent = money(Math.round(pickedSum() / n * 100) / 100) + ' יעדן חודש, ' + n + ' חדשים. דער ערשטער היינט.';
     }
     var s = pickedSum(), n2 = +$('months').value || 0, today = MODE === 'mon' && n2 ? Math.round(s / n2 * 100) / 100 : s;
-    $('sum').innerHTML = '<div><span>לאקער ' + lr(esc(V.locker)) + '</span><b dir="ltr">' + money(V.price) + '</b></div>'
+    $('sum').innerHTML = [{ locker: V.locker, price: V.price }].concat(alsoList()).map(function (x) { return '<div><span>לאקער ' + lr(esc(x.locker)) + '</span><b dir="ltr">' + money(x.price) + '</b></div>'; }).join('')
       + (any() ? '<div><span>וואס איר זענט נאך שולדיג' + (MODE === 'mon' ? ' (ערשטער חודש)' : '') + '</span><b dir="ltr">' + money(today) + '</b></div>' : '')
       + '<div class="tot"><span>היינט</span><b dir="ltr">' + money(todayTotal()) + '</b></div>';
     if (WAY) payLabel();
   }
-  function todayTotal() { var s = pickedSum(), n = +$('months').value || 0; return Math.round((V.price + (any() ? (MODE === 'mon' && n ? s / n : s) : 0)) * 100) / 100; }
+  function todayTotal() { var s = pickedSum(), n = +$('months').value || 0; return Math.round((lockSum() + (any() ? (MODE === 'mon' && n ? s / n : s) : 0)) * 100) / 100; }
   function payLabel() { $('go').innerHTML = 'באצאלן <small dir="ltr">' + money(todayTotal()) + '</small>'; }
   $('h-now').onclick = function () { MODE = 'now'; balChanged(); };
   $('h-mon').onclick = function () { if (!monthsOk().length) return; MODE = 'mon'; balChanged(); };
@@ -153,7 +167,7 @@
       }
       var ids = Object.keys(PICK).filter(function (k) { return PICK[k]; });
       var extra = ids.length ? { pledges: ids, months: MODE === 'mon' ? +$('months').value || 0 : 0 } : undefined;
-      var j = await api('pay', Object.assign({ method: WAY, extra: extra }, pay));
+      var j = await api('pay', Object.assign({ method: WAY, extra: extra, also: alsoList().map(function (x) { return x.c; }) }, pay));
       C.cardClear('cc');
       BUSY = false; C.busy(go, false); payLabel();
       if (j.state === 'approved') { EXTRA = j.extra || null; return load(); }
@@ -203,7 +217,8 @@
     C.busy(this, true, 'א מאמענט...');
     try {
       var L = (await fpost('found', { phone: F.phone, code: c })).lockers || [];
-      if (L.length === 1) open(L[0].c);
+      var first = L.filter(function (x) { return x.status !== 'paid' && x.status !== 'no'; })[0] || L[0];
+      if (first) open(first.c);
       else {
         $('fpick-list').innerHTML = L.map(function (x, i) { return '<button class="btn lt" data-i="' + i + '">לאקער <bdi dir="ltr">' + esc(x.locker) + '</bdi></button>'; }).join('');
         [].forEach.call($('fpick-list').querySelectorAll('button'), function (b) { b.onclick = function () { open(L[+b.dataset.i].c); }; });
