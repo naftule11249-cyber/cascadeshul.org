@@ -338,6 +338,8 @@ const resultStep = `<section class="step panel" id="s-result" hidden>
     <p class="lead" id="closed-msg"></p>
     <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
   </section>`;
+// each script gets its own content stamp, so phones never keep an old copy after a change
+const ver = f => require('crypto').createHash('md5').update(require('fs').readFileSync(require('path').join(__dirname, '..', 'app', f))).digest('hex').slice(0, 8);
 const appPage = ({ file, title, en, docTitle, steps, js, bg }) => `<!doctype html>
 <html lang="yi" dir="rtl">
 <head>
@@ -367,8 +369,8 @@ ${bg ? '<div class="stage">' : ''}${bg ? `<div class="bgv" aria-hidden="true"></
   <p><b>Cascade Shul</b> · ${esc(site.address)}</p>
   <p class="links"><a href="/">cascadeshul.org</a> · <a href="/privacy.html">Privacy policy</a></p>
 </footer>
-<script src="/app/core.js"></script>
-<script src="/app/${js}"></script>
+<script src="/app/core.js?v=${ver('core.js')}"></script>
+<script src="/app/${js}?v=${ver(js)}"></script>
 </body>
 </html>
 `;
@@ -437,6 +439,7 @@ const givePage = appPage({ bg: true,
     <div class="amts" id="amt-list"></div>
     <label class="f" for="amt-other">אדער שרייבט א סכום</label>
     <div class="money"><input class="in ltr" id="amt-other" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
+    <div id="day-wrap" hidden><label class="f" for="day">וועלכן טאג ווילט איר?</label><input class="in ltr" id="day" type="date"><p class="hint" id="day-heb" style="margin:6px 0 0"></p></div>
     <p class="err" id="amt-err"></p>
     <button class="btn" id="amt-go" disabled>ווייטער</button>
   </section>
