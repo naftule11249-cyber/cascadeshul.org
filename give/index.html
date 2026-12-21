@@ -78,6 +78,16 @@ header.sm .frame{inset:8px}
 .ptitle{height:24px;width:auto;display:block;margin:0 auto;position:relative;z-index:1}
 .pen{display:block;margin-top:6px;font-size:13px;color:var(--muted);position:relative;z-index:1;direction:ltr}
 main.app{max-width:560px;padding-top:22px}
+/* a photo of the main shul behind the tiles (his pick 2026-12-21: Desktop/ביתי פד בעזה/בילדער ביהמד, PHOTO-2024-05-24-01-36-04 (1).jpg) */
+.stage{position:relative;flex:1}
+body:has(.stage){min-height:100vh;display:flex;flex-direction:column}
+body:has(.stage) footer{margin-top:auto}
+.bgv{position:absolute;inset:0;overflow:hidden;z-index:0}
+.bgv{background:url(/img/shul-bg.jpg) 50% 40%/cover no-repeat}
+.bgv:after{content:"";position:absolute;inset:0;background:rgba(247,243,233,.38)}
+.stage main.app{position:relative;z-index:1;padding-bottom:28px}
+.stage .bk{background:rgba(255,253,246,.94)}
+
 [hidden]{display:none!important}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px 22px;box-shadow:0 1px 0 rgba(62,50,16,.03),0 10px 24px -18px rgba(62,50,16,.35)}
 .bar{display:flex;align-items:center;gap:10px;margin:0 0 14px}
@@ -197,6 +207,7 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
   <svg class="ptitle" role="img" aria-label="געבן א נדבה" viewBox="-2 -24.8 208.7 36.8" style="aspect-ratio:5.6719"><path d="M21.914 -20.957L21.914 0L16.074 0L16.074 -16.758L2.793 -16.758L2.793 -20.957L21.914 -20.957M8.711 -12.793L8.711 0L2.91 0L2.91 -10.996L8.711 -12.793M44.746 -4.199L44.746 0L26.699 0L26.699 -4.199L36.738 -4.199L36.738 -16.758L26.895 -16.758L26.895 -20.957L42.539 -20.957L42.539 -4.199L44.746 -4.199M65.996 -20.957L65.996 -16.758L63.477 -16.758L63.477 0L57.637 0L57.637 -16.758L47.637 -16.758L47.637 -20.957L65.996 -20.957M80.469 -20.957L80.469 -8.125Q80.469 0 71.953 0L71.953 0L69.023 0L69.023 -4.199L71.465 -4.199Q74.668 -4.199 74.668 -7.52L74.668 -7.52L74.668 -16.758L70.664 -16.758L70.664 -20.957L80.469 -20.957M108.75 -9.355L115.762 0L109.121 0L101.406 -10.762L99.121 0L93.359 0L96.523 -13.086L99.727 -13.086L93.848 -20.957L100.527 -20.957L107.031 -11.992L109.121 -20.957L114.805 -20.957L111.797 -9.355L108.75 -9.355M137.266 -20.957L137.266 5L131.465 5L131.465 -16.758L127.461 -16.758L127.461 -20.957L137.266 -20.957M160.117 -4.199L160.117 0L142.07 0L142.07 -4.199L152.109 -4.199L152.109 -16.758L142.266 -16.758L142.266 -20.957L157.91 -20.957L157.91 -4.199L160.117 -4.199M183.262 -20.957L183.262 -8.516Q183.262 -4.648 180.938 -2.324Q178.613 0 174.297 0L174.297 0L163.301 0L163.301 -4.199L169.531 -4.199L166.426 -6.836L163.828 -20.957L169.863 -20.957L172.461 -4.199L174.063 -4.199Q177.461 -4.199 177.461 -7.441L177.461 -7.441L177.461 -20.957L183.262 -20.957M199.766 -20.957L203.32 0L197.363 0L196.055 -8.086L195.801 -8.086L192.246 0L186.406 0L191.055 -10.273L195.762 -10.273L194.727 -16.758L189.57 -16.758L189.57 -20.957L199.766 -20.957" fill="#3E3210"/></svg>
   <span class="pen">Give to the shul's funds</span>
 </header>
+<div class="stage"><div class="bgv" aria-hidden="true"></div>
 <main class="app">
   <noscript><p class="panel">Please turn on JavaScript to use this page.</p></noscript>
   <section class="step" id="s-fund" hidden>
@@ -242,7 +253,7 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
     <p class="lead" id="closed-msg"></p>
     <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
   </section>
-</main>
+</main></div>
 <footer dir="ltr">
   <p><b>Cascade Shul</b> · 553 Marcy Ave · Brooklyn, NY 11206</p>
   <p class="links"><a href="/">cascadeshul.org</a> · <a href="/privacy.html">Privacy policy</a></p>

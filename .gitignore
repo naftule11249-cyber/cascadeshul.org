@@ -1,1 +1,3 @@
 _build/*.png
+_build/backup/*.jpg
+_build/backup/old-img/

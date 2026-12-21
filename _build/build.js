@@ -192,6 +192,16 @@ header.sm .frame{inset:8px}
 .ptitle{height:24px;width:auto;display:block;margin:0 auto;position:relative;z-index:1}
 .pen{display:block;margin-top:6px;font-size:13px;color:var(--muted);position:relative;z-index:1;direction:ltr}
 main.app{max-width:560px;padding-top:22px}
+/* a photo of the main shul behind the tiles (his pick 2026-12-21: Desktop/ביתי פד בעזה/בילדער ביהמד, PHOTO-2024-05-24-01-36-04 (1).jpg) */
+.stage{position:relative;flex:1}
+body:has(.stage){min-height:100vh;display:flex;flex-direction:column}
+body:has(.stage) footer{margin-top:auto}
+.bgv{position:absolute;inset:0;overflow:hidden;z-index:0}
+.bgv{background:url(/img/shul-bg.jpg) 50% 40%/cover no-repeat}
+.bgv:after{content:"";position:absolute;inset:0;background:rgba(247,243,233,.38)}
+.stage main.app{position:relative;z-index:1;padding-bottom:28px}
+.stage .bk{background:rgba(255,253,246,.94)}
+
 [hidden]{display:none!important}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px 22px;box-shadow:0 1px 0 rgba(62,50,16,.03),0 10px 24px -18px rgba(62,50,16,.35)}
 .bar{display:flex;align-items:center;gap:10px;margin:0 0 14px}
@@ -328,7 +338,7 @@ const resultStep = `<section class="step panel" id="s-result" hidden>
     <p class="lead" id="closed-msg"></p>
     <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
   </section>`;
-const appPage = ({ file, title, en, docTitle, steps, js }) => `<!doctype html>
+const appPage = ({ file, title, en, docTitle, steps, js, bg }) => `<!doctype html>
 <html lang="yi" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -348,10 +358,11 @@ const appPage = ({ file, title, en, docTitle, steps, js }) => `<!doctype html>
   ${heb(title, { weight: 'medium', size: 40, cls: 'ptitle' })}
   <span class="pen">${esc(en)}</span>
 </header>
+${bg ? '<div class="stage">' : ''}${bg ? `<div class="bgv" aria-hidden="true"></div>` : ''}
 <main class="app">
   <noscript><p class="panel">Please turn on JavaScript to use this page.</p></noscript>
   ${steps}
-</main>
+</main>${bg ? '</div>' : ''}
 <footer dir="ltr">
   <p><b>Cascade Shul</b> · ${esc(site.address)}</p>
   <p class="links"><a href="/">cascadeshul.org</a> · <a href="/privacy.html">Privacy policy</a></p>
@@ -415,7 +426,7 @@ const payPage = appPage({
   ${cardStep('באצאלן מיט א צדקה קארד')}
   ${resultStep}`,
 });
-const givePage = appPage({
+const givePage = appPage({ bg: true,
   title: 'געבן א נדבה', en: "Give to the shul's funds", docTitle: 'Give · Cascade Shul', js: 'give.js',
   steps: `<section class="step" id="s-fund" hidden>
     <div class="bar">${backBtn}</div>

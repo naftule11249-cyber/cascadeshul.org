@@ -78,6 +78,16 @@ header.sm .frame{inset:8px}
 .ptitle{height:24px;width:auto;display:block;margin:0 auto;position:relative;z-index:1}
 .pen{display:block;margin-top:6px;font-size:13px;color:var(--muted);position:relative;z-index:1;direction:ltr}
 main.app{max-width:560px;padding-top:22px}
+/* a photo of the main shul behind the tiles (his pick 2026-12-21: Desktop/ביתי פד בעזה/בילדער ביהמד, PHOTO-2024-05-24-01-36-04 (1).jpg) */
+.stage{position:relative;flex:1}
+body:has(.stage){min-height:100vh;display:flex;flex-direction:column}
+body:has(.stage) footer{margin-top:auto}
+.bgv{position:absolute;inset:0;overflow:hidden;z-index:0}
+.bgv{background:url(/img/shul-bg.jpg) 50% 40%/cover no-repeat}
+.bgv:after{content:"";position:absolute;inset:0;background:rgba(247,243,233,.38)}
+.stage main.app{position:relative;z-index:1;padding-bottom:28px}
+.stage .bk{background:rgba(255,253,246,.94)}
+
 [hidden]{display:none!important}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px 22px;box-shadow:0 1px 0 rgba(62,50,16,.03),0 10px 24px -18px rgba(62,50,16,.35)}
 .bar{display:flex;align-items:center;gap:10px;margin:0 0 14px}
@@ -197,6 +207,7 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
   <svg class="ptitle" role="img" aria-label="לאקערס" viewBox="-2 -24.8 142.6 36.8" style="aspect-ratio:3.8738"><path d="M23.477 -20.957L23.477 -8.516Q23.477 -4.609 21.309 -2.363L21.309 -2.363Q19.004 0 14.766 0L14.766 0L10.996 0Q6.758 0 5 -1.875L5 -1.875Q3.438 -3.555 3.438 -7.52L3.438 -7.52L3.438 -14.434L5.996 -16.758L2.598 -16.758L2.598 -20.957L23.477 -20.957M17.676 -7.637L17.676 -7.637L17.676 -16.758L9.238 -16.758L9.238 -7.031Q9.238 -5.527 9.814 -4.863Q10.391 -4.199 12.031 -4.199L12.031 -4.199L14.316 -4.199Q17.676 -4.199 17.676 -7.637M43.223 -20.957L43.223 0L37.422 0L37.422 -16.758L27.383 -16.758L27.383 -20.957L43.223 -20.957M67.793 -20.957L67.793 -8.516Q67.793 -4.648 65.469 -2.324Q63.145 0 58.828 0L58.828 0L47.832 0L47.832 -4.199L54.063 -4.199L50.957 -6.836L48.359 -20.957L54.395 -20.957L56.992 -4.199L58.594 -4.199Q61.992 -4.199 61.992 -7.441L61.992 -7.441L61.992 -20.957L67.793 -20.957M92.012 -20.957L92.012 -9.316Q92.012 0 82.656 0L82.656 0L79.141 0L79.141 5L73.34 5L73.34 -10.918L79.141 -12.715L79.141 -4.004L81.445 -4.004Q83.965 -4.004 85.068 -5.166Q86.172 -6.328 86.172 -9.004L86.172 -9.004L86.172 -16.758L72.734 -16.758L72.734 -20.957L92.012 -20.957M110.313 -9.355L117.324 0L110.684 0L102.969 -10.762L100.684 0L94.922 0L98.086 -13.086L101.289 -13.086L95.41 -20.957L102.09 -20.957L108.594 -11.992L110.684 -20.957L116.367 -20.957L113.359 -9.355L110.313 -9.355M136.777 -20.957L136.777 -8.125Q136.777 0 128.203 0L128.203 0L122.656 0L122.656 -4.199L127.012 -4.199Q129.375 -4.199 130.254 -5.234L130.254 -5.234Q130.977 -6.074 130.977 -8.008L130.977 -8.008L130.977 -16.758L119.648 -16.758L119.648 -25.957L125.449 -25.957L125.449 -20.957L136.777 -20.957" fill="#3E3210"/></svg>
   <span class="pen">Renew your locker</span>
 </header>
+
 <main class="app">
   <noscript><p class="panel">Please turn on JavaScript to use this page.</p></noscript>
   <section class="step panel" id="s-find" hidden>

@@ -78,6 +78,16 @@ header.sm .frame{inset:8px}
 .ptitle{height:24px;width:auto;display:block;margin:0 auto;position:relative;z-index:1}
 .pen{display:block;margin-top:6px;font-size:13px;color:var(--muted);position:relative;z-index:1;direction:ltr}
 main.app{max-width:560px;padding-top:22px}
+/* a photo of the main shul behind the tiles (his pick 2026-12-21: Desktop/ביתי פד בעזה/בילדער ביהמד, PHOTO-2024-05-24-01-36-04 (1).jpg) */
+.stage{position:relative;flex:1}
+body:has(.stage){min-height:100vh;display:flex;flex-direction:column}
+body:has(.stage) footer{margin-top:auto}
+.bgv{position:absolute;inset:0;overflow:hidden;z-index:0}
+.bgv{background:url(/img/shul-bg.jpg) 50% 40%/cover no-repeat}
+.bgv:after{content:"";position:absolute;inset:0;background:rgba(247,243,233,.38)}
+.stage main.app{position:relative;z-index:1;padding-bottom:28px}
+.stage .bk{background:rgba(255,253,246,.94)}
+
 [hidden]{display:none!important}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px 22px;box-shadow:0 1px 0 rgba(62,50,16,.03),0 10px 24px -18px rgba(62,50,16,.35)}
 .bar{display:flex;align-items:center;gap:10px;margin:0 0 14px}
@@ -197,6 +207,7 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
   <svg class="ptitle" role="img" aria-label="באצאלן א חשבון" viewBox="-2 -24.8 281.4 36.8" style="aspect-ratio:7.6463"><path d="M11.387 -20.957L11.387 5L5.586 5L5.586 -16.758L1.582 -16.758L1.582 -20.957L11.387 -20.957M25.742 -20.957L25.742 0L19.941 0L19.941 -16.758L15.781 -16.758L15.781 -20.957L25.742 -20.957M48.594 -4.199L48.594 0L30.547 0L30.547 -4.199L40.586 -4.199L40.586 -16.758L30.742 -16.758L30.742 -20.957L46.387 -20.957L46.387 -4.199L48.594 -4.199M79.238 -20.957L79.238 -8.516Q79.238 -4.648 76.719 -2.324Q74.199 0 69.531 0L69.531 0L60.117 0Q55.879 0 54.043 -1.953L54.043 -1.953Q52.363 -3.77 52.363 -7.715L52.363 -7.715L52.363 -20.957L58.164 -20.957L58.164 -7.246Q58.164 -4.199 61.172 -4.199L61.172 -4.199L65.879 -4.199L62.93 -6.875L62.93 -20.957L68.516 -20.957L68.516 -4.199L69.277 -4.199Q73.438 -4.199 73.438 -8.242L73.438 -8.242L73.438 -20.957L79.238 -20.957M105.313 -20.957L105.313 0L99.512 0L99.512 -16.758L90.996 -16.758L90.996 0L85.195 0L85.195 -14.316L87.871 -16.758L84.238 -16.758L84.238 -20.957L105.313 -20.957M133.613 -9.355L140.625 0L133.984 0L126.27 -10.762L123.984 0L118.223 0L121.387 -13.086L124.59 -13.086L118.711 -20.957L125.391 -20.957L131.895 -11.992L133.984 -20.957L139.668 -20.957L136.66 -9.355L133.613 -9.355M162.129 -20.957L162.129 5L156.328 5L156.328 -16.758L152.324 -16.758L152.324 -20.957L162.129 -20.957M183.867 -20.957L183.867 -8.125Q183.867 0 175.293 0L175.293 0L169.746 0L169.746 -4.199L174.102 -4.199Q176.465 -4.199 177.344 -5.234L177.344 -5.234Q178.066 -6.074 178.066 -8.008L178.066 -8.008L178.066 -16.758L166.738 -16.758L166.738 -25.957L172.539 -25.957L172.539 -20.957L183.867 -20.957M201.543 -9.355L208.555 0L201.914 0L194.199 -10.762L191.914 0L186.152 0L189.316 -13.086L192.52 -13.086L186.641 -20.957L193.32 -20.957L199.824 -11.992L201.914 -20.957L207.598 -20.957L204.59 -9.355L201.543 -9.355M225.059 -20.957L230.898 -20.957L228.34 -9.199L224.824 -9.199L229.941 -2.168L229.941 0L211.191 0L211.191 -4.199L222.109 -4.199L209.863 -20.957L216.777 -20.957L223.223 -11.602L225.059 -20.957M248.418 -9.355L255.43 0L248.789 0L241.074 -10.762L238.789 0L233.027 0L236.191 -13.086L239.395 -13.086L233.516 -20.957L240.195 -20.957L246.699 -11.992L248.789 -20.957L254.473 -20.957L251.465 -9.355L248.418 -9.355M275.996 -4.199L275.996 0L257.949 0L257.949 -4.199L267.988 -4.199L267.988 -16.758L258.145 -16.758L258.145 -20.957L273.789 -20.957L273.789 -4.199L275.996 -4.199" fill="#3E3210"/></svg>
   <span class="pen">See your balance and pay</span>
 </header>
+
 <main class="app">
   <noscript><p class="panel">Please turn on JavaScript to use this page.</p></noscript>
   <section class="step panel" id="s-phone" hidden>
