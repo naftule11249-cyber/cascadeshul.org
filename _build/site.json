@@ -40,16 +40,9 @@
     },
     {
       "title": "באצאלן א חשבון",
-      "en": "See your balance and pay your bill",
+      "en": "See your balance and pay — a PIN goes to your cell",
       "icon": "bill",
-      "href": "",
-      "status": "soon"
-    },
-    {
-      "title": "שמחה זאל",
-      "en": "Pay for a simcha hall booking",
-      "icon": "cup",
-      "href": "https://donate.donorfuse.com/Simchahall",
+      "href": "https://shul-kiosk.cylc11206.workers.dev/pay",
       "status": "live"
     }
   ],
