@@ -180,3 +180,235 @@ if(t){el.textContent=t;el.hidden=false}}).catch(function(){})});
 `;
 fs.writeFileSync(path.join(ROOT, 'index.html'), html);
 console.log('index.html', html.length, 'bytes');
+
+/* ------------------------------------------------------------------ /pay and /give: the shul's own pages for paying and giving.
+   Same look as the home page; the shul kiosk system only does the charging behind the scenes (app/core.js). */
+const BASE_CSS = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+const APP_CSS = `
+header.sm{padding:16px 20px 22px}
+header.sm .frame{inset:8px}
+.home{display:inline-block;position:relative;z-index:1}
+.logo-sm{display:block;height:92px;width:auto;margin:6px auto 10px}
+.ptitle{height:24px;width:auto;display:block;margin:0 auto;position:relative;z-index:1}
+.pen{display:block;margin-top:6px;font-size:13px;color:var(--muted);position:relative;z-index:1;direction:ltr}
+main.app{max-width:560px;padding-top:22px}
+[hidden]{display:none!important}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px 22px;box-shadow:0 1px 0 rgba(62,50,16,.03),0 10px 24px -18px rgba(62,50,16,.35)}
+.bar{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.bk{flex:none;display:inline-flex;align-items:center;gap:4px;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 10px;color:var(--muted);font:inherit;font-size:13.5px;cursor:pointer}
+.bk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:scaleX(-1)}
+.bk:hover{border-color:var(--gold);color:var(--brown)}
+.st{height:21px;width:auto;display:block}
+.who{font-weight:600;font-size:16px;color:var(--brown)}
+p.lead{margin:0 0 14px;font-size:15.5px;color:var(--brown)}
+p.hint,.hint{margin:12px 0 8px;font-size:13.5px;color:var(--muted)}
+label.f{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 6px}
+input.in{width:100%;font:inherit;font-size:19px;padding:13px 14px;border:1px solid #DCD3B4;border-radius:12px;background:#FFFEFA;color:var(--brown);outline:none}
+input.in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(154,132,36,.15)}
+input.ltr{direction:ltr;text-align:left;letter-spacing:.03em}
+input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
+.btn{display:block;width:100%;margin-top:16px;font:inherit;font-size:17px;font-weight:600;padding:15px 16px;border-radius:13px;border:1px solid var(--brown);background:var(--brown);color:#FBF7EA;cursor:pointer}
+.btn:hover{background:#2F260B}
+.btn:disabled{background:#CFC7AE;border-color:#CFC7AE;color:#F7F3E6;cursor:default}
+.btn.busy{opacity:.75}
+.btn.lt{background:var(--card);color:var(--brown);border-color:#DCD3B4;font-weight:600}
+.btn.lt:hover{border-color:var(--gold);background:#FBF8EE}
+.btn small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
+#pay-full small{color:#E9DFB8;font-size:15px;font-weight:600}
+.link{display:block;margin:14px auto 0;background:none;border:0;color:var(--gold);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.err{min-height:0;margin:10px 0 0;color:#9B2C1F;font-size:14px}
+.err:empty{display:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:10px;padding:15px 16px;font:inherit;font-size:16px;color:var(--brown);background:var(--card);border:1px solid var(--line);border-radius:13px;cursor:pointer;text-align:right}
+.row:hover{border-color:var(--gold)}
+.row b{direction:ltr;white-space:nowrap}
+.big{display:flex;align-items:baseline;justify-content:center;gap:3px;direction:ltr;margin:6px 0 4px;color:var(--brown)}
+.big small{font-size:20px;color:var(--gold);font-weight:600}
+.big span{font-size:40px;font-weight:700;letter-spacing:-.01em}
+.cap{text-align:center;font-size:13px;color:var(--muted);margin:0}
+.item{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:12px 14px;font:inherit;color:var(--brown);background:#FBF9F1;border:1px solid var(--line);border-radius:12px;text-align:right;cursor:pointer}
+.item.still{cursor:default}
+.item .ck{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid #CFC39A;background:#fff;display:grid;place-items:center}
+.item.on{border-color:var(--gold);background:#F6F1DD}
+.item.on .ck{background:var(--gold);border-color:var(--gold)}
+.item.on .ck:after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.item .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.item .l{font-weight:600;font-size:15px}
+.item .d{font-size:12.5px;color:var(--muted)}
+.item b{direction:ltr;white-space:nowrap;font-size:15px}
+.other{display:flex;gap:8px;margin-top:10px}
+.other input{flex:1}
+.other .btn{width:auto;margin:0;padding:0 18px;font-size:15px}
+.amts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.amt{font:inherit;padding:14px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--brown);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.amt b{font-size:19px;direction:ltr}
+.amt span{font-size:12.5px;color:var(--gold);font-weight:600}
+.amt.named{grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;background:#FBF8EC;border-color:#E4DCB8}
+.amt:hover{border-color:var(--gold)}
+.amt.on{border-color:var(--brown);box-shadow:inset 0 0 0 1px var(--brown);background:#F6F1DD}
+.money{position:relative}
+.money:before{content:"$";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:19px;font-weight:600}
+.money input{padding-left:30px}
+.cardf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cardf .n{grid-column:1/-1}
+.cards{margin:2px 0 0;font-size:12.5px;color:var(--muted);direction:ltr;text-align:right}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin-bottom:6px;border-radius:12px;background:#F8F5E9;border:1px solid #E9E2C6}
+.sum span{font-size:14.5px;font-weight:600}
+.sum b{direction:ltr;font-size:20px}
+.tile{width:100%;font:inherit;text-align:right;cursor:pointer;margin-top:10px}
+#fund-list{gap:0}#fund-list .tile{min-height:68px;padding:12px 16px}
+.tile:hover{border-color:#D3C690}
+.fn{font-weight:600;font-size:17px}
+.fs{font-size:13px;color:var(--muted)}
+#s-result{text-align:center}
+.mark{width:64px;height:64px;border-radius:50%;margin:6px auto 12px;display:grid;place-items:center;background:#EEF4E6;color:#3F6B2A;border:1px solid #D3E3C3}
+.mark svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bad .mark{background:#F8ECE8;color:#9B2C1F;border-color:#EBCFC6}
+.mark .x{display:none}.bad .mark .v{display:none}.bad .mark .x{display:block}
+#res-h{margin:0 0 8px;font-size:22px;color:var(--brown)}
+#res-m{margin:0;font-size:15.5px;line-height:1.6}
+#res-ref{margin:8px 0 0;font-size:12.5px;color:var(--muted);direction:ltr}
+.lock{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;font-size:12.5px;color:var(--muted);direction:ltr}
+.lock svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+`;
+const backBtn = `<button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button>`;
+const st = (t) => heb(t, { weight: 'medium', size: 40, cls: 'st' });
+const bar = (t, back = true) => `<div class="bar">${back ? backBtn : ''}${st(t)}</div>`;
+const lock = `<p class="lock"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Secure · the card is not saved</p>`;
+const cardStep = (title) => `<section class="step panel" id="s-card" hidden>
+    ${bar(title)}
+    <div class="sum"><span id="cc-what" dir="auto"></span><b>$<span id="cc-amt"></span></b></div>
+    <div class="cardf">
+      <div class="n"><label class="f" for="cc-num">צדקה קארטל נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" data-focus></div>
+      <div><label class="f" for="cc-exp">גילטיג ביז</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
+      <div><label class="f" for="cc-cvv">CVV, אויב ס׳איז דא</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
+    </div>
+    <p class="cards">OJC · Matbia · Pledger · Donors Fund</p>
+    <p class="err" id="cc-err"></p>
+    <button class="btn" id="cc-go" disabled></button>
+    ${lock}
+  </section>`;
+const resultStep = `<section class="step panel" id="s-result" hidden>
+    <div class="mark"><svg class="v" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <h2 id="res-h"></h2><p id="res-m"></p><p id="res-ref"></p>
+    <button class="btn" id="res-again" hidden>פרובירט נאכאמאל</button>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+  </section>
+  <section class="step panel" id="s-closed" hidden>
+    <p class="lead" id="closed-msg"></p>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+  </section>`;
+const appPage = ({ file, title, en, docTitle, steps, js }) => `<!doctype html>
+<html lang="yi" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(docTitle)}</title>
+<meta name="theme-color" content="#3E3210">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/img/icon.png">
+<style>${BASE_CSS}${APP_CSS}</style>
+</head>
+<body>
+<div class="top"></div>
+<header class="sm">
+  <div class="frame"></div>
+  ${heb('בס״ד', { weight: 'regular', size: 40, fill: BROWN, cls: 'bsd' })}
+  <a class="home" href="/" aria-label="Cascade Shul home"><img class="logo-sm" src="/img/shul-logo.webp" alt="Cascade Shul" width="848" height="900"></a>
+  ${heb(title, { weight: 'medium', size: 40, cls: 'ptitle' })}
+  <span class="pen">${esc(en)}</span>
+</header>
+<main class="app">
+  <noscript><p class="panel">Please turn on JavaScript to use this page.</p></noscript>
+  ${steps}
+</main>
+<footer dir="ltr">
+  <p><b>Cascade Shul</b> · ${esc(site.address)}</p>
+  <p class="links"><a href="/">cascadeshul.org</a> · <a href="/privacy.html">Privacy policy</a></p>
+</footer>
+<script src="/app/core.js"></script>
+<script src="/app/${js}"></script>
+</body>
+</html>
+`;
+
+const payPage = appPage({
+  title: 'באצאלן א חשבון', en: 'See your balance and pay', docTitle: 'Pay my bill · Cascade Shul', js: 'pay.js',
+  steps: `<section class="step panel" id="s-phone" hidden>
+    ${bar('לייגט אריין אייער טעלעפאן', false)}
+    <p class="lead">דער נומער וואס די שול האט ביי זיך. מיר שיקן א PIN צו אייער סעל.</p>
+    <input class="in ltr" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123" data-focus>
+    <p class="err" id="ph-err"></p>
+    <button class="btn" id="ph-go">ווייטער</button>
+  </section>
+  <section class="step panel" id="s-pin" hidden>
+    ${bar('עפענען אייער חשבון')}
+    <p class="lead">כדי צו עפענען אייער חשבון שיקן מיר א PIN צום סעל נומער ביי די שול, וואס ענדיגט זיך מיט <b id="pin-to"></b>.</p>
+    <button class="btn" id="pin-sms">טעקסט מיר דעם PIN</button>
+    <button class="btn lt" id="pin-call">רופט מיר מיט׳ן PIN</button>
+    <p class="err" id="pin-err"></p>
+    <p class="hint">נאר ווער עס האלט דעם סעל וואס די שול האט ביי זיך קען עפענען דעם חשבון.</p>
+  </section>
+  <section class="step panel" id="s-code" hidden>
+    ${bar('עפענען אייער חשבון')}
+    <p class="lead" id="code-to"></p>
+    <input class="in pin" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="5" placeholder="•••••" data-focus>
+    <p class="err" id="code-err"></p>
+    <button class="btn" id="code-go">עפענען</button>
+    <button class="link" id="code-again" type="button">שיקט א נייעם PIN</button>
+  </section>
+  <section class="step panel" id="s-pick" hidden>
+    ${bar('קלייבט אויס דעם חשבון')}
+    <div id="pick-list"></div>
+  </section>
+  <section class="step panel" id="s-bal" hidden>
+    ${bar('אייער באלאנס')}
+    <p class="who" id="bal-name" dir="auto" style="text-align:center;margin:0"></p>
+    <div class="big"><small>$</small><span id="bal-amt"></span></div>
+    <p class="lead" id="bal-none" style="text-align:center" hidden>איר האט נישט קיין אפענעם באלאנס. א יישר כח!</p>
+    <div id="bal-pay">
+      <div id="bal-items"></div>
+      <button class="btn" id="pay-full"></button>
+      <div id="other-wrap"><label class="f" for="other">אדער באצאלט אן אנדער סכום</label>
+        <div class="other"><div class="money" style="flex:1"><input class="in ltr" id="other" inputmode="decimal" autocomplete="off" placeholder="0.00"></div><button class="btn lt" id="other-go">באצאלן</button></div></div>
+      <button class="btn lt" id="pay-month">באצאלן חודש׳ליך<small>די ערשטע צאלונג היינט, דערנאך איינמאל א חודש</small></button>
+      <p class="err" id="bal-err"></p>
+    </div>
+  </section>
+  <section class="step panel" id="s-plan" hidden>
+    ${bar('חודש׳ליכע צאלונגען')}
+    <p class="cap">סך הכל</p><div class="big"><small>$</small><span id="plan-amt"></span></div>
+    <div id="plan-list"></div>
+    <p class="hint">די ערשטע צאלונג ווערט געטשארדזשט היינט, דערנאך איינמאל א חודש, אויף די זעלבע קארטל.</p>
+  </section>
+  ${cardStep('באצאלן מיט א צדקה קארטל')}
+  ${resultStep}`,
+});
+const givePage = appPage({
+  title: 'געבן א נדבה', en: "Give to the shul's funds", docTitle: 'Give · Cascade Shul', js: 'give.js',
+  steps: `<section class="step" id="s-fund" hidden>
+    <div id="fund-list" class="grid"></div>
+  </section>
+  <section class="step panel" id="s-amount" hidden>
+    <div class="bar">${backBtn}<span class="who" id="amt-fund" dir="auto"></span></div>
+    <div class="amts" id="amt-list"></div>
+    <label class="f" for="amt-other">אדער אן אנדער סכום</label>
+    <div class="money"><input class="in ltr" id="amt-other" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
+    <p class="err" id="amt-err"></p>
+    <button class="btn" id="amt-go" disabled>ווייטער</button>
+  </section>
+  <section class="step panel" id="s-who" hidden>
+    ${bar('אייערע פרטים')}
+    <p class="lead">פאר די קבלה.</p>
+    <label class="f" for="who-name">נאמען</label><input class="in" id="who-name" autocomplete="name" dir="auto" data-focus>
+    <label class="f" for="who-phone">טעלעפאן</label><input class="in ltr" id="who-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123">
+    <p class="err" id="who-err"></p>
+    <button class="btn" id="who-go">ווייטער צום באצאלן</button>
+  </section>
+  ${cardStep('געבן מיט א צדקה קארטל')}
+  ${resultStep}`,
+});
+for (const [dir, page] of [['pay', payPage], ['give', givePage]]) {
+  fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, dir, 'index.html'), page);
+  console.log(dir + '/index.html', page.length, 'bytes');
+}

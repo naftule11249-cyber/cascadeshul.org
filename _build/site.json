@@ -42,14 +42,14 @@
       "title": "באצאלן א חשבון",
       "en": "See your balance and pay — a PIN goes to your cell",
       "icon": "bill",
-      "href": "https://shul-kiosk.cylc11206.workers.dev/pay",
+      "href": "/pay/",
       "status": "live"
     },
     {
       "title": "געבן א נדבה",
-      "en": "Give to the shul's campaign and funds",
+      "en": "Give to the shul's funds",
       "icon": "heart",
-      "href": "https://shul-kiosk.cylc11206.workers.dev/give",
+      "href": "/give/",
       "status": "live"
     }
   ],

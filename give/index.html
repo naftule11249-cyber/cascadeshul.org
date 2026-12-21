@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="yi" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Give · Cascade Shul</title>
+<meta name="theme-color" content="#3E3210">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/img/icon.png">
+<style>
+:root{--brown:#3E3210;--gold:#9A8424;--gold-l:#D9C77A;--cream:#F6F2E7;--paper:#FCFAF3;--card:#FFFEFA;--line:#E6DFC8;--muted:#766C52}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--brown);font:15px/1.45 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.top{height:6px;background:var(--brown);border-bottom:2px solid var(--gold)}
+header{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#FFFFFC 0%,var(--paper) 55%,#F1EBD9 100%);border-bottom:1px solid var(--line);text-align:center;padding:22px 20px 40px}
+header .frame{position:absolute;inset:12px;border:1px solid rgba(154,132,36,.5);border-radius:2px;pointer-events:none}
+header .frame:after{content:"";position:absolute;inset:4px;border:1px solid rgba(62,50,16,.16)}
+.bsd{position:absolute;top:22px;right:26px;width:auto;height:14px}
+.badge{width:min(68vw,290px);height:auto;display:block;margin:30px auto 14px;position:relative;z-index:1}
+.sub{height:17px;width:auto;display:block;margin:0 auto;position:relative;z-index:1}
+.date{margin:4px 0 0;font-size:13.5px;color:var(--muted);letter-spacing:.02em;position:relative;z-index:1}
+.date b{font-weight:600;color:var(--brown)}
+.bld{display:block;width:min(100%,600px);height:auto;margin:16px auto 0;opacity:.16;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+main{max-width:820px;margin:0 auto;padding:6px 18px 40px}
+.div{display:flex;align-items:center;gap:14px;margin:26px auto 24px;max-width:520px;position:relative;z-index:2}
+.div:before,.div:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.div:after{background:linear-gradient(270deg,transparent,var(--gold))}
+.dia{width:9px;height:9px;transform:rotate(45deg);background:var(--gold);flex:none}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr;gap:14px}}
+
+.tile{display:flex;align-items:center;gap:14px;min-height:84px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;box-shadow:0 1px 0 rgba(62,50,16,.03),0 10px 24px -18px rgba(62,50,16,.35);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.tile:hover{transform:translateY(-2px);border-color:#D3C690;box-shadow:0 1px 0 rgba(62,50,16,.04),0 16px 30px -18px rgba(62,50,16,.45)}
+a.tile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ibox{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:#F3EFDC;color:var(--gold);border:1px solid #E4DCB8}
+.ic{width:26px;height:26px}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.tt{height:22px;width:auto;max-width:100%}
+.tt.lat{height:19px}
+.en{direction:ltr;text-align:right;font-size:13px;color:var(--muted);align-self:stretch}
+.arr{flex:none;width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 0 rgba(62,50,16,.03),0 10px 24px -18px rgba(62,50,16,.35);display:flex;flex-direction:column}
+.card>.tile{border:0;box-shadow:none;background:none;border-radius:16px}
+.card>a.tile:hover{transform:none;box-shadow:none}
+.sms{display:grid;grid-template-columns:48px 1fr;align-items:center;column-gap:14px;row-gap:8px;margin:0 18px;padding:13px 0 15px;border-top:1px dashed #DCD3B4;text-decoration:none;color:inherit}
+.smsicon{grid-row:1;display:grid;place-items:center;color:var(--gold)}
+.smsicon .ic{width:22px;height:22px}
+.s1{height:17px;width:auto;justify-self:start}
+.r1{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;min-width:0}
+.s2{grid-column:2;height:13px;width:auto;max-width:100%;justify-self:start}
+.num{font-weight:700;font-size:15.5px;color:var(--brown);letter-spacing:.01em;background:#F3EFDC;border:1px solid #E4DCB8;border-radius:10px;padding:6px 10px;white-space:nowrap}
+.sms:hover .num{border-color:var(--gold)}
+.feed{margin:0 18px 4px;padding:12px 14px;background:#F8F5E9;border:1px solid #E9E2C6;border-radius:12px;font-size:15.5px;line-height:1.55;color:var(--brown);font-weight:600;white-space:pre-line}
+.grp{margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.ghead{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px}
+.cork{height:38px;width:auto}
+.gtxt{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.gt{height:20px;width:auto}
+.gen{direction:ltr;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.grp .grid:has(> :only-child){grid-template-columns:1fr;max-width:400px;margin:0 auto}
+.tile.off{background:#FAF8F1;box-shadow:none}
+.tile.off .ibox{background:#F1EEE4;color:#B3AA88;border-color:#E6E0CC}
+.tile.off .tt{opacity:.55}
+.soon{flex:none;padding:5px 10px;border-radius:999px;background:#F3EFDC;border:1px solid #E4DCB8;line-height:0}
+.soon-he{height:13px;width:auto}
+footer{background:var(--brown);color:#E9E2C9;font-size:13px;text-align:center;padding:26px 20px 30px;border-top:2px solid var(--gold)}
+footer p{margin:4px 0}
+footer .links{margin-top:12px}
+footer a{color:var(--gold-l);text-decoration:none;margin:0 8px}
+footer a:hover{text-decoration:underline}
+footer .about{max-width:560px;margin:12px auto 0;color:#BDB28C;font-size:12px}
+
+header.sm{padding:16px 20px 22px}
+header.sm .frame{inset:8px}
+.home{display:inline-block;position:relative;z-index:1}
+.logo-sm{display:block;height:92px;width:auto;margin:6px auto 10px}
+.ptitle{height:24px;width:auto;display:block;margin:0 auto;position:relative;z-index:1}
+.pen{display:block;margin-top:6px;font-size:13px;color:var(--muted);position:relative;z-index:1;direction:ltr}
+main.app{max-width:560px;padding-top:22px}
+[hidden]{display:none!important}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px 22px;box-shadow:0 1px 0 rgba(62,50,16,.03),0 10px 24px -18px rgba(62,50,16,.35)}
+.bar{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.bk{flex:none;display:inline-flex;align-items:center;gap:4px;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 10px;color:var(--muted);font:inherit;font-size:13.5px;cursor:pointer}
+.bk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:scaleX(-1)}
+.bk:hover{border-color:var(--gold);color:var(--brown)}
+.st{height:21px;width:auto;display:block}
+.who{font-weight:600;font-size:16px;color:var(--brown)}
+p.lead{margin:0 0 14px;font-size:15.5px;color:var(--brown)}
+p.hint,.hint{margin:12px 0 8px;font-size:13.5px;color:var(--muted)}
+label.f{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 6px}
+input.in{width:100%;font:inherit;font-size:19px;padding:13px 14px;border:1px solid #DCD3B4;border-radius:12px;background:#FFFEFA;color:var(--brown);outline:none}
+input.in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(154,132,36,.15)}
+input.ltr{direction:ltr;text-align:left;letter-spacing:.03em}
+input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
+.btn{display:block;width:100%;margin-top:16px;font:inherit;font-size:17px;font-weight:600;padding:15px 16px;border-radius:13px;border:1px solid var(--brown);background:var(--brown);color:#FBF7EA;cursor:pointer}
+.btn:hover{background:#2F260B}
+.btn:disabled{background:#CFC7AE;border-color:#CFC7AE;color:#F7F3E6;cursor:default}
+.btn.busy{opacity:.75}
+.btn.lt{background:var(--card);color:var(--brown);border-color:#DCD3B4;font-weight:600}
+.btn.lt:hover{border-color:var(--gold);background:#FBF8EE}
+.btn small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
+#pay-full small{color:#E9DFB8;font-size:15px;font-weight:600}
+.link{display:block;margin:14px auto 0;background:none;border:0;color:var(--gold);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.err{min-height:0;margin:10px 0 0;color:#9B2C1F;font-size:14px}
+.err:empty{display:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:10px;padding:15px 16px;font:inherit;font-size:16px;color:var(--brown);background:var(--card);border:1px solid var(--line);border-radius:13px;cursor:pointer;text-align:right}
+.row:hover{border-color:var(--gold)}
+.row b{direction:ltr;white-space:nowrap}
+.big{display:flex;align-items:baseline;justify-content:center;gap:3px;direction:ltr;margin:6px 0 4px;color:var(--brown)}
+.big small{font-size:20px;color:var(--gold);font-weight:600}
+.big span{font-size:40px;font-weight:700;letter-spacing:-.01em}
+.cap{text-align:center;font-size:13px;color:var(--muted);margin:0}
+.item{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:12px 14px;font:inherit;color:var(--brown);background:#FBF9F1;border:1px solid var(--line);border-radius:12px;text-align:right;cursor:pointer}
+.item.still{cursor:default}
+.item .ck{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid #CFC39A;background:#fff;display:grid;place-items:center}
+.item.on{border-color:var(--gold);background:#F6F1DD}
+.item.on .ck{background:var(--gold);border-color:var(--gold)}
+.item.on .ck:after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.item .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.item .l{font-weight:600;font-size:15px}
+.item .d{font-size:12.5px;color:var(--muted)}
+.item b{direction:ltr;white-space:nowrap;font-size:15px}
+.other{display:flex;gap:8px;margin-top:10px}
+.other input{flex:1}
+.other .btn{width:auto;margin:0;padding:0 18px;font-size:15px}
+.amts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.amt{font:inherit;padding:14px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--brown);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.amt b{font-size:19px;direction:ltr}
+.amt span{font-size:12.5px;color:var(--gold);font-weight:600}
+.amt.named{grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px;background:#FBF8EC;border-color:#E4DCB8}
+.amt:hover{border-color:var(--gold)}
+.amt.on{border-color:var(--brown);box-shadow:inset 0 0 0 1px var(--brown);background:#F6F1DD}
+.money{position:relative}
+.money:before{content:"$";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:19px;font-weight:600}
+.money input{padding-left:30px}
+.cardf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cardf .n{grid-column:1/-1}
+.cards{margin:2px 0 0;font-size:12.5px;color:var(--muted);direction:ltr;text-align:right}
+.sum{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin-bottom:6px;border-radius:12px;background:#F8F5E9;border:1px solid #E9E2C6}
+.sum span{font-size:14.5px;font-weight:600}
+.sum b{direction:ltr;font-size:20px}
+.tile{width:100%;font:inherit;text-align:right;cursor:pointer;margin-top:10px}
+#fund-list{gap:0}#fund-list .tile{min-height:68px;padding:12px 16px}
+.tile:hover{border-color:#D3C690}
+.fn{font-weight:600;font-size:17px}
+.fs{font-size:13px;color:var(--muted)}
+#s-result{text-align:center}
+.mark{width:64px;height:64px;border-radius:50%;margin:6px auto 12px;display:grid;place-items:center;background:#EEF4E6;color:#3F6B2A;border:1px solid #D3E3C3}
+.mark svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bad .mark{background:#F8ECE8;color:#9B2C1F;border-color:#EBCFC6}
+.mark .x{display:none}.bad .mark .v{display:none}.bad .mark .x{display:block}
+#res-h{margin:0 0 8px;font-size:22px;color:var(--brown)}
+#res-m{margin:0;font-size:15.5px;line-height:1.6}
+#res-ref{margin:8px 0 0;font-size:12.5px;color:var(--muted);direction:ltr}
+.lock{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;font-size:12.5px;color:var(--muted);direction:ltr}
+.lock svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<header class="sm">
+  <div class="frame"></div>
+  <svg class="bsd" role="img" aria-label="בס״ד" viewBox="-2 -24.8 88.0 36.8" style="aspect-ratio:2.3903"><path d="M19.785 -20.957L19.785 -17.715L16.797 -17.715L16.797 0L12.402 0L12.402 -17.715L1.914 -17.715L1.914 -20.957L19.785 -20.957M34.707 -24.922L34.707 -21.836L32.461 -16.641L30.664 -16.641L30.664 -24.922L34.707 -24.922M29.023 -24.922L29.023 -21.836L26.777 -16.641L24.98 -16.641L24.98 -24.922L29.023 -24.922M59.707 -20.957L59.707 -7.363Q59.707 0.195 51.426 0.195L51.426 0.195L48.145 0.195Q44.141 0.195 42.461 -1.602L42.461 -1.602Q40.859 -3.281 40.859 -7.168L40.859 -7.168L40.859 -15.273L43.066 -17.715L39.902 -17.715L39.902 -20.957L59.707 -20.957M55.293 -7.031L55.293 -7.031L55.293 -17.715L45.254 -17.715L45.254 -6.836Q45.254 -4.883 46.055 -3.965Q46.855 -3.047 48.906 -3.047L48.906 -3.047L51.465 -3.047Q55.293 -3.047 55.293 -7.031M81.953 -3.242L81.953 0L64.883 0L64.883 -3.242L75.156 -3.242L75.156 -17.715L64.883 -17.715L64.883 -20.957L79.57 -20.957L79.57 -3.242L81.953 -3.242" fill="#3E3210"/></svg>
+  <a class="home" href="/" aria-label="Cascade Shul home"><img class="logo-sm" src="/img/shul-logo.webp" alt="Cascade Shul" width="848" height="900"></a>
+  <svg class="ptitle" role="img" aria-label="געבן א נדבה" viewBox="-2 -24.8 208.7 36.8" style="aspect-ratio:5.6719"><path d="M21.914 -20.957L21.914 0L16.074 0L16.074 -16.758L2.793 -16.758L2.793 -20.957L21.914 -20.957M8.711 -12.793L8.711 0L2.91 0L2.91 -10.996L8.711 -12.793M44.746 -4.199L44.746 0L26.699 0L26.699 -4.199L36.738 -4.199L36.738 -16.758L26.895 -16.758L26.895 -20.957L42.539 -20.957L42.539 -4.199L44.746 -4.199M65.996 -20.957L65.996 -16.758L63.477 -16.758L63.477 0L57.637 0L57.637 -16.758L47.637 -16.758L47.637 -20.957L65.996 -20.957M80.469 -20.957L80.469 -8.125Q80.469 0 71.953 0L71.953 0L69.023 0L69.023 -4.199L71.465 -4.199Q74.668 -4.199 74.668 -7.52L74.668 -7.52L74.668 -16.758L70.664 -16.758L70.664 -20.957L80.469 -20.957M108.75 -9.355L115.762 0L109.121 0L101.406 -10.762L99.121 0L93.359 0L96.523 -13.086L99.727 -13.086L93.848 -20.957L100.527 -20.957L107.031 -11.992L109.121 -20.957L114.805 -20.957L111.797 -9.355L108.75 -9.355M137.266 -20.957L137.266 5L131.465 5L131.465 -16.758L127.461 -16.758L127.461 -20.957L137.266 -20.957M160.117 -4.199L160.117 0L142.07 0L142.07 -4.199L152.109 -4.199L152.109 -16.758L142.266 -16.758L142.266 -20.957L157.91 -20.957L157.91 -4.199L160.117 -4.199M183.262 -20.957L183.262 -8.516Q183.262 -4.648 180.938 -2.324Q178.613 0 174.297 0L174.297 0L163.301 0L163.301 -4.199L169.531 -4.199L166.426 -6.836L163.828 -20.957L169.863 -20.957L172.461 -4.199L174.063 -4.199Q177.461 -4.199 177.461 -7.441L177.461 -7.441L177.461 -20.957L183.262 -20.957M199.766 -20.957L203.32 0L197.363 0L196.055 -8.086L195.801 -8.086L192.246 0L186.406 0L191.055 -10.273L195.762 -10.273L194.727 -16.758L189.57 -16.758L189.57 -20.957L199.766 -20.957" fill="#3E3210"/></svg>
+  <span class="pen">Give to the shul's funds</span>
+</header>
+<main class="app">
+  <noscript><p class="panel">Please turn on JavaScript to use this page.</p></noscript>
+  <section class="step" id="s-fund" hidden>
+    <div id="fund-list" class="grid"></div>
+  </section>
+  <section class="step panel" id="s-amount" hidden>
+    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><span class="who" id="amt-fund" dir="auto"></span></div>
+    <div class="amts" id="amt-list"></div>
+    <label class="f" for="amt-other">אדער אן אנדער סכום</label>
+    <div class="money"><input class="in ltr" id="amt-other" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
+    <p class="err" id="amt-err"></p>
+    <button class="btn" id="amt-go" disabled>ווייטער</button>
+  </section>
+  <section class="step panel" id="s-who" hidden>
+    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><svg class="st" role="img" aria-label="אייערע פרטים" viewBox="-2 -24.8 243.8 36.8" style="aspect-ratio:6.6246"><path d="M22.773 -13.125L22.773 0L3.34 0L3.34 -14.316L5.977 -16.758L2.383 -16.758L2.383 -20.957L14.824 -20.957Q19.102 -20.957 21.016 -18.926L21.016 -18.926Q22.773 -17.031 22.773 -13.125L22.773 -13.125M9.141 -4.199L16.992 -4.199L16.992 -13.965Q16.992 -15.449 16.387 -16.104Q15.781 -16.758 14.258 -16.758L14.258 -16.758L9.141 -16.758L9.141 -4.199M36.934 -20.957L36.934 -9.355L31.133 -7.637L31.133 -16.758L26.973 -16.758L26.973 -20.957L36.934 -20.957M62.324 -20.957L62.324 -9.316Q62.324 0 52.363 0L52.363 0L42.52 0L41.523 -20.957L47.363 -20.957L48.047 -4.199L52.168 -4.199Q56.484 -4.199 56.484 -8.398L56.484 -8.398L56.484 -16.758L51.445 -16.758L51.445 -20.957L62.324 -20.957M82.266 -20.957L82.266 0L76.465 0L76.465 -16.758L66.426 -16.758L66.426 -20.957L82.266 -20.957M107.285 -20.957L107.285 -7.715Q107.285 0 98.711 0L98.711 0L88.359 0L88.359 -4.199L98.477 -4.199Q100.117 -4.199 100.781 -4.863Q101.445 -5.527 101.445 -7.031L101.445 -7.031L101.445 -16.758L94.355 -16.758L94.355 -8.242L88.555 -8.242L88.555 -14.316L91.23 -16.758L87.676 -16.758L87.676 -20.957L107.285 -20.957M141.426 -20.957L141.426 -8.516Q141.426 -4.648 139.102 -2.324Q136.777 0 132.461 0L132.461 0L121.465 0L121.465 -4.199L127.695 -4.199L124.59 -6.836L121.992 -20.957L128.027 -20.957L130.625 -4.199L132.227 -4.199Q135.625 -4.199 135.625 -7.441L135.625 -7.441L135.625 -20.957L141.426 -20.957M161.328 -20.957L161.328 0L155.527 0L155.527 -16.758L145.488 -16.758L145.488 -20.957L161.328 -20.957M185.898 -20.957L185.898 -8.516Q185.898 -4.648 183.574 -2.324Q181.25 0 176.934 0L176.934 0L165.938 0L165.938 -4.199L172.168 -4.199L169.063 -6.836L166.465 -20.957L172.5 -20.957L175.098 -4.199L176.699 -4.199Q180.098 -4.199 180.098 -7.441L180.098 -7.441L180.098 -20.957L185.898 -20.957M199.805 -20.957L199.805 -9.355L194.004 -7.637L194.004 -16.758L189.844 -16.758L189.844 -20.957L199.805 -20.957M213.75 -20.957L213.75 -9.355L207.949 -7.637L207.949 -16.758L203.789 -16.758L203.789 -20.957L213.75 -20.957M232.246 -9.355L239.258 0L232.617 0L224.902 -10.762L222.617 0L216.855 0L220.02 -13.086L223.223 -13.086L217.344 -20.957L224.023 -20.957L230.527 -11.992L232.617 -20.957L238.301 -20.957L235.293 -9.355L232.246 -9.355" fill="#3E3210"/></svg></div>
+    <p class="lead">פאר די קבלה.</p>
+    <label class="f" for="who-name">נאמען</label><input class="in" id="who-name" autocomplete="name" dir="auto" data-focus>
+    <label class="f" for="who-phone">טעלעפאן</label><input class="in ltr" id="who-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123">
+    <p class="err" id="who-err"></p>
+    <button class="btn" id="who-go">ווייטער צום באצאלן</button>
+  </section>
+  <section class="step panel" id="s-card" hidden>
+    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><svg class="st" role="img" aria-label="געבן מיט א צדקה קארטל" viewBox="-2 -24.8 416.9 36.8" style="aspect-ratio:11.3280"><path d="M18.926 -20.957L18.926 -8.125Q18.926 0 10.352 0L10.352 0L4.805 0L4.805 -4.199L9.16 -4.199Q11.523 -4.199 12.402 -5.234L12.402 -5.234Q13.125 -6.074 13.125 -8.008L13.125 -8.008L13.125 -16.758L1.797 -16.758L1.797 -25.957L7.598 -25.957L7.598 -20.957L18.926 -20.957M43.496 -20.957L43.496 -9.316Q43.496 0 33.535 0L33.535 0L23.691 0L22.695 -20.957L28.535 -20.957L29.219 -4.199L33.34 -4.199Q37.656 -4.199 37.656 -8.398L37.656 -8.398L37.656 -16.758L32.617 -16.758L32.617 -20.957L43.496 -20.957M63.438 -20.957L63.438 0L57.637 0L57.637 -16.758L47.598 -16.758L47.598 -20.957L63.438 -20.957M82.148 -9.355L89.16 0L82.52 0L74.805 -10.762L72.52 0L66.758 0L69.922 -13.086L73.125 -13.086L67.246 -20.957L73.926 -20.957L80.43 -11.992L82.52 -20.957L88.203 -20.957L85.195 -9.355L82.148 -9.355M111.348 -20.957L111.348 -9.316Q111.348 0 101.992 0L101.992 0L98.477 0L98.477 5L92.676 5L92.676 -10.918L98.477 -12.715L98.477 -4.004L100.781 -4.004Q103.301 -4.004 104.404 -5.166Q105.508 -6.328 105.508 -9.004L105.508 -9.004L105.508 -16.758L92.07 -16.758L92.07 -20.957L111.348 -20.957M145.254 -20.957L145.254 0L139.414 0L139.414 -16.758L126.133 -16.758L126.133 -20.957L145.254 -20.957M132.051 -12.793L132.051 0L126.25 0L126.25 -10.996L132.051 -12.793M169.707 -20.957L169.707 -9.316Q169.707 0 160.352 0L160.352 0L156.836 0L156.836 5L151.035 5L151.035 -10.918L156.836 -12.715L156.836 -4.004L159.141 -4.004Q161.66 -4.004 162.764 -5.166Q163.867 -6.328 163.867 -9.004L163.867 -9.004L163.867 -16.758L150.43 -16.758L150.43 -20.957L169.707 -20.957M191.973 -20.957L191.973 -16.758L189.453 -16.758L189.453 0L183.613 0L183.613 -16.758L173.613 -16.758L173.613 -20.957L191.973 -20.957M209.551 -20.957L215.391 -20.957L212.832 -9.199L209.316 -9.199L214.434 -2.168L214.434 0L195.684 0L195.684 -4.199L206.602 -4.199L194.355 -20.957L201.27 -20.957L207.715 -11.602L209.551 -20.957M242.5 -9.355L249.512 0L242.871 0L235.156 -10.762L232.871 0L227.109 0L230.273 -13.086L233.477 -13.086L227.598 -20.957L234.277 -20.957L240.781 -11.992L242.871 -20.957L248.555 -20.957L245.547 -9.355L242.5 -9.355M282.422 -20.957L282.422 -9.316Q282.422 0 272.461 0L272.461 0L262.617 0L261.621 -20.957L267.461 -20.957L268.145 -4.199L272.266 -4.199Q276.582 -4.199 276.582 -8.398L276.582 -8.398L276.582 -16.758L271.543 -16.758L271.543 -20.957L282.422 -20.957M296.367 -20.957L296.367 -9.355L290.566 -7.637L290.566 -16.758L286.406 -16.758L286.406 -20.957L296.367 -20.957M322.031 -13.125L322.031 0L311.27 0L311.27 -4.199L316.23 -4.199L316.23 -13.77Q316.23 -16.758 313.32 -16.758L313.32 -16.758L308.555 -16.758L306.68 0L301.074 0L302.793 -14.434L305.391 -16.758L301.152 -16.758L301.152 -20.957L313.75 -20.957Q322.031 -20.957 322.031 -13.125L322.031 -13.125M345.41 -20.957L345.41 5L339.609 5L339.609 -16.758L335.605 -16.758L335.605 -20.957L345.41 -20.957M368.262 -4.199L368.262 0L350.215 0L350.215 -4.199L360.254 -4.199L360.254 -16.758L350.41 -16.758L350.41 -20.957L366.055 -20.957L366.055 -4.199L368.262 -4.199M391.406 -20.957L391.406 -8.516Q391.406 -4.648 389.082 -2.324Q386.758 0 382.441 0L382.441 0L371.445 0L371.445 -4.199L377.676 -4.199L374.57 -6.836L371.973 -20.957L378.008 -20.957L380.605 -4.199L382.207 -4.199Q385.605 -4.199 385.605 -7.441L385.605 -7.441L385.605 -20.957L391.406 -20.957M407.91 -20.957L411.465 0L405.508 0L404.199 -8.086L403.945 -8.086L400.391 0L394.551 0L399.199 -10.273L403.906 -10.273L402.871 -16.758L397.715 -16.758L397.715 -20.957L407.91 -20.957" fill="#3E3210"/></svg></div>
+    <div class="sum"><span id="cc-what" dir="auto"></span><b>$<span id="cc-amt"></span></b></div>
+    <div class="cardf">
+      <div class="n"><label class="f" for="cc-num">צדקה קארטל נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" data-focus></div>
+      <div><label class="f" for="cc-exp">גילטיג ביז</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
+      <div><label class="f" for="cc-cvv">CVV, אויב ס׳איז דא</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
+    </div>
+    <p class="cards">OJC · Matbia · Pledger · Donors Fund</p>
+    <p class="err" id="cc-err"></p>
+    <button class="btn" id="cc-go" disabled></button>
+    <p class="lock"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Secure · the card is not saved</p>
+  </section>
+  <section class="step panel" id="s-result" hidden>
+    <div class="mark"><svg class="v" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <h2 id="res-h"></h2><p id="res-m"></p><p id="res-ref"></p>
+    <button class="btn" id="res-again" hidden>פרובירט נאכאמאל</button>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+  </section>
+  <section class="step panel" id="s-closed" hidden>
+    <p class="lead" id="closed-msg"></p>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+  </section>
+</main>
+<footer dir="ltr">
+  <p><b>Cascade Shul</b> · 553 Marcy Ave · Brooklyn, NY 11206</p>
+  <p class="links"><a href="/">cascadeshul.org</a> · <a href="/privacy.html">Privacy policy</a></p>
+</footer>
+<script src="/app/core.js"></script>
+<script src="/app/give.js"></script>
+</body>
+</html>
