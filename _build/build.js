@@ -20,6 +20,12 @@ function heb(t, { weight = 'medium', size = 40, fill = BROWN, latin = false, tra
   return `<svg class="${cls}" role="img" aria-label="${esc(t)}" viewBox="${-2} ${top.toFixed(1)} ${(w + 4).toFixed(1)} ${h.toFixed(1)}" style="aspect-ratio:${((w + 4) / h).toFixed(4)}">${p}</svg>`;
 }
 
+// the shul's bar on top of every page (same words as the kiosk bar)
+const svgFile = (name, svg) => { require('fs').writeFileSync(require('path').join(__dirname, '..', 'img', name), svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); return '/img/' + name; };
+const SB_N = svgFile('bar-name.svg', heb('ביהמ״ד בנין געלבשטיין דקיט״ל ד׳סאטמאר', { weight: 'C:/Windows/Fonts/FbVilna-Bold.otf', size: 40, fill: '#FFFFFF' }));
+const SB_S = svgFile('bar-sub.svg', heb('בנשיאות כ״ק מרן אדמו״ר הגה״ק שליט״א', { weight: 'regular', size: 40, fill: '#E9DFC0' }));
+const SHULBAR = `<div class="shulbar"><img src="/img/shul-bld.webp" alt="" width="396" height="420"><div class="t"><img class="n" src="${SB_N}" alt="ביהמ״ד בנין געלבשטיין דקיט״ל ד׳סאטמאר"><img class="s" src="${SB_S}" alt="בנשיאות כ״ק מרן אדמו״ר הגה״ק שליט״א"></div></div>`;
+
 const ICONS = {
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   locker: '<rect x="4.5" y="3.5" width="15" height="17" rx="1.6"/><path d="M12 3.5v17M7 7h2.5M14.5 7H17M7 9h2.5M14.5 9H17M10 13.5v2M14 13.5v2"/>',
@@ -82,6 +88,14 @@ const html = `<!doctype html>
 html,body{margin:0}
 body{background:var(--cream);color:var(--brown);font:15px/1.45 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .top{height:6px;background:var(--brown);border-bottom:2px solid var(--gold)}
+/* the shul's bar, same as the top of the kiosk in shul */
+.shulbar{position:relative;overflow:hidden;background:linear-gradient(120deg,#33290C,#4E3F14 60%,#3A2F0F);border-bottom:2px solid var(--gold);display:flex;align-items:center;justify-content:center;gap:22px;padding:12px 16px;direction:rtl}
+.shulbar:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 10px,transparent 10px 30px),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 7px,transparent 7px 28px)}
+.shulbar>img{position:relative;height:84px;width:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.shulbar .t{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.shulbar .n{height:38px;width:auto;max-width:72vw}
+.shulbar .s{height:19px;width:auto;max-width:70vw;opacity:.92}
+@media(max-width:560px){.shulbar{gap:10px;padding:8px 10px}.shulbar>img{height:46px}.shulbar .n{height:auto;width:min(68vw,330px)}.shulbar .s{height:auto;width:min(56vw,250px)}}
 header{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#FFFFFC 0%,var(--paper) 55%,#F1EBD9 100%);border-bottom:1px solid var(--line);text-align:center;padding:22px 20px 40px}
 header .frame{position:absolute;inset:12px;border:1px solid rgba(154,132,36,.5);border-radius:2px;pointer-events:none}
 header .frame:after{content:"";position:absolute;inset:4px;border:1px solid rgba(62,50,16,.16)}
@@ -142,7 +156,7 @@ footer .about{max-width:560px;margin:12px auto 0;color:#BDB28C;font-size:12px}
 </style>
 </head>
 <body>
-<div class="top"></div>
+${SHULBAR}
 <header>
   <div class="frame"></div>
   ${heb('בס״ד', { weight: 'regular', size: 40, fill: BROWN, cls: 'bsd' })}
@@ -352,7 +366,7 @@ const appPage = ({ file, title, en, docTitle, steps, js, bg }) => `<!doctype htm
 <style>${BASE_CSS}${APP_CSS}</style>
 </head>
 <body>
-<div class="top"></div>
+${SHULBAR}
 <header class="sm">
   <div class="frame"></div>
   ${heb('בס״ד', { weight: 'regular', size: 40, fill: BROWN, cls: 'bsd' })}

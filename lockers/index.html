@@ -13,6 +13,14 @@
 html,body{margin:0}
 body{background:var(--cream);color:var(--brown);font:15px/1.45 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .top{height:6px;background:var(--brown);border-bottom:2px solid var(--gold)}
+/* the shul's bar, same as the top of the kiosk in shul */
+.shulbar{position:relative;overflow:hidden;background:linear-gradient(120deg,#33290C,#4E3F14 60%,#3A2F0F);border-bottom:2px solid var(--gold);display:flex;align-items:center;justify-content:center;gap:22px;padding:12px 16px;direction:rtl}
+.shulbar:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 10px,transparent 10px 30px),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 7px,transparent 7px 28px)}
+.shulbar>img{position:relative;height:84px;width:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.shulbar .t{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.shulbar .n{height:38px;width:auto;max-width:72vw}
+.shulbar .s{height:19px;width:auto;max-width:70vw;opacity:.92}
+@media(max-width:560px){.shulbar{gap:10px;padding:8px 10px}.shulbar>img{height:46px}.shulbar .n{height:auto;width:min(68vw,330px)}.shulbar .s{height:auto;width:min(56vw,250px)}}
 header{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#FFFFFC 0%,var(--paper) 55%,#F1EBD9 100%);border-bottom:1px solid var(--line);text-align:center;padding:22px 20px 40px}
 header .frame{position:absolute;inset:12px;border:1px solid rgba(154,132,36,.5);border-radius:2px;pointer-events:none}
 header .frame:after{content:"";position:absolute;inset:4px;border:1px solid rgba(62,50,16,.16)}
@@ -199,7 +207,7 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
 </style>
 </head>
 <body>
-<div class="top"></div>
+<div class="shulbar"><img src="/img/shul-bld.webp" alt="" width="396" height="420"><div class="t"><img class="n" src="/img/bar-name.svg" alt="ביהמ״ד בנין געלבשטיין דקיט״ל ד׳סאטמאר"><img class="s" src="/img/bar-sub.svg" alt="בנשיאות כ״ק מרן אדמו״ר הגה״ק שליט״א"></div></div>
 <header class="sm">
   <div class="frame"></div>
   <svg class="bsd" role="img" aria-label="בס״ד" viewBox="-2 -24.8 88.0 36.8" style="aspect-ratio:2.3903"><path d="M19.785 -20.957L19.785 -17.715L16.797 -17.715L16.797 0L12.402 0L12.402 -17.715L1.914 -17.715L1.914 -20.957L19.785 -20.957M34.707 -24.922L34.707 -21.836L32.461 -16.641L30.664 -16.641L30.664 -24.922L34.707 -24.922M29.023 -24.922L29.023 -21.836L26.777 -16.641L24.98 -16.641L24.98 -24.922L29.023 -24.922M59.707 -20.957L59.707 -7.363Q59.707 0.195 51.426 0.195L51.426 0.195L48.145 0.195Q44.141 0.195 42.461 -1.602L42.461 -1.602Q40.859 -3.281 40.859 -7.168L40.859 -7.168L40.859 -15.273L43.066 -17.715L39.902 -17.715L39.902 -20.957L59.707 -20.957M55.293 -7.031L55.293 -7.031L55.293 -17.715L45.254 -17.715L45.254 -6.836Q45.254 -4.883 46.055 -3.965Q46.855 -3.047 48.906 -3.047L48.906 -3.047L51.465 -3.047Q55.293 -3.047 55.293 -7.031M81.953 -3.242L81.953 0L64.883 0L64.883 -3.242L75.156 -3.242L75.156 -17.715L64.883 -17.715L64.883 -20.957L79.57 -20.957L79.57 -3.242L81.953 -3.242" fill="#3E3210"/></svg>
