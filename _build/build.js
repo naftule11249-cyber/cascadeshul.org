@@ -365,7 +365,7 @@ const appPage = ({ file, title, en, docTitle, steps, js }) => `<!doctype html>
 const payPage = appPage({
   title: 'באצאלן א חשבון', en: 'See your balance and pay', docTitle: 'Pay my bill · Cascade Shul', js: 'pay.js',
   steps: `<section class="step panel" id="s-phone" hidden>
-    ${bar('לייגט אריין אייער טעלעפאן', false)}
+    ${bar('לייגט אריין אייער טעלעפאן')}
     <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון.</p>
     <input class="in ltr" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123" data-focus>
     <p class="err" id="ph-err"></p>
@@ -418,6 +418,7 @@ const payPage = appPage({
 const givePage = appPage({
   title: 'געבן א נדבה', en: "Give to the shul's funds", docTitle: 'Give · Cascade Shul', js: 'give.js',
   steps: `<section class="step" id="s-fund" hidden>
+    <div class="bar">${backBtn}</div>
     <div id="fund-list" class="grid"></div>
   </section>
   <section class="step panel" id="s-amount" hidden>
@@ -442,7 +443,7 @@ const givePage = appPage({
 const lockersPage = appPage({
   title: 'לאקערס', en: 'Renew your locker', docTitle: 'Locker · Cascade Shul', js: 'lockers.js',
   steps: `<section class="step panel" id="s-find" hidden>
-    ${bar('לייגט אריין אייער סעלפאון', false)}
+    ${bar('לייגט אריין אייער סעלפאון')}
     <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון.</p>
     <input class="in ltr" id="fph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(347) 555-0123" data-focus>
     <p class="err" id="fph-err"></p>
@@ -468,6 +469,7 @@ const lockersPage = appPage({
     <div id="fpick-list"></div>
   </section>
   <section class="step panel" id="s-main" hidden>
+    <div class="bar">${backBtn}</div>
     <p class="demo" hidden>Test mode — nothing will be charged</p>
     <p class="who" id="who" dir="auto" style="text-align:center;margin:0 0 2px"></p>
     <p class="cap">אייער לאקער פון פאריגן יאר</p>
