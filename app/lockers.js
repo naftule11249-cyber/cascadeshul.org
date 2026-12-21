@@ -31,7 +31,7 @@
     catch (e) { return C.closed(e.message); }
     var st = V.status;
     if (st === 'paid') return done('ok', 'באצאלט – יישר כח!', 'לאקער <b dir="ltr">' + esc(V.locker) + '</b> איז אייערס פאר ' + esc(V.year) + '.' + extraNote(), V.ref ? 'Confirmation: ' + V.ref : '');
-    if (st === 'no') return done('no', 'גוט, פארשריבן', 'מיר האבן פארשריבן אז איר דארפט נישט דעם לאקער. אויב ס׳איז א טעות, ביטע רופט די שול אפיס.' + callLine());
+    if (st === 'no') return done('no', 'פארשריבן', 'מיר האבן פארשריבן אז איר דארפט נישט דעם לאקער. אויב ס׳איז א טעות, ביטע רופט די שול אפיס.' + callLine());
     if (st === 'unclear') return done('wait', 'ביטע רופט די אפיס', 'מיר ווייסן נישט צי ס׳איז דורכגעגאנגען. ביטע רופט די שול אפיס איידער איר באצאלט נאכאמאל.' + callLine());
     if (st === 'released' || st === 'late') return done('no', 'די צייט איז פארביי', 'די צייט צו באצאלן פאר׳ן לאקער איז שוין פארביי. ביטע רופט די שול אפיס.' + callLine());
     $('who').textContent = V.name || '';
@@ -82,7 +82,7 @@
       var cur = +$('months').value || 0;
       $('months').innerHTML = ok.map(function (n) { return '<option value="' + n + '"' + (n === cur ? ' selected' : '') + '>' + n + ' חדשים</option>'; }).join('');
       var n = +$('months').value;
-      $('permo').textContent = money(Math.round(pickedSum() / n * 100) / 100) + ' יעדן חודש, ' + n + ' חדשים, פון די זעלבע קארד. דער ערשטער היינט.';
+      $('permo').textContent = money(Math.round(pickedSum() / n * 100) / 100) + ' יעדן חודש, ' + n + ' חדשים. דער ערשטער היינט.';
     }
     var s = pickedSum(), n2 = +$('months').value || 0, today = MODE === 'mon' && n2 ? Math.round(s / n2 * 100) / 100 : s;
     $('sum').innerHTML = '<div><span>לאקער ' + lr(esc(V.locker)) + '</span><b dir="ltr">' + money(V.price) + '</b></div>'
@@ -127,7 +127,7 @@
     try {
       if (typeof DonorFuseHostedClient === 'undefined') await new Promise(function (res, rej) { var s = document.createElement('script'); s.src = 'https://donate.donorfuse.com/assets/hosted.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       await DonorFuseHostedClient.Init({ publicApiKey: V.publicKey, ccFieldId: 'CrecitCardNumberId', expFieldId: 'expDateId', cvvFieldId: 'cvvId' }, function () { HOSTED = true; if (WAY === 'card' && !BUSY) $('go').disabled = false; });
-    } catch (e) { err('די קארד פעלדער זענען נישט ארויפגעקומען. ביטע פרובירט נאכאמאל, אדער ניצט א צדקה קארד.'); }
+    } catch (e) { err('ס׳איז נישט ארויפגעקומען. ביטע פרובירט נאכאמאל, אדער ניצט א צדקה קארד.'); }
   }
   C.cardWire('cc', function () { err(''); });
   function err(t) { $('perr').textContent = t || ''; }
@@ -138,7 +138,7 @@
     if (WAY === 'charity') {
       var c = C.card('cc');
       if (c.number.length < 12) return err('ביטע שרייבט דעם גאנצן קארד נומער.');
-      if (!c.ok) return err('ביטע שרייבט ווען די קארד עקספייערט (MM/YY).');
+      if (!c.ok) return err('ביטע שרייבט דעם Exp (MM/YY).');
       pay = { charity: { number: c.number, exp: c.exp, cvv: c.cvv } };
     }
     BUSY = true; C.busy(go, true, 'א מאמענט...');

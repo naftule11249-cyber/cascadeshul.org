@@ -50,9 +50,9 @@
   /* the kiosk answers in English; the common answers are said here in plain Yiddish */
   var YI = [
     [/^That PIN is not right/, 'דער קאוד איז נישט ריכטיג.'],
-    [/^That PIN has expired/, 'דער קאוד איז שוין אויסגעגאנגען. שיקט א נייעם.'],
-    [/^Too many wrong PINs/, 'צופיל מאל א פאלשער קאוד. שיקט א נייעם.'],
-    [/^Too many PINs were sent/, 'מען האט שוין געשיקט צופיל קאודס צו דעם נומער. ביטע ווארט 15 מינוט.'],
+    [/^That PIN has expired/, 'דער קאוד איז שוין אלט. שיקט א נייעם.'],
+    [/^Too many wrong PINs/, 'צופיל מאל פאלש. שיקט א נייעם קאוד.'],
+    [/^Too many PINs were sent/, 'מיר האבן שוין געשיקט צופיל קאודס צו דעם נומער. ביטע ווארט 15 מינוט.'],
     [/^Too many look-ups/, 'צופיל מאל פרובירט. ביטע ווארט א פאר מינוט.'],
     [/^We did not find a locker for this cell/, 'מיר האבן נישט געטראפן קיין לאקער אויף דעם סעלפאון נומער. ביטע רופט די שול אפיס.'],
     [/^Locker renewals are not open/, 'מען קען נאך נישט באצאלן פאר לאקערס. ביטע רופט די שול אפיס.'],
@@ -62,7 +62,7 @@
     [/^There is no cell phone on file/, 'מיר האבן נישט אייער סעלפאון נומער. ביטע רעדט מיט׳ן אפיס.'],
     [/^Card was declined|^The card was declined|^Card declined/, 'די קארד איז נישט דורכגעגאנגען.'],
     [/^Please check the card number/, 'ביטע קוקט איבער דעם קארד נומער.'],
-    [/^Please check the expiry date/, 'ביטע קוקט איבער ווען די קארד עקספייערט (MM/YY).'],
+    [/^Please check the expiry date/, 'ביטע קוקט איבער דעם Exp (MM/YY).'],
     [/^That is a (bank|credit) card, not a charity card/, 'דאס איז א באנק קארד, נישט קיין צדקה קארד. דא גייט נאר א צדקה קארד.'],
     [/^A payment is already in progress|^Your payment is already going through/, 'עס גייט שוין דורך. ביטע ווארט א מאמענט.'],
     [/^The amount must be between \$([\d.]+) and \$([\d.]+)/, function (m) { return 'דער סכום דארף זיין צווישן $' + m[1] + ' און $' + m[2] + '.'; }],

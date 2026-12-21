@@ -366,7 +366,7 @@ const payPage = appPage({
   title: 'באצאלן א חשבון', en: 'See your balance and pay', docTitle: 'Pay my bill · Cascade Shul', js: 'pay.js',
   steps: `<section class="step panel" id="s-phone" hidden>
     ${bar('לייגט אריין אייער טעלעפאן', false)}
-    <p class="lead">דער נומער וואס די שול האט פון אייך. מיר וועלן שיקן א קאוד צו אייער סעלפאון.</p>
+    <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון.</p>
     <input class="in ltr" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123" data-focus>
     <p class="err" id="ph-err"></p>
     <button class="btn" id="ph-go">ווייטער</button>
@@ -377,7 +377,7 @@ const payPage = appPage({
     <button class="btn" id="pin-sms">שיקט מיר א טעקסט</button>
     <button class="btn lt" id="pin-call">רופט מיך</button>
     <p class="err" id="pin-err"></p>
-    <p class="hint">אזוי קען קיינער אנדערש נישט אריינקוקן אין אייער חשבון.</p>
+    <p class="hint">אזוי קען נאר איר זען אייער חשבון.</p>
   </section>
   <section class="step panel" id="s-code" hidden>
     ${bar('עפענען אייער חשבון')}
@@ -407,7 +407,7 @@ const payPage = appPage({
   </section>
   <section class="step panel" id="s-plan" hidden>
     ${bar('צעטיילן אויף חדשים')}
-    <p class="cap">סך הכל</p><div class="big"><small>$</small><span id="plan-amt"></span></div>
+    <p class="cap">צוזאמען</p><div class="big"><small>$</small><span id="plan-amt"></span></div>
     <div id="plan-list"></div>
     <p class="hint">דער ערשטער טייל ווערט באצאלט היינט, און דערנאך יעדן חודש פון די זעלבע קארד.</p>
   </section>
@@ -442,7 +442,7 @@ const lockersPage = appPage({
   title: 'לאקערס', en: 'Renew your locker', docTitle: 'Locker · Cascade Shul', js: 'lockers.js',
   steps: `<section class="step panel" id="s-find" hidden>
     ${bar('לייגט אריין אייער סעלפאון', false)}
-    <p class="lead">מיר וועלן שיקן א קאוד צו אייער סעלפאון, און איר וועט זען אייער לאקער.</p>
+    <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון.</p>
     <input class="in ltr" id="fph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(347) 555-0123" data-focus>
     <p class="err" id="fph-err"></p>
     <button class="btn" id="fph-go">ווייטער</button>
@@ -474,7 +474,7 @@ const lockersPage = appPage({
     <p class="cap" id="when"></p>
     <button class="btn" id="keep"></button>
     <button class="btn lt" id="nope">איך דארף אים נישט מער</button>
-    <p class="hint" style="text-align:center">דער לאקער בלייבט אייערס נאר ווען ער איז באצאלט.</p>
+    <p class="hint" style="text-align:center">דער לאקער בלייבט אייערס ווען איר באצאלט.</p>
   </section>
   <section class="step panel" id="s-pay" hidden>
     <div class="bar">${backBtn}<span class="who">לאקער <bdi dir="ltr" id="lk2"></bdi></span></div>
@@ -506,7 +506,7 @@ const lockersPage = appPage({
     </div>
     <p class="err" id="perr"></p>
     <button class="btn" id="go" hidden></button>
-    <p class="hint" style="text-align:center">דער לאקער ווערט באצאלט אינגאנצן אויף איינמאל.</p>
+    <p class="hint" style="text-align:center">דער לאקער ווערט באצאלט אויף איינמאל.</p>
     ${lock}
   </section>
   <section class="step panel" id="s-done" hidden style="text-align:center">
