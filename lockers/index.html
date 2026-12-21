@@ -206,31 +206,31 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
     <div class="tags"><div class="tagb"><small>לאקער</small><b id="lk" dir="ltr"></b></div><div class="tagb"><small id="yr"></small><b id="pr" dir="ltr"></b></div></div>
     <p class="cap" id="when"></p>
     <button class="btn" id="keep"></button>
-    <button class="btn lt" id="nope">איך דארף עס נישט מער</button>
-    <p class="hint" style="text-align:center">דער לאקער ווערט נאר אפגעהאלטן ווען עס איז באצאלט.</p>
+    <button class="btn lt" id="nope">איך דארף אים נישט מער</button>
+    <p class="hint" style="text-align:center">דער לאקער בלייבט אייערס נאר ווען ער איז באצאלט.</p>
   </section>
   <section class="step panel" id="s-pay" hidden>
     <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><span class="who">לאקער <bdi dir="ltr" id="lk2"></bdi></span></div>
     <p class="demo" hidden>Test mode — nothing will be charged</p>
     <div id="bal" hidden>
-      <p class="hint" style="margin-top:0">אייערע אנדערע אפענע חובות — צייכנט אן וואס איר ווילט באצאלן אויך (נישט מוז).</p>
+      <p class="hint" style="margin-top:0">איר זענט אויך שולדיג די זאכן. ווילט איר זיי באצאלן מיט? (נישט מוז)</p>
       <div id="bal-list"></div>
       <div id="bal-how" hidden>
-        <div class="seg"><button type="button" id="h-now" class="on">אלעס יעצט</button><button type="button" id="h-mon">חודש׳ליך</button></div>
+        <div class="seg"><button type="button" id="h-now" class="on">אלעס היינט</button><button type="button" id="h-mon">יעדן חודש א טייל</button></div>
         <div id="mon-row" hidden><select class="in" id="months"></select><p class="cap" id="permo" style="margin-top:6px"></p></div>
       </div>
     </div>
     <div class="sum2" id="sum"></div>
     <label class="f">וויאזוי ווילט איר באצאלן?</label>
     <div class="ways">
-      <button class="way" id="w-charity" data-w="charity" type="button"><b>צדקה קארטל</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
-      <button class="way" id="w-card" data-w="card" type="button"><b>קרעדיט קארטל</b><small dir="ltr">Credit card</small></button>
+      <button class="way" id="w-charity" data-w="charity" type="button"><b>צדקה קארד</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
+      <button class="way" id="w-card" data-w="card" type="button"><b>קרעדיט קארד</b><small dir="ltr">Credit card</small></button>
     </div>
     <div id="f-charity" hidden>
       <div class="cardf">
-        <div class="n"><label class="f" for="cc-num">קארטל נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
-        <div><label class="f" for="cc-exp">גילטיג ביז</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
-        <div><label class="f" for="cc-cvv">CVV, אויב ס׳איז דא</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
+        <div class="n"><label class="f" for="cc-num">קארד נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
+        <div><label class="f" for="cc-exp">Exp (MM/YY)</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
+        <div><label class="f" for="cc-cvv">CVV (אויב דא)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
       </div>
     </div>
     <div id="f-card" hidden dir="ltr">
@@ -239,7 +239,7 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
     </div>
     <p class="err" id="perr"></p>
     <button class="btn" id="go" hidden></button>
-    <p class="hint" style="text-align:center">דער לאקער ווערט באצאלט איינמאל, אינגאנצן.</p>
+    <p class="hint" style="text-align:center">דער לאקער ווערט באצאלט אינגאנצן אויף איינמאל.</p>
     <p class="lock"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Secure · the card is not saved</p>
   </section>
   <section class="step panel" id="s-done" hidden style="text-align:center">

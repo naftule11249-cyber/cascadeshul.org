@@ -13,9 +13,9 @@
   async function api(path, body) {
     var r;
     try { r = await fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ c: CODE }, body || {})) }); }
-    catch (e) { throw new Error('עס איז נישט געלונגען צו פארבינדן. ביטע פרובירט נאכאמאל.'); }
+    catch (e) { throw new Error('ס׳איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.'); }
     var j = await r.json().catch(function () { return {}; });
-    if (!r.ok) { var x = new Error(j.error || 'Something went wrong. Please try again.'); x.status = r.status; throw x; }
+    if (!r.ok) { var x = new Error(C.yi(j.error) || 'ס׳איז עפעס נישט גוט געגאנגען. ביטע פרובירט נאכאמאל.'); x.status = r.status; throw x; }
     return j;
   }
   function done(kind, title, text, ref) {
@@ -26,21 +26,21 @@
   var callLine = function () { return V && V.phone ? '<br><span dir="ltr">' + esc(V.phone) + '</span>' : ''; };
 
   async function load() {
-    if (!CODE) return C.closed('דער לינק איז נישט גאנץ. ביטע עפנט אים נאכאמאל פון די טעקסט מעסעדזש.');
+    if (!CODE) return C.closed('דער לינק איז נישט גאנץ. ביטע עפנט אים נאכאמאל פון דעם טעקסט.');
     try { V = await api('view'); }
     catch (e) { return C.closed(e.message); }
     var st = V.status;
     if (st === 'paid') return done('ok', 'באצאלט – יישר כח!', 'לאקער <b dir="ltr">' + esc(V.locker) + '</b> איז אייערס פאר ' + esc(V.year) + '.' + extraNote(), V.ref ? 'Confirmation: ' + V.ref : '');
-    if (st === 'no') return done('no', 'אנגענומען', 'מיר האבן פארצייכנט אז איר דארפט נישט דעם לאקער. אויב ס׳איז א טעות, ביטע רופט די שול אפיס.' + callLine());
-    if (st === 'unclear') return done('wait', 'ביטע רופט די אפיס', 'מיר האבן נישט געקענט באשטעטיגן אייער צאלונג. ביטע רופט די שול אפיס איידער איר צאלט נאכאמאל.' + callLine());
-    if (st === 'released' || st === 'late') return done('no', 'די צייט איז פארביי', 'דער לעצטער טאג צו האלטן דעם לאקער איז פארביי. ביטע רופט די שול אפיס.' + callLine());
+    if (st === 'no') return done('no', 'גוט, פארשריבן', 'מיר האבן פארשריבן אז איר דארפט נישט דעם לאקער. אויב ס׳איז א טעות, ביטע רופט די שול אפיס.' + callLine());
+    if (st === 'unclear') return done('wait', 'ביטע רופט די אפיס', 'מיר ווייסן נישט צי ס׳איז דורכגעגאנגען. ביטע רופט די שול אפיס איידער איר באצאלט נאכאמאל.' + callLine());
+    if (st === 'released' || st === 'late') return done('no', 'די צייט איז פארביי', 'די צייט צו באצאלן פאר׳ן לאקער איז שוין פארביי. ביטע רופט די שול אפיס.' + callLine());
     $('who').textContent = V.name || '';
     $('lk').textContent = $('lk2').textContent = V.locker;
     $('yr').textContent = V.year;
     $('pr').textContent = money(V.price);
-    $('keep').innerHTML = 'איך וויל עס האלטן – באצאלן <small dir="ltr">' + money(V.price) + '</small>';
+    $('keep').innerHTML = 'איך האלט אים – באצאלן <small dir="ltr">' + money(V.price) + '</small>';
     $('when').innerHTML = V.deadline ? 'באצאלט ביז ' + lr(esc(usDate(V.deadline))) : '';
-    if (st === 'declined') $('when').innerHTML += '<br><span class="bad">אייער לעצטע קארטל איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.</span>';
+    if (st === 'declined') $('when').innerHTML += '<br><span class="bad">די לעצטע קארד איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.</span>';
     document.querySelectorAll('.demo').forEach(function (d) { d.hidden = !V.demo; });
     $('w-card').hidden = !V.ways.card; $('w-charity').hidden = !V.ways.charity;
     drawBal();
@@ -58,7 +58,7 @@
     if (!list.length) return;
     $('bal-list').innerHTML = list.map(function (i) {
       var d = i.date ? new Date(i.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
-      return '<button class="item" data-id="' + esc(i.id) + '"><span class="ck"></span><span class="tx"><span class="l" dir="auto">' + esc(i.label) + '</span><span class="d">' + esc(d) + (i.amount && i.amount !== i.open ? ' · התחייבות ' + money(i.amount) : '') + '</span></span><b>' + money(i.open) + '</b></button>';
+      return '<button class="item" data-id="' + esc(i.id) + '"><span class="ck"></span><span class="tx"><span class="l" dir="auto">' + esc(i.label) + '</span><span class="d">' + esc(d) + (i.amount && i.amount !== i.open ? ' · פון ' + money(i.amount) : '') + '</span></span><b>' + money(i.open) + '</b></button>';
     }).join('');
     $('bal-list').querySelectorAll('button').forEach(function (b) { b.onclick = function () { if (BUSY) return; PICK[b.dataset.id] = !PICK[b.dataset.id]; balChanged(); }; });
     $('h-mon').hidden = !V.monthly;
@@ -82,11 +82,11 @@
       var cur = +$('months').value || 0;
       $('months').innerHTML = ok.map(function (n) { return '<option value="' + n + '"' + (n === cur ? ' selected' : '') + '>' + n + ' חדשים</option>'; }).join('');
       var n = +$('months').value;
-      $('permo').textContent = money(Math.round(pickedSum() / n * 100) / 100) + ' א חודש, ' + n + ' חדשים, אויף די זעלבע קארטל. די ערשטע היינט.';
+      $('permo').textContent = money(Math.round(pickedSum() / n * 100) / 100) + ' יעדן חודש, ' + n + ' חדשים, פון די זעלבע קארד. דער ערשטער היינט.';
     }
     var s = pickedSum(), n2 = +$('months').value || 0, today = MODE === 'mon' && n2 ? Math.round(s / n2 * 100) / 100 : s;
     $('sum').innerHTML = '<div><span>לאקער ' + lr(esc(V.locker)) + '</span><b dir="ltr">' + money(V.price) + '</b></div>'
-      + (any() ? '<div><span>אנדערע חובות' + (MODE === 'mon' ? ' (ערשטע פון ' + n2 + ')' : '') + '</span><b dir="ltr">' + money(today) + '</b></div>' : '')
+      + (any() ? '<div><span>וואס איר זענט נאך שולדיג' + (MODE === 'mon' ? ' (ערשטער חודש)' : '') + '</span><b dir="ltr">' + money(today) + '</b></div>' : '')
       + '<div class="tot"><span>היינט</span><b dir="ltr">' + money(todayTotal()) + '</b></div>';
     if (WAY) payLabel();
   }
@@ -97,9 +97,9 @@
   $('months').onchange = balChanged;
   function extraNote() {
     var x = EXTRA; if (!x) return '';
-    if (x.state === 'approved') return '<div class="xnote ok">' + (x.months ? 'אייערע אנדערע חובות פון ' + lr(money(x.amount)) + ' זענען אויפגעשטעלט אויף ' + x.months + ' חודש׳ליכע צאלונגען.' : 'אייערע אנדערע חובות פון ' + lr(money(x.amount)) + ' זענען אויך באצאלט.') + '</div>';
-    if (x.state === 'declined') return '<div class="xnote bad">דער לאקער איז באצאלט, אבער די קארטל איז נישט דורכגעגאנגען פאר די אנדערע חובות (' + lr(money(x.amount)) + '). מען האט נישט געטשארדזשט דערפאר.</div>';
-    return '<div class="xnote bad">דער לאקער איז באצאלט. די אנדערע חובות (' + lr(money(x.amount)) + ') ' + (x.state === 'unclear' ? 'האבן נישט געקענט באשטעטיגט ווערן. ביטע רופט די אפיס איידער איר צאלט נאכאמאל.' : 'זענען נישט באצאלט: ' + esc(x.message || '')) + '</div>';
+    if (x.state === 'approved') return '<div class="xnote ok">' + (x.months ? 'די ' + lr(money(x.amount)) + ' וואס איר זענט נאך שולדיג ווערט באצאלט יעדן חודש, ' + x.months + ' חדשים.' : 'די ' + lr(money(x.amount)) + ' וואס איר זענט נאך שולדיג איז אויך באצאלט.') + '</div>';
+    if (x.state === 'declined') return '<div class="xnote bad">דער לאקער איז באצאלט. די ' + lr(money(x.amount)) + ' וואס איר זענט נאך שולדיג איז נישט דורכגעגאנגען, און מען האט דערפאר גארנישט גענומען.</div>';
+    return '<div class="xnote bad">דער לאקער איז באצאלט. ביי די ' + lr(money(x.amount)) + ' וואס איר זענט נאך שולדיג ' + (x.state === 'unclear' ? 'ווייסן מיר נישט צי ס׳איז דורכגעגאנגען. ביטע רופט די אפיס איידער איר באצאלט נאכאמאל.' : 'איז נישט דורכגעגאנגען: ' + esc(C.yi(x.message || ''))) + '</div>';
   }
 
   $('keep').onclick = function () {
@@ -108,7 +108,7 @@
     if (only) pick(only);
   };
   $('nope').onclick = async function () {
-    if (!confirm('איר דארפט נישט דעם לאקער? ער וועט ווערן פריי פאר אנדערע.\n\nYou don\'t need this locker? It will be freed for someone else.')) return;
+    if (!confirm('איר דארפט נישט דעם לאקער? מען וועט אים געבן פאר אן אנדערן.')) return;
     try { await api('no'); load(); } catch (e) { alert(e.message); }
   };
   document.querySelectorAll('.way').forEach(function (b) { b.onclick = function () { pick(b.dataset.w); }; });
@@ -127,7 +127,7 @@
     try {
       if (typeof DonorFuseHostedClient === 'undefined') await new Promise(function (res, rej) { var s = document.createElement('script'); s.src = 'https://donate.donorfuse.com/assets/hosted.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       await DonorFuseHostedClient.Init({ publicApiKey: V.publicKey, ccFieldId: 'CrecitCardNumberId', expFieldId: 'expDateId', cvvFieldId: 'cvvId' }, function () { HOSTED = true; if (WAY === 'card' && !BUSY) $('go').disabled = false; });
-    } catch (e) { err('די קארטל פעלדער האבן נישט געקענט לאדן. ביטע פרובירט נאכאמאל, אדער ניצט א צדקה קארטל.'); }
+    } catch (e) { err('די קארד פעלדער זענען נישט ארויפגעקומען. ביטע פרובירט נאכאמאל, אדער ניצט א צדקה קארד.'); }
   }
   C.cardWire('cc', function () { err(''); });
   function err(t) { $('perr').textContent = t || ''; }
@@ -137,17 +137,17 @@
     err('');
     if (WAY === 'charity') {
       var c = C.card('cc');
-      if (c.number.length < 12) return err('ביטע שרייבט דעם גאנצן קארטל נומער.');
-      if (!c.ok) return err('ביטע שרייבט ווען די קארטל גייט אויס (MM/YY).');
+      if (c.number.length < 12) return err('ביטע שרייבט דעם גאנצן קארד נומער.');
+      if (!c.ok) return err('ביטע שרייבט ווען די קארד עקספייערט (MM/YY).');
       pay = { charity: { number: c.number, exp: c.exp, cvv: c.cvv } };
     }
-    BUSY = true; C.busy(go, true, 'מען באצאלט...');
+    BUSY = true; C.busy(go, true, 'א מאמענט...');
     try {
       if (WAY === 'card') {
         if (V.demo) pay = { card: { token: 'demo-token', expDate: '', isDuplicate: false } };
         else {
           var t = await new Promise(function (res) { DonorFuseHostedClient.GenerateToken(res); });
-          if (!t || !t.success) throw new Error((t && t.error) || 'ביטע קוקט איבער די קארטל פרטים.');
+          if (!t || !t.success) throw new Error((t && t.error) || 'ביטע קוקט איבער די קארד.');
           pay = { card: { token: t.token, expDate: t.expDate, isDuplicate: !!t.isDuplicate } };
         }
       }
@@ -157,8 +157,8 @@
       C.cardClear('cc');
       BUSY = false; C.busy(go, false); payLabel();
       if (j.state === 'approved') { EXTRA = j.extra || null; return load(); }
-      if (j.state === 'unclear') return done('wait', 'ביטע רופט די אפיס', esc(j.message) + callLine());
-      err((j.message || 'The card was declined.') + ' ביטע פרובירט אן אנדערע קארטל.');
+      if (j.state === 'unclear') return done('wait', 'ביטע רופט די אפיס', esc(C.yi(j.message)) + callLine());
+      err(C.yi(j.message || 'Card was declined') + ' ביטע פרובירט אן אנדערע קארד.');
     } catch (e) {
       BUSY = false; C.busy(go, false); payLabel(); go.disabled = WAY === 'card' && !V.demo && !HOSTED; err(e.message);
     }

@@ -41,12 +41,39 @@
     var r;
     try {
       r = await fetch(API + path, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok }, body: body ? JSON.stringify(body) : undefined });
-    } catch (e) { var n = new Error('עס איז נישט געלונגען צו פארבינדן. ביטע פרובירט נאכאמאל.'); n.net = true; throw n; }
+    } catch (e) { var n = new Error('ס׳איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.'); n.net = true; throw n; }
     var j = await r.json().catch(function () { return {}; });
     if (r.status === 401 && !again) { sessionStorage.removeItem('cs-' + kind); await pass(); return call(path, body, true); }
-    if (!r.ok) { var x = new Error(j.error || 'Something went wrong.'); x.status = r.status; throw x; }
+    if (!r.ok) { var x = new Error(C.yi(j.error) || 'ס׳איז עפעס נישט גוט געגאנגען. ביטע פרובירט נאכאמאל.'); x.status = r.status; throw x; }
     return j;
   }
+  /* the kiosk answers in English; the common answers are said here in plain Yiddish */
+  var YI = [
+    [/^That PIN is not right/, 'דער קאוד איז נישט ריכטיג.'],
+    [/^That PIN has expired/, 'דער קאוד איז שוין אויסגעגאנגען. שיקט א נייעם.'],
+    [/^Too many wrong PINs/, 'צופיל מאל א פאלשער קאוד. שיקט א נייעם.'],
+    [/^Too many PINs were sent/, 'מען האט שוין געשיקט צופיל קאודס צו דעם נומער. ביטע ווארט 15 מינוט.'],
+    [/^Too many look-ups/, 'צופיל מאל פרובירט. ביטע ווארט א פאר מינוט.'],
+    [/^We did not find that phone number/, 'מיר האבן נישט געטראפן דעם נומער. ביטע רעדט מיט׳ן אפיס.'],
+    [/^Please enter the full 10-digit phone number|^Please enter your full 10-digit phone number/, 'ביטע לייגט אריין א גאנצן טעלעפאן נומער (10 ציפערן).'],
+    [/^Please enter your own cell phone number/, 'ביטע לייגט אריין אייער אייגענעם סעלפאון נומער.'],
+    [/^There is no cell phone on file/, 'מיר האבן נישט אייער סעלפאון נומער. ביטע רעדט מיט׳ן אפיס.'],
+    [/^Card was declined|^The card was declined|^Card declined/, 'די קארד איז נישט דורכגעגאנגען.'],
+    [/^Please check the card number/, 'ביטע קוקט איבער דעם קארד נומער.'],
+    [/^Please check the expiry date/, 'ביטע קוקט איבער ווען די קארד עקספייערט (MM/YY).'],
+    [/^That is a (bank|credit) card, not a charity card/, 'דאס איז א באנק קארד, נישט קיין צדקה קארד. דא גייט נאר א צדקה קארד.'],
+    [/^A payment is already in progress|^Your payment is already going through/, 'עס גייט שוין דורך. ביטע ווארט א מאמענט.'],
+    [/^The amount must be between \$([\d.]+) and \$([\d.]+)/, function (m) { return 'דער סכום דארף זיין צווישן $' + m[1] + ' און $' + m[2] + '.'; }],
+    [/^Please go back and enter your phone number again/, 'ביטע גייט צוריק און לייגט אריין אייער נומער נאכאמאל.'],
+    [/not open|not switched on/, 'מען קען דאס יעצט נישט טון דא. ביטע רעדט מיט׳ן אפיס.'],
+    [/^This link is not valid/, 'דער לינק איז נישט גוט. ביטע רופט די שול אפיס.'],
+    [/^Please call the shul office|^Please see the office|^Please call the office/, 'ביטע רופט די שול אפיס.'],
+  ];
+  C.yi = function (m) {
+    m = String(m || ''); if (!m) return m;
+    for (var i = 0; i < YI.length; i++) { var x = YI[i][0].exec(m); if (x) return typeof YI[i][1] === 'function' ? YI[i][1](x) : YI[i][1]; }
+    return m;
+  };
   C.get = function (p) { return call(p); };
   C.post = function (p, b) { return call(p, b || {}); };
 

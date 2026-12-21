@@ -309,9 +309,9 @@ const cardStep = (title) => `<section class="step panel" id="s-card" hidden>
     ${bar(title)}
     <div class="sum"><span id="cc-what" dir="auto"></span><b>$<span id="cc-amt"></span></b></div>
     <div class="cardf">
-      <div class="n"><label class="f" for="cc-num">צדקה קארטל נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" data-focus></div>
-      <div><label class="f" for="cc-exp">גילטיג ביז</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
-      <div><label class="f" for="cc-cvv">CVV, אויב ס׳איז דא</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
+      <div class="n"><label class="f" for="cc-num">צדקה קארד נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" data-focus></div>
+      <div><label class="f" for="cc-exp">Exp (MM/YY)</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
+      <div><label class="f" for="cc-cvv">CVV (אויב דא)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
     </div>
     <p class="cards">OJC · Matbia · Pledger · Donors Fund</p>
     <p class="err" id="cc-err"></p>
@@ -366,52 +366,52 @@ const payPage = appPage({
   title: 'באצאלן א חשבון', en: 'See your balance and pay', docTitle: 'Pay my bill · Cascade Shul', js: 'pay.js',
   steps: `<section class="step panel" id="s-phone" hidden>
     ${bar('לייגט אריין אייער טעלעפאן', false)}
-    <p class="lead">דער נומער וואס די שול האט ביי זיך. מיר שיקן א PIN צו אייער סעל.</p>
+    <p class="lead">דער נומער וואס די שול האט פון אייך. מיר וועלן שיקן א קאוד צו אייער סעלפאון.</p>
     <input class="in ltr" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123" data-focus>
     <p class="err" id="ph-err"></p>
     <button class="btn" id="ph-go">ווייטער</button>
   </section>
   <section class="step panel" id="s-pin" hidden>
     ${bar('עפענען אייער חשבון')}
-    <p class="lead">כדי צו עפענען אייער חשבון שיקן מיר א PIN צום סעל נומער ביי די שול, וואס ענדיגט זיך מיט <b id="pin-to"></b>.</p>
-    <button class="btn" id="pin-sms">טעקסט מיר דעם PIN</button>
-    <button class="btn lt" id="pin-call">רופט מיר מיט׳ן PIN</button>
+    <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון וואס ענדיגט זיך מיט <b id="pin-to"></b>.</p>
+    <button class="btn" id="pin-sms">שיקט מיר א טעקסט</button>
+    <button class="btn lt" id="pin-call">רופט מיך</button>
     <p class="err" id="pin-err"></p>
-    <p class="hint">נאר ווער עס האלט דעם סעל וואס די שול האט ביי זיך קען עפענען דעם חשבון.</p>
+    <p class="hint">אזוי קען קיינער אנדערש נישט אריינקוקן אין אייער חשבון.</p>
   </section>
   <section class="step panel" id="s-code" hidden>
     ${bar('עפענען אייער חשבון')}
     <p class="lead" id="code-to"></p>
     <input class="in pin" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="5" placeholder="•••••" data-focus>
     <p class="err" id="code-err"></p>
-    <button class="btn" id="code-go">עפענען</button>
-    <button class="link" id="code-again" type="button">שיקט א נייעם PIN</button>
+    <button class="btn" id="code-go">ווייטער</button>
+    <button class="link" id="code-again" type="button">שיקט נאכאמאל</button>
   </section>
   <section class="step panel" id="s-pick" hidden>
     ${bar('קלייבט אויס דעם חשבון')}
     <div id="pick-list"></div>
   </section>
   <section class="step panel" id="s-bal" hidden>
-    ${bar('אייער באלאנס')}
+    ${bar('אייער חשבון')}
     <p class="who" id="bal-name" dir="auto" style="text-align:center;margin:0"></p>
     <div class="big"><small>$</small><span id="bal-amt"></span></div>
-    <p class="lead" id="bal-none" style="text-align:center" hidden>איר האט נישט קיין אפענעם באלאנס. א יישר כח!</p>
+    <p class="lead" id="bal-none" style="text-align:center" hidden>איר זענט גארנישט שולדיג. א שיינעם דאנק!</p>
     <div id="bal-pay">
       <div id="bal-items"></div>
       <button class="btn" id="pay-full"></button>
-      <div id="other-wrap"><label class="f" for="other">אדער באצאלט אן אנדער סכום</label>
+      <div id="other-wrap"><label class="f" for="other">אדער שרייבט וויפיל איר ווילט באצאלן</label>
         <div class="other"><div class="money" style="flex:1"><input class="in ltr" id="other" inputmode="decimal" autocomplete="off" placeholder="0.00"></div><button class="btn lt" id="other-go">באצאלן</button></div></div>
-      <button class="btn lt" id="pay-month">באצאלן חודש׳ליך<small>די ערשטע צאלונג היינט, דערנאך איינמאל א חודש</small></button>
+      <button class="btn lt" id="pay-month">צעטיילן אויף חדשים<small>א טייל היינט, און דער רעשט יעדן חודש</small></button>
       <p class="err" id="bal-err"></p>
     </div>
   </section>
   <section class="step panel" id="s-plan" hidden>
-    ${bar('חודש׳ליכע צאלונגען')}
+    ${bar('צעטיילן אויף חדשים')}
     <p class="cap">סך הכל</p><div class="big"><small>$</small><span id="plan-amt"></span></div>
     <div id="plan-list"></div>
-    <p class="hint">די ערשטע צאלונג ווערט געטשארדזשט היינט, דערנאך איינמאל א חודש, אויף די זעלבע קארטל.</p>
+    <p class="hint">דער ערשטער טייל ווערט באצאלט היינט, און דערנאך יעדן חודש פון די זעלבע קארד.</p>
   </section>
-  ${cardStep('באצאלן מיט א צדקה קארטל')}
+  ${cardStep('באצאלן מיט א צדקה קארד')}
   ${resultStep}`,
 });
 const givePage = appPage({
@@ -422,20 +422,20 @@ const givePage = appPage({
   <section class="step panel" id="s-amount" hidden>
     <div class="bar">${backBtn}<span class="who" id="amt-fund" dir="auto"></span></div>
     <div class="amts" id="amt-list"></div>
-    <label class="f" for="amt-other">אדער אן אנדער סכום</label>
+    <label class="f" for="amt-other">אדער שרייבט א סכום</label>
     <div class="money"><input class="in ltr" id="amt-other" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
     <p class="err" id="amt-err"></p>
     <button class="btn" id="amt-go" disabled>ווייטער</button>
   </section>
   <section class="step panel" id="s-who" hidden>
-    ${bar('אייערע פרטים')}
+    ${bar('אייער נאמען')}
     <p class="lead">פאר די קבלה.</p>
     <label class="f" for="who-name">נאמען</label><input class="in" id="who-name" autocomplete="name" dir="auto" data-focus>
     <label class="f" for="who-phone">טעלעפאן</label><input class="in ltr" id="who-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123">
     <p class="err" id="who-err"></p>
-    <button class="btn" id="who-go">ווייטער צום באצאלן</button>
+    <button class="btn" id="who-go">ווייטער</button>
   </section>
-  ${cardStep('געבן מיט א צדקה קארטל')}
+  ${cardStep('צדקה קארד')}
   ${resultStep}`,
 });
 const lockersPage = appPage({
@@ -447,31 +447,31 @@ const lockersPage = appPage({
     <div class="tags"><div class="tagb"><small>לאקער</small><b id="lk" dir="ltr"></b></div><div class="tagb"><small id="yr"></small><b id="pr" dir="ltr"></b></div></div>
     <p class="cap" id="when"></p>
     <button class="btn" id="keep"></button>
-    <button class="btn lt" id="nope">איך דארף עס נישט מער</button>
-    <p class="hint" style="text-align:center">דער לאקער ווערט נאר אפגעהאלטן ווען עס איז באצאלט.</p>
+    <button class="btn lt" id="nope">איך דארף אים נישט מער</button>
+    <p class="hint" style="text-align:center">דער לאקער בלייבט אייערס נאר ווען ער איז באצאלט.</p>
   </section>
   <section class="step panel" id="s-pay" hidden>
     <div class="bar">${backBtn}<span class="who">לאקער <bdi dir="ltr" id="lk2"></bdi></span></div>
     <p class="demo" hidden>Test mode — nothing will be charged</p>
     <div id="bal" hidden>
-      <p class="hint" style="margin-top:0">אייערע אנדערע אפענע חובות — צייכנט אן וואס איר ווילט באצאלן אויך (נישט מוז).</p>
+      <p class="hint" style="margin-top:0">איר זענט אויך שולדיג די זאכן. ווילט איר זיי באצאלן מיט? (נישט מוז)</p>
       <div id="bal-list"></div>
       <div id="bal-how" hidden>
-        <div class="seg"><button type="button" id="h-now" class="on">אלעס יעצט</button><button type="button" id="h-mon">חודש׳ליך</button></div>
+        <div class="seg"><button type="button" id="h-now" class="on">אלעס היינט</button><button type="button" id="h-mon">יעדן חודש א טייל</button></div>
         <div id="mon-row" hidden><select class="in" id="months"></select><p class="cap" id="permo" style="margin-top:6px"></p></div>
       </div>
     </div>
     <div class="sum2" id="sum"></div>
     <label class="f">וויאזוי ווילט איר באצאלן?</label>
     <div class="ways">
-      <button class="way" id="w-charity" data-w="charity" type="button"><b>צדקה קארטל</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
-      <button class="way" id="w-card" data-w="card" type="button"><b>קרעדיט קארטל</b><small dir="ltr">Credit card</small></button>
+      <button class="way" id="w-charity" data-w="charity" type="button"><b>צדקה קארד</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
+      <button class="way" id="w-card" data-w="card" type="button"><b>קרעדיט קארד</b><small dir="ltr">Credit card</small></button>
     </div>
     <div id="f-charity" hidden>
       <div class="cardf">
-        <div class="n"><label class="f" for="cc-num">קארטל נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
-        <div><label class="f" for="cc-exp">גילטיג ביז</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
-        <div><label class="f" for="cc-cvv">CVV, אויב ס׳איז דא</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
+        <div class="n"><label class="f" for="cc-num">קארד נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
+        <div><label class="f" for="cc-exp">Exp (MM/YY)</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
+        <div><label class="f" for="cc-cvv">CVV (אויב דא)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
       </div>
     </div>
     <div id="f-card" hidden dir="ltr">
@@ -480,7 +480,7 @@ const lockersPage = appPage({
     </div>
     <p class="err" id="perr"></p>
     <button class="btn" id="go" hidden></button>
-    <p class="hint" style="text-align:center">דער לאקער ווערט באצאלט איינמאל, אינגאנצן.</p>
+    <p class="hint" style="text-align:center">דער לאקער ווערט באצאלט אינגאנצן אויף איינמאל.</p>
     ${lock}
   </section>
   <section class="step panel" id="s-done" hidden style="text-align:center">

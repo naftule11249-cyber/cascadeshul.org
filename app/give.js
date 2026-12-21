@@ -16,8 +16,8 @@
 
   async function boot() {
     try { CFG = await C.start('give'); }
-    catch (e) { return C.closed(e.closed ? 'נדבות אנליין איז יעצט נישט אפן. ביטע רעדט מיט׳ן אפיס.' : e.message); }
-    if (!CFG.give || !(CFG.funds || []).length) return C.closed('נדבות אנליין איז יעצט נישט אפן. ביטע רעדט מיט׳ן אפיס.');
+    catch (e) { return C.closed(e.closed ? 'מען קען יעצט נישט געבן דא. ביטע רעדט מיט׳ן אפיס.' : e.message); }
+    if (!CFG.give || !(CFG.funds || []).length) return C.closed('מען קען יעצט נישט געבן דא. ביטע רעדט מיט׳ן אפיס.');
     $('fund-list').innerHTML = CFG.funds.map(function (f, i) {
       return '<button class="tile" data-i="' + i + '"><span class="ibox">' + ic(f.icon) + '</span><span class="txt"><span class="fn" dir="auto">' + esc(f.name) + '</span>' + (f.sub ? '<span class="fs" dir="auto">' + esc(f.sub) + '</span>' : '') + '</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg></button>';
     }).join('');
@@ -44,7 +44,7 @@
     err('amt-err', '');
   }
   $('amt-go').onclick = function () {
-    if (G.amount > (CFG.maxAmount || 5000) && !G.tier) return err('amt-err', 'דאס מערסטע דא איז $' + fmt(CFG.maxAmount || 5000) + '.');
+    if (G.amount > (CFG.maxAmount || 5000) && !G.tier) return err('amt-err', 'דא קען מען געבן ביז $' + fmt(CFG.maxAmount || 5000) + '.');
     err('who-err', ''); C.show('s-who');
   };
 
@@ -67,8 +67,8 @@
   C.cardWire('cc', function () { if (!$('cc-go').classList.contains('busy')) $('cc-go').disabled = !C.card('cc').ok; err('cc-err', ''); });
   $('cc-go').onclick = async function () {
     var c = C.card('cc'); if (!c.ok) return;
-    if (C.bankCard(c.number)) { C.cardClear('cc'); this.disabled = true; return err('cc-err', 'דאס איז א באנק קארטל, נישט קיין צדקה קארטל. דא קען מען געבן נאר מיט א צדקה קארטל.'); }
-    C.busy(this, true, 'מען שיקט...');
+    if (C.bankCard(c.number)) { C.cardClear('cc'); this.disabled = true; return err('cc-err', 'דאס איז א באנק קארד, נישט קיין צדקה קארד. דא גייט נאר א צדקה קארד.'); }
+    C.busy(this, true, 'א מאמענט...');
     try {
       var j = await C.post('/api/give/charge', { target: { kind: 'fund', id: G.fund.id }, amount: G.amount, tier: G.tier, donor: { name: $('who-name').value.trim(), phone: $('who-phone').value }, method: 'charity', charity: { number: c.number, exp: c.exp, cvv: c.cvv } });
       C.cardClear('cc'); C.busy(this, false, payLabel()); this.disabled = true;
@@ -79,10 +79,10 @@
   function result(j) {
     var ok = j.state === 'approved';
     $('s-result').classList.toggle('bad', !ok);
-    $('res-h').textContent = ok ? 'ישר כח!' : j.state === 'unclear' ? 'מיר האבן נישט באקומען קיין ענטפער' : 'די קארטל איז נישט דורכגעגאנגען';
+    $('res-h').textContent = ok ? 'יישר כח!' : j.state === 'unclear' ? 'מיר ווייסן נישט צי ס׳איז דורכגעגאנגען' : 'די קארד איז נישט דורכגעגאנגען';
     $('res-m').innerHTML = ok
-      ? 'אייער נדבה פון <b>$' + money(G.amount) + '</b>' + (G.tier ? ' <b>(' + esc(G.tier) + ')</b>' : '') + ' צו <b>' + esc(G.fund.name) + '</b> איז אנגענומען געווארן.<br>תזכו למצוות!'
-      : esc(j.message || (j.state === 'unclear' ? 'ביטע רעדט מיט׳ן אפיס איידער איר גיט נאכאמאל.' : 'ביטע פרובירט נאכאמאל, אדער מיט אן אנדערע קארטל.'));
+      ? 'מיר האבן באקומען אייער נדבה פון <b>$' + money(G.amount) + '</b>' + (G.tier ? ' <b>(' + esc(G.tier) + ')</b>' : '') + ' פאר <b>' + esc(G.fund.name) + '</b>.<br>תזכו למצוות!'
+      : esc(C.yi(j.message) || (j.state === 'unclear' ? 'ביטע רעדט מיט׳ן אפיס איידער איר גיט נאכאמאל.' : 'ביטע פרובירט נאכאמאל, אדער מיט אן אנדערע קארד.'));
     $('res-ref').textContent = ok && (j.ref || j.masked) ? [j.ref ? 'Ref ' + j.ref : '', j.masked || ''].join('  ').trim() : '';
     $('res-again').hidden = ok || j.state === 'unclear';
     C.show('s-result');
