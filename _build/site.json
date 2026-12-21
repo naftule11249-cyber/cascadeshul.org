@@ -44,6 +44,13 @@
       "icon": "bill",
       "href": "https://shul-kiosk.cylc11206.workers.dev/pay",
       "status": "live"
+    },
+    {
+      "title": "געבן א נדבה",
+      "en": "Give to the shul's campaign and funds",
+      "icon": "heart",
+      "href": "https://shul-kiosk.cylc11206.workers.dev/give",
+      "status": "soon"
     }
   ],
   "groups": {
