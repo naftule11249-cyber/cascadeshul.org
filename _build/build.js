@@ -480,7 +480,7 @@ const lockersPage = appPage({
     <div class="bar">${backBtn}<span class="who">לאקער <bdi dir="ltr" id="lk2"></bdi></span></div>
     <p class="demo" hidden>Test mode — nothing will be charged</p>
     <div id="bal" hidden>
-      <p class="hint" style="margin-top:0">איר זענט אויך שולדיג די זאכן. ווילט איר זיי באצאלן מיט? (נישט מוז)</p>
+      <p class="hint" style="margin-top:0">איר זענט אויך שולדיג די זאכן. אויב איר ווילט, קענט איר זיי באצאלן מיט׳ן לאקער.</p>
       <div id="bal-list"></div>
       <div id="bal-how" hidden>
         <div class="seg"><button type="button" id="h-now" class="on">אלעס היינט</button><button type="button" id="h-mon">יעדן חודש א טייל</button></div>
