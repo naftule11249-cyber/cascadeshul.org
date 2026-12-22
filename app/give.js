@@ -80,18 +80,22 @@
     $('cc-what').textContent = G.fund.name + (G.tier ? ' · ' + G.tier + (G.day ? ' – ' + G.day : '') : '');
     $('cc-amt').textContent = money(G.amount);
     $('cc-go').textContent = payLabel(); $('cc-go').disabled = true;
+    if (!WAYS) WAYS = C.cardWays(CFG, $('cc-go'));
+    WAYS.open();
     C.show('s-card');
   }
-  C.cardWire('cc', function () { if (!$('cc-go').classList.contains('busy')) $('cc-go').disabled = !C.card('cc').ok; err('cc-err', ''); });
+  var WAYS = null;
+  C.cardWire('cc', function () { if (WAYS) WAYS.refresh(); err('cc-err', ''); });
   $('cc-go').onclick = async function () {
-    var c = C.card('cc'); if (!c.ok) return;
-    if (C.bankCard(c.number)) { C.cardClear('cc'); this.disabled = true; return err('cc-err', 'דאס איז א באנק קארד, נישט קיין צדקה קארד. דא גייט נאר א צדקה קארד.'); }
+    var c = C.card('cc'); if (WAYS.way === 'charity' && !c.ok) return;
+    if (WAYS.way === 'charity' && C.bankCard(c.number)) { C.cardClear('cc'); this.disabled = true; return err('cc-err', 'דאס איז א באנק קארד, נישט קיין צדקה קארד. דא גייט נאר א צדקה קארד.'); }
     C.busy(this, true, 'א מאמענט...');
     try {
-      var j = await C.post('/api/give/charge', { target: { kind: 'fund', id: G.fund.id }, amount: G.amount, tier: G.day ? (G.tier + ' – ' + G.day).slice(0, 40) : G.tier, donor: { name: $('who-name').value.trim(), phone: $('who-phone').value }, method: 'charity', charity: { number: c.number, exp: c.exp, cvv: c.cvv } });
+      var pay = await WAYS.payload();
+      var j = await C.post('/api/give/charge', Object.assign({ target: { kind: 'fund', id: G.fund.id }, amount: G.amount, tier: G.day ? (G.tier + ' – ' + G.day).slice(0, 40) : G.tier, donor: { name: $('who-name').value.trim(), phone: $('who-phone').value } }, pay));
       C.cardClear('cc'); C.busy(this, false, payLabel()); this.disabled = true;
       result(j);
-    } catch (e) { C.busy(this, false, payLabel()); this.disabled = !C.card('cc').ok; err('cc-err', e.message); }
+    } catch (e) { C.busy(this, false, payLabel()); WAYS.refresh(); err('cc-err', e.message); }
   };
 
   function result(j) {

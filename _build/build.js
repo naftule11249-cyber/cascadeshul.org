@@ -329,15 +329,28 @@ const backBtn = `<button class="bk" type="button" onclick="CS.back()"><svg viewB
 const st = (t) => heb(t, { weight: 'medium', size: 40, cls: 'st' });
 const bar = (t, back = true) => `<div class="bar">${back ? backBtn : ''}${st(t)}</div>`;
 const lock = `<p class="lock"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Secure · the card is not saved</p>`;
-const cardStep = (title) => `<section class="step panel" id="s-card" hidden>
-    ${bar(title)}
+const cardStep = (title, title2) => `<section class="step panel" id="s-card" hidden>
+    <div id="bar-one">${bar(title)}</div><div id="bar-two" hidden>${bar(title2)}</div>
     <div class="sum"><span id="cc-what" dir="auto"></span><b>$<span id="cc-amt"></span></b></div>
+    <div id="cc-ways" hidden>
+      <label class="f">וויאזוי ווילט איר באצאלן?</label>
+      <div class="ways">
+        <button class="way" id="w-charity" type="button"><b>צדקה קארד</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
+        <button class="way" id="w-card" type="button"><b>קרעדיט קארד</b><small dir="ltr">Credit card</small></button>
+      </div>
+    </div>
+    <div id="f-charity">
     <div class="cardf">
       <div class="n"><label class="f" for="cc-num">צדקה קארד נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" data-focus></div>
       <div><label class="f" for="cc-exp">Exp (MM/YY)</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
       <div><label class="f" for="cc-cvv">CVV (אויב דא)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
     </div>
     <p class="cards">OJC · Matbia · Pledger · Donors Fund</p>
+    </div>
+    <div id="f-card" hidden dir="ltr">
+      <label class="f">Card number</label><div class="hf" id="CrecitCardNumberId"></div>
+      <div class="cardf"><div><label class="f">Expiry</label><div class="hf" id="expDateId"></div></div><div><label class="f">CVV</label><div class="hf" id="cvvId"></div></div></div>
+    </div>
     <p class="err" id="cc-err"></p>
     <button class="btn" id="cc-go" disabled></button>
     ${lock}
@@ -439,7 +452,7 @@ const payPage = appPage({
     <div id="plan-list"></div>
     <p class="hint">דער ערשטער טייל ווערט באצאלט היינט, און דערנאך יעדן חודש פון די זעלבע קארד.</p>
   </section>
-  ${cardStep('באצאלן מיט א צדקה קארד')}
+  ${cardStep('באצאלן מיט א צדקה קארד', 'באצאלן')}
   ${resultStep}`,
 });
 const givePage = appPage({ bg: true,
@@ -465,7 +478,7 @@ const givePage = appPage({ bg: true,
     <p class="err" id="who-err"></p>
     <button class="btn" id="who-go">ווייטער</button>
   </section>
-  ${cardStep('צדקה קארד')}
+  ${cardStep('צדקה קארד', 'באצאלן')}
   ${resultStep}`,
 });
 const lockersPage = appPage({

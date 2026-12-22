@@ -119,18 +119,22 @@
     $('cc-what').textContent = B.months ? '$' + money(Math.round(B.amount / B.months * 100) / 100) + ' יעדן חודש, ' + B.months + ' חדשים' : B.m.name;
     $('cc-amt').textContent = money(B.amount);
     $('cc-go').textContent = payLabel(); $('cc-go').disabled = true;
+    if (!WAYS) WAYS = C.cardWays(CFG, $('cc-go'));
+    WAYS.open();
     C.show('s-card');
   }
-  C.cardWire('cc', function () { if (!$('cc-go').classList.contains('busy')) $('cc-go').disabled = !C.card('cc').ok; err('cc-err', ''); });
+  var WAYS = null;
+  C.cardWire('cc', function () { if (WAYS) WAYS.refresh(); err('cc-err', ''); });
   $('cc-go').onclick = async function () {
-    var c = C.card('cc'); if (!c.ok) return;
-    if (C.bankCard(c.number)) { C.cardClear('cc'); this.disabled = true; return err('cc-err', 'דאס איז א באנק קארד, נישט קיין צדקה קארד. דא גייט נאר א צדקה קארד.'); }
+    var c = C.card('cc'); if (WAYS.way === 'charity' && !c.ok) return;
+    if (WAYS.way === 'charity' && C.bankCard(c.number)) { C.cardClear('cc'); this.disabled = true; return err('cc-err', 'דאס איז א באנק קארד, נישט קיין צדקה קארד. דא גייט נאר א צדקה קארד.'); }
     C.busy(this, true, 'א מאמענט...');
     try {
-      var j = await C.post('/api/bill/charge', { target: { kind: 'bill', id: B.m.id, pledges: B.sel.length ? B.sel : undefined }, amount: B.amount, bill: B.token, method: 'charity', months: B.months || undefined, charity: { number: c.number, exp: c.exp, cvv: c.cvv } });
+      var pay = await WAYS.payload();
+      var j = await C.post('/api/bill/charge', Object.assign({ target: { kind: 'bill', id: B.m.id, pledges: B.sel.length ? B.sel : undefined }, amount: B.amount, bill: B.token, months: B.months || undefined }, pay));
       C.cardClear('cc'); C.busy(this, false, payLabel()); this.disabled = true;
       result(j);
-    } catch (e) { C.busy(this, false, payLabel()); this.disabled = !C.card('cc').ok; err('cc-err', e.message); }
+    } catch (e) { C.busy(this, false, payLabel()); WAYS.refresh(); err('cc-err', e.message); }
   };
 
   /* 7 - the answer */

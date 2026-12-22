@@ -94,6 +94,42 @@
   };
   C.cardClear = function (pre) { ['num', 'exp', 'cvv'].forEach(function (k) { C.$(pre + '-' + k).value = ''; }); };
 
+  /* the typed credit card (2026-12-22): Donor Fuse's own secure boxes (hosted.js), so the number never passes through us.
+     Shown only once the office has put Donor Fuse's public key in (kiosk admin > Bills); until then the page is charity card only. */
+  C.cardWays = function (CFG, go, onPick) {
+    var b = CFG.bills || {}, avail = !!(b.ways && b.ways.card && b.publicKey && !b.dfDemo), ready = false, loading = null;
+    var W = { way: 'charity', avail: avail };
+    function hosted() {
+      if (ready || loading) return;
+      loading = (async function () {
+        if (typeof DonorFuseHostedClient === 'undefined') await new Promise(function (res, rej) { var s = document.createElement('script'); s.src = 'https://donate.donorfuse.com/assets/hosted.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        await DonorFuseHostedClient.Init({ publicApiKey: b.publicKey, ccFieldId: 'CrecitCardNumberId', expFieldId: 'expDateId', cvvFieldId: 'cvvId' }, function () { ready = true; W.refresh(); });
+      })().catch(function () { loading = null; C.$('cc-err').textContent = 'די קרעדיט קארד איז נישט ארויפגעקומען. ביטע פרובירט נאכאמאל, אדער ניצט א צדקה קארד.'; });
+    }
+    W.refresh = function () { if (!go.classList.contains('busy')) go.disabled = W.way === 'card' ? !ready : !C.card('cc').ok; };
+    W.pick = function (w) {
+      W.way = w; C.$('cc-err').textContent = '';
+      C.$('w-charity').classList.toggle('on', w === 'charity'); C.$('w-card').classList.toggle('on', w === 'card');
+      C.$('f-charity').hidden = w !== 'charity'; C.$('f-card').hidden = w !== 'card';
+      if (w === 'card') hosted();
+      W.refresh(); if (onPick) onPick(w);
+    };
+    W.open = function () {
+      C.$('cc-ways').hidden = !avail; C.$('bar-one').hidden = avail; C.$('bar-two').hidden = !avail;
+      W.pick('charity');
+    };
+    /* what goes with the charge: the charity card typed here, or a one-time token from Donor Fuse's boxes */
+    W.payload = async function () {
+      if (W.way === 'charity') { var c = C.card('cc'); return { method: 'charity', charity: { number: c.number, exp: c.exp, cvv: c.cvv } }; }
+      var t = await new Promise(function (res) { DonorFuseHostedClient.GenerateToken(res); });
+      if (!t || !t.success) throw new Error(C.yi(t && t.error) || 'ביטע קוקט איבער די קארד.');
+      return { method: 'card', card: { token: t.token, expDate: t.expDate, isDuplicate: !!t.isDuplicate } };
+    };
+    C.$('w-charity').onclick = function () { W.pick('charity'); };
+    C.$('w-card').onclick = function () { W.pick('card'); };
+    return W;
+  };
+
   C.busy = function (btn, on, label) { btn.disabled = !!on; if (label != null) btn.textContent = label; btn.classList.toggle('busy', !!on); };
   C.closed = function (msg) { C.$('closed-msg').textContent = msg || ''; C.show('s-closed'); };
 })();

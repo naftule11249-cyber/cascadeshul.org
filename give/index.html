@@ -240,14 +240,27 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
     <button class="btn" id="who-go">ווייטער</button>
   </section>
   <section class="step panel" id="s-card" hidden>
-    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><svg class="st" role="img" aria-label="צדקה קארד" viewBox="-2 -24.8 196.4 36.8" style="aspect-ratio:5.3365"><path d="M19.863 -20.957L19.863 -16.758L17.344 -16.758L17.344 0L11.504 0L11.504 -16.758L1.504 -16.758L1.504 -20.957L19.863 -20.957M38.809 -20.957L38.809 0L33.008 0L33.008 -16.758L22.969 -16.758L22.969 -20.957L38.809 -20.957M57.52 -9.355L64.531 0L57.891 0L50.176 -10.762L47.891 0L42.129 0L45.293 -13.086L48.496 -13.086L42.617 -20.957L49.297 -20.957L55.801 -11.992L57.891 -20.957L63.574 -20.957L60.566 -9.355L57.52 -9.355M86.719 -20.957L86.719 -9.316Q86.719 0 77.363 0L77.363 0L73.848 0L73.848 5L68.047 5L68.047 -10.918L73.848 -12.715L73.848 -4.004L76.152 -4.004Q78.672 -4.004 79.775 -5.166Q80.879 -6.328 80.879 -9.004L80.879 -9.004L80.879 -16.758L67.441 -16.758L67.441 -20.957L86.719 -20.957M120.625 -20.957L120.625 0L114.785 0L114.785 -16.758L101.504 -16.758L101.504 -20.957L120.625 -20.957M107.422 -12.793L107.422 0L101.621 0L101.621 -10.996L107.422 -12.793M145.078 -20.957L145.078 -9.316Q145.078 0 135.723 0L135.723 0L132.207 0L132.207 5L126.406 5L126.406 -10.918L132.207 -12.715L132.207 -4.004L134.512 -4.004Q137.031 -4.004 138.135 -5.166Q139.238 -6.328 139.238 -9.004L139.238 -9.004L139.238 -16.758L125.801 -16.758L125.801 -20.957L145.078 -20.957M167.344 -20.957L167.344 -16.758L164.824 -16.758L164.824 0L158.984 0L158.984 -16.758L148.984 -16.758L148.984 -20.957L167.344 -20.957M184.922 -20.957L190.762 -20.957L188.203 -9.199L184.688 -9.199L189.805 -2.168L189.805 0L171.055 0L171.055 -4.199L181.973 -4.199L169.727 -20.957L176.641 -20.957L183.086 -11.602L184.922 -20.957" fill="#3E3210"/></svg></div>
+    <div id="bar-one"><div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><svg class="st" role="img" aria-label="צדקה קארד" viewBox="-2 -24.8 196.4 36.8" style="aspect-ratio:5.3365"><path d="M19.863 -20.957L19.863 -16.758L17.344 -16.758L17.344 0L11.504 0L11.504 -16.758L1.504 -16.758L1.504 -20.957L19.863 -20.957M38.809 -20.957L38.809 0L33.008 0L33.008 -16.758L22.969 -16.758L22.969 -20.957L38.809 -20.957M57.52 -9.355L64.531 0L57.891 0L50.176 -10.762L47.891 0L42.129 0L45.293 -13.086L48.496 -13.086L42.617 -20.957L49.297 -20.957L55.801 -11.992L57.891 -20.957L63.574 -20.957L60.566 -9.355L57.52 -9.355M86.719 -20.957L86.719 -9.316Q86.719 0 77.363 0L77.363 0L73.848 0L73.848 5L68.047 5L68.047 -10.918L73.848 -12.715L73.848 -4.004L76.152 -4.004Q78.672 -4.004 79.775 -5.166Q80.879 -6.328 80.879 -9.004L80.879 -9.004L80.879 -16.758L67.441 -16.758L67.441 -20.957L86.719 -20.957M120.625 -20.957L120.625 0L114.785 0L114.785 -16.758L101.504 -16.758L101.504 -20.957L120.625 -20.957M107.422 -12.793L107.422 0L101.621 0L101.621 -10.996L107.422 -12.793M145.078 -20.957L145.078 -9.316Q145.078 0 135.723 0L135.723 0L132.207 0L132.207 5L126.406 5L126.406 -10.918L132.207 -12.715L132.207 -4.004L134.512 -4.004Q137.031 -4.004 138.135 -5.166Q139.238 -6.328 139.238 -9.004L139.238 -9.004L139.238 -16.758L125.801 -16.758L125.801 -20.957L145.078 -20.957M167.344 -20.957L167.344 -16.758L164.824 -16.758L164.824 0L158.984 0L158.984 -16.758L148.984 -16.758L148.984 -20.957L167.344 -20.957M184.922 -20.957L190.762 -20.957L188.203 -9.199L184.688 -9.199L189.805 -2.168L189.805 0L171.055 0L171.055 -4.199L181.973 -4.199L169.727 -20.957L176.641 -20.957L183.086 -11.602L184.922 -20.957" fill="#3E3210"/></svg></div></div><div id="bar-two" hidden><div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><svg class="st" role="img" aria-label="באצאלן" viewBox="-2 -24.8 130.6 36.8" style="aspect-ratio:3.5500"><path d="M11.387 -20.957L11.387 5L5.586 5L5.586 -16.758L1.582 -16.758L1.582 -20.957L11.387 -20.957M33.125 -20.957L33.125 -8.125Q33.125 0 24.551 0L24.551 0L19.004 0L19.004 -4.199L23.359 -4.199Q25.723 -4.199 26.602 -5.234L26.602 -5.234Q27.324 -6.074 27.324 -8.008L27.324 -8.008L27.324 -16.758L15.996 -16.758L15.996 -25.957L21.797 -25.957L21.797 -20.957L33.125 -20.957M50.801 -9.355L57.813 0L51.172 0L43.457 -10.762L41.172 0L35.41 0L38.574 -13.086L41.777 -13.086L35.898 -20.957L42.578 -20.957L49.082 -11.992L51.172 -20.957L56.855 -20.957L53.848 -9.355L50.801 -9.355M74.316 -20.957L80.156 -20.957L77.598 -9.199L74.082 -9.199L79.199 -2.168L79.199 0L60.449 0L60.449 -4.199L71.367 -4.199L59.121 -20.957L66.035 -20.957L72.48 -11.602L74.316 -20.957M97.676 -9.355L104.688 0L98.047 0L90.332 -10.762L88.047 0L82.285 0L85.449 -13.086L88.652 -13.086L82.773 -20.957L89.453 -20.957L95.957 -11.992L98.047 -20.957L103.73 -20.957L100.723 -9.355L97.676 -9.355M125.254 -4.199L125.254 0L107.207 0L107.207 -4.199L117.246 -4.199L117.246 -16.758L107.402 -16.758L107.402 -20.957L123.047 -20.957L123.047 -4.199L125.254 -4.199" fill="#3E3210"/></svg></div></div>
     <div class="sum"><span id="cc-what" dir="auto"></span><b>$<span id="cc-amt"></span></b></div>
+    <div id="cc-ways" hidden>
+      <label class="f">וויאזוי ווילט איר באצאלן?</label>
+      <div class="ways">
+        <button class="way" id="w-charity" type="button"><b>צדקה קארד</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
+        <button class="way" id="w-card" type="button"><b>קרעדיט קארד</b><small dir="ltr">Credit card</small></button>
+      </div>
+    </div>
+    <div id="f-charity">
     <div class="cardf">
       <div class="n"><label class="f" for="cc-num">צדקה קארד נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" data-focus></div>
       <div><label class="f" for="cc-exp">Exp (MM/YY)</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
       <div><label class="f" for="cc-cvv">CVV (אויב דא)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
     </div>
     <p class="cards">OJC · Matbia · Pledger · Donors Fund</p>
+    </div>
+    <div id="f-card" hidden dir="ltr">
+      <label class="f">Card number</label><div class="hf" id="CrecitCardNumberId"></div>
+      <div class="cardf"><div><label class="f">Expiry</label><div class="hf" id="expDateId"></div></div><div><label class="f">CVV</label><div class="hf" id="cvvId"></div></div></div>
+    </div>
     <p class="err" id="cc-err"></p>
     <button class="btn" id="cc-go" disabled></button>
     <p class="lock"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Secure · the card is not saved</p>
@@ -267,7 +280,7 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
   <p><b>Cascade Shul</b> · 553 Marcy Ave · Brooklyn, NY 11206</p>
   <p class="links"><a href="/">cascadeshul.org</a> · <a href="/privacy.html">Privacy policy</a></p>
 </footer>
-<script src="/app/core.js?v=01d521e6"></script>
-<script src="/app/give.js?v=947c0586"></script>
+<script src="/app/core.js?v=18a63a82"></script>
+<script src="/app/give.js?v=21db7ad6"></script>
 </body>
 </html>
