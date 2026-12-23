@@ -10,10 +10,14 @@
   var usDate = function (d) { if (!d) return ''; var p = d.split('-'); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
   var lr = function (t) { return '\u2066' + t + '\u2069'; };
 
+  // when a step fails on someone's phone, the server log gets one quiet line saying which step and why (no name, no phone)
+  function tell(where, e) { try { navigator.sendBeacon(API + 'oops?w=' + encodeURIComponent(where) + '&m=' + encodeURIComponent(String(e && e.message ? e.name + ': ' + e.message : e).slice(0, 160))); } catch (x) {} }
+  window.addEventListener('error', function (ev) { tell('js', ev.error || ev.message); });
+  window.addEventListener('unhandledrejection', function (ev) { tell('promise', ev.reason); });
   async function api(path, body) {
     var r;
     try { r = await fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ c: CODE }, body || {})) }); }
-    catch (e) { throw new Error('ס׳איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.'); }
+    catch (e) { tell(path, e); throw new Error('ס׳איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.'); }
     var j = await r.json().catch(function () { return {}; });
     if (!r.ok) { var x = new Error(C.yi(j.error) || 'ס׳איז עפעס נישט גוט געגאנגען. ביטע פרובירט נאכאמאל.'); x.status = r.status; throw x; }
     return j;
@@ -194,7 +198,7 @@
   async function fpost(path, body) {
     var r;
     try { r = await fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
-    catch (e) { throw new Error('ס׳איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.'); }
+    catch (e) { tell(path, e); throw new Error('ס׳איז נישט דורכגעגאנגען. ביטע פרובירט נאכאמאל.'); }
     var j = await r.json().catch(function () { return {}; });
     if (!r.ok) throw new Error(C.yi(j.error) || 'ס׳איז עפעס נישט גוט געגאנגען. ביטע פרובירט נאכאמאל.');
     return j;
