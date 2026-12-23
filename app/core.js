@@ -2,7 +2,7 @@
    charging behind the scenes (it answers only these few calls from this site). Nothing about a card is kept here. */
 (function () {
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  var API = local ? 'http://localhost:8789' : 'https://shul-kiosk.cylc11206.workers.dev';
+  var API = local ? 'http://localhost:8789' : 'https://lockers.cascadeshul.org';   // the shul's own address: home filters stop workers.dev (2026-12-23)
   var C = window.CS = {};
   C.$ = function (id) { return document.getElementById(id); };
   C.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
