@@ -135,6 +135,10 @@ a.tile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .num{font-weight:700;font-size:15.5px;color:var(--brown);letter-spacing:.01em;background:#F3EFDC;border:1px solid #E4DCB8;border-radius:10px;padding:6px 10px;white-space:nowrap}
 .sms:hover .num{border-color:var(--gold)}
 .feed{margin:0 18px 4px;padding:12px 14px;background:#F8F5E9;border:1px solid #E9E2C6;border-radius:12px;font-size:15.5px;line-height:1.55;color:var(--brown);font-weight:600;white-space:pre-line}
+/* this week's time in its own box, bigger than the standing winter line (his ask 2026-12-23) */
+.fweek{margin-top:10px;padding:12px 14px;background:#FFFDF6;border:1.5px solid #D3C690;border-radius:12px;text-align:center}
+.fweek .fwl{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.fweek b{display:block;font-size:25px;font-weight:700;line-height:1.3;margin-top:2px}
 .grp{margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
 .ghead{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px}
 .cork{height:38px;width:auto}
@@ -187,7 +191,7 @@ el.innerHTML='<b>'+heb+'</b> &nbsp;·&nbsp; <span dir="ltr">'+en+'</span>';}catc
 
 document.querySelectorAll('.feed[data-src]').forEach(function(el){fetch(el.dataset.src).then(function(r){return r.json()}).then(function(j){
 var t=(j&&j.text||'').trim(),st=el.dataset.strip;if(st&&t.indexOf(st)===0)t=t.slice(st.length).replace(/^[\s:–-]+/,'');
-if(t){el.textContent=t;el.hidden=false}}).catch(function(){})});
+if(t){var m=t.search(/ *די וואך/);if(m>0){var gen=t.slice(0,m).trim(),wk=t.slice(m).trim().replace(/[.]$/,''),c=wk.indexOf(':');el.textContent=gen;var bx=document.createElement('div');bx.className='fweek';var l=document.createElement('span');l.className='fwl';l.textContent=c>0?wk.slice(0,c):'די וואך';var b=document.createElement('b');b.textContent=c>0?wk.slice(c+1).trim():wk;bx.appendChild(l);bx.appendChild(b);el.appendChild(bx)}else el.textContent=t;el.hidden=false}}).catch(function(){})});
 </script>
 </body>
 </html>
