@@ -3,7 +3,7 @@
 (function () {
   var C = window.CS, $ = C.$, esc = C.esc;
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  var API = (local ? 'http://localhost:8789' : 'https://shul-kiosk.cylc11206.workers.dev') + '/api/renew/';
+  var API = (local ? 'http://localhost:8789' : 'https://lockers.cascadeshul.org') + '/api/renew/';   // the shul's own address: home filters let it through (workers.dev was stopped on his iPad 2026-12-23)
   var CODE = new URLSearchParams(location.search).get('c') || location.hash.slice(1) || '';
   var V = null, LINK = false, ALSO = {}, WAY = '', BUSY = false, HOSTED = false, PICK = {}, MODE = 'now', EXTRA = null;
   var money = function (n) { n = +n || 0; return '$' + (Math.round(n * 100) % 100 ? n.toFixed(2) : String(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
