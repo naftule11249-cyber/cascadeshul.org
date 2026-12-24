@@ -36,18 +36,18 @@
     var st = V.status;
     if (st === 'paid') {
       var all = [V.locker].concat((V.mine || []).filter(function (x) { return x.status === 'paid'; }).map(function (x) { return x.locker; }));
-      return done('ok', 'באצאלט – יישר כח!', (all.length > 1 ? 'לאקערס ' : 'לאקער ') + all.map(function (l) { return '<b dir="ltr">' + esc(l) + '</b>'; }).join(', ') + (all.length > 1 ? ' זענען' : ' איז') + ' אייערס פאר ' + esc(V.year) + '.' + extraNote(), V.ref ? 'Confirmation: ' + V.ref : '');
+      return done('ok', 'Paid — thank you!', (all.length > 1 ? 'לאקערס ' : 'לאקער ') + all.map(function (l) { return '<b dir="ltr">' + esc(l) + '</b>'; }).join(', ') + (all.length > 1 ? ' זענען' : ' איז') + ' אייערס פאר ' + esc(V.year) + '.' + extraNote(), V.ref ? 'Confirmation: ' + V.ref : '');
     }
-    if (st === 'no') return done('no', 'פארשריבן', 'מיר האבן פארשריבן אז איר דארפט נישט דעם לאקער. אויב ס׳איז א טעות, ביטע רופט די שול אפיס.' + callLine());
-    if (st === 'unclear') return done('wait', 'ביטע רופט די אפיס', 'מיר ווייסן נישט צי ס׳איז דורכגעגאנגען. ביטע רופט די שול אפיס איידער איר באצאלט נאכאמאל.' + callLine());
-    if (st === 'released' || st === 'late') return done('no', 'די צייט איז פארביי', 'די צייט צו באצאלן פאר׳ן לאקער איז שוין פארביי. ביטע רופט די שול אפיס.' + callLine());
+    if (st === 'no') return done('no', 'Noted', 'מיר האבן פארשריבן אז איר דארפט נישט דעם לאקער. אויב ס׳איז א טעות, ביטע רופט די שול אפיס.' + callLine());
+    if (st === 'unclear') return done('wait', 'Please call the office', 'מיר ווייסן נישט צי ס׳איז דורכגעגאנגען. ביטע רופט די שול אפיס איידער איר באצאלט נאכאמאל.' + callLine());
+    if (st === 'released' || st === 'late') return done('no', 'The time has passed', 'די צייט צו באצאלן פאר׳ן לאקער איז שוין פארביי. ביטע רופט די שול אפיס.' + callLine());
     $('who').textContent = V.name || '';
     $('lk').textContent = $('lk2').textContent = V.locker;
     $('yr').textContent = V.year;
     $('pr').textContent = money(V.price);
     var more = (V.mine || []).filter(function (x) { return x.status !== 'paid'; });
     $('more').hidden = !more.length;
-    $('more-list').innerHTML = more.map(function (x) { if (!(x.c in ALSO)) ALSO[x.c] = true; return '<button class="item" data-c="' + esc(x.c) + '"><span class="ck"></span><span class="tx"><span class="l">לאקער <bdi dir="ltr">' + esc(x.locker) + '</bdi></span></span><b>' + money(x.price) + '</b></button>'; }).join('');
+    $('more-list').innerHTML = more.map(function (x) { if (!(x.c in ALSO)) ALSO[x.c] = true; return '<button class="item" data-c="' + esc(x.c) + '"><span class="ck"></span><span class="tx"><span class="l">Locker <bdi dir="ltr">' + esc(x.locker) + '</bdi></span></span><b>' + money(x.price) + '</b></button>'; }).join('');
     $('more-list').querySelectorAll('button').forEach(function (b) { b.onclick = function () { if (BUSY) return; ALSO[b.dataset.c] = !ALSO[b.dataset.c]; keepLabel(); balChanged(); }; });
     keepLabel();
     $('when').innerHTML = V.deadline ? 'באצאלט ביז <b>' + esc((V.deadlineYi || '').replace(/ \(.*\)$/, '')) + '</b><br><span dir="ltr">' + esc(usDate(V.deadline)) + '</span>' : '';
@@ -66,7 +66,7 @@
   function keepLabel() {
     $('more-list').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', !!ALSO[b.dataset.c]); });
     var n = alsoList().length; $('lk2').textContent = [V.locker].concat(alsoList().map(function (x) { return x.locker; })).join(', ');
-    $('keep').innerHTML = (n ? 'איך וויל נאכמאל ארויס נעמען די לאקערס ' : 'איך וויל נאכמאל ארויס נעמען די לאקער ') + '<small dir="ltr">' + money(lockSum()) + '</small>';
+    $('keep').innerHTML = (n ? 'Keep my lockers ' : 'Keep my locker ') + '<small dir="ltr">' + money(lockSum()) + '</small>';
   }
   /* his other open balances: optional, paid with the same card after the locker - all now, or monthly */
   var items = function () { return V.other && V.other.items ? V.other.items : []; };
@@ -106,13 +106,13 @@
       $('permo').textContent = money(Math.round(pickedSum() / n * 100) / 100) + ' יעדן חודש, ' + n + ' חדשים. דער ערשטער היינט.';
     }
     var s = pickedSum(), n2 = +$('months').value || 0, today = MODE === 'mon' && n2 ? Math.round(s / n2 * 100) / 100 : s;
-    $('sum').innerHTML = [{ locker: V.locker, price: V.price }].concat(alsoList()).map(function (x) { return '<div><span>לאקער ' + lr(esc(x.locker)) + '</span><b dir="ltr">' + money(x.price) + '</b></div>'; }).join('')
+    $('sum').innerHTML = [{ locker: V.locker, price: V.price }].concat(alsoList()).map(function (x) { return '<div><span>Locker ' + lr(esc(x.locker)) + '</span><b dir="ltr">' + money(x.price) + '</b></div>'; }).join('')
       + (any() ? '<div><span>וואס איר זענט נאך שולדיג' + (MODE === 'mon' ? ' (ערשטער חודש)' : '') + '</span><b dir="ltr">' + money(today) + '</b></div>' : '')
-      + '<div class="tot"><span>היינט</span><b dir="ltr">' + money(todayTotal()) + '</b></div>';
+      + '<div class="tot"><span>Today</span><b dir="ltr">' + money(todayTotal()) + '</b></div>';
     if (WAY) payLabel();
   }
   function todayTotal() { var s = pickedSum(), n = +$('months').value || 0; return Math.round((lockSum() + (any() ? (MODE === 'mon' && n ? s / n : s) : 0)) * 100) / 100; }
-  function payLabel() { $('go').innerHTML = (WAY === 'card' && LINK ? 'ווייטער צו באצאלן' : 'באצאלן') + ' <small dir="ltr">' + money(todayTotal()) + '</small>'; }
+  function payLabel() { $('go').innerHTML = (WAY === 'card' && LINK ? 'Next' : 'Pay') + ' <small dir="ltr">' + money(todayTotal()) + '</small>'; }
   $('h-now').onclick = function () { MODE = 'now'; balChanged(); };
   $('h-mon').onclick = function () { if (!monthsOk().length) return; MODE = 'mon'; balChanged(); };
   $('months').onchange = balChanged;
@@ -165,12 +165,12 @@
       pay = { charity: { number: c.number, exp: c.exp, cvv: c.cvv } };
     }
     if (WAY === 'card' && LINK) {
-      BUSY = true; C.busy(go, true, 'א מאמענט...');
+      BUSY = true; C.busy(go, true, 'One moment...');
       try { var k = await api('cardbill', { also: alsoList().map(function (x) { return x.c; }) }); location.href = k.link; }
       catch (e) { err(e.message); BUSY = false; C.busy(go, false); payLabel(); }
       return;
     }
-    BUSY = true; C.busy(go, true, 'א מאמענט...');
+    BUSY = true; C.busy(go, true, 'One moment...');
     try {
       if (WAY === 'card') {
         if (V.demo) pay = { card: { token: 'demo-token', expDate: '', isDuplicate: false } };
@@ -186,7 +186,7 @@
       C.cardClear('cc');
       BUSY = false; C.busy(go, false); payLabel();
       if (j.state === 'approved') { EXTRA = j.extra || null; return load(); }
-      if (j.state === 'unclear') return done('wait', 'ביטע רופט די אפיס', esc(C.yi(j.message)) + callLine());
+      if (j.state === 'unclear') return done('wait', 'Please call the office', esc(C.yi(j.message)) + callLine());
       err(C.yi(j.message || 'Card was declined') + ' ביטע פרובירט אן אנדערע קארד.');
     } catch (e) {
       BUSY = false; C.busy(go, false); payLabel(); go.disabled = WAY === 'card' && !V.demo && !HOSTED; err(e.message);
@@ -212,9 +212,9 @@
   $('fph-go').onclick = async function () {
     var p = $('fph').value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
     if (p.length !== 10) return ferr('fph-err', 'ביטע לייגט אריין א גאנצן סעלפאון נומער (10 ציפערן).');
-    F.phone = p; ferr('fph-err'); C.busy(this, true, 'א מאמענט...');
+    F.phone = p; ferr('fph-err'); C.busy(this, true, 'One moment...');
     try { fgot(await fpost('find', { phone: p })); } catch (e) { ferr('fph-err', e.message); }
-    C.busy(this, false, 'ווייטער');
+    C.busy(this, false, 'Next');
   };
   $('fph').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('fph-go').click(); });
   async function fsend(via, btn) {
@@ -229,18 +229,18 @@
   function open(c) { CODE = c; history.replaceState(history.state, '', '?c=' + c); load(); }
   $('fcode-go').onclick = async function () {
     var c = $('fcode').value; if (c.length !== 5) return ferr('fcode-err', 'דער קאוד האט 5 ציפערן.');
-    C.busy(this, true, 'א מאמענט...');
+    C.busy(this, true, 'One moment...');
     try {
       var L = (await fpost('found', { phone: F.phone, code: c })).lockers || [];
       var first = L.filter(function (x) { return x.status !== 'paid' && x.status !== 'no'; })[0] || L[0];
       if (first) open(first.c);
       else {
-        $('fpick-list').innerHTML = L.map(function (x, i) { return '<button class="btn lt" data-i="' + i + '">לאקער <bdi dir="ltr">' + esc(x.locker) + '</bdi></button>'; }).join('');
+        $('fpick-list').innerHTML = L.map(function (x, i) { return '<button class="btn lt" data-i="' + i + '">Locker <bdi dir="ltr">' + esc(x.locker) + '</bdi></button>'; }).join('');
         [].forEach.call($('fpick-list').querySelectorAll('button'), function (b) { b.onclick = function () { open(L[+b.dataset.i].c); }; });
         C.show('s-fpick');
       }
     } catch (e) { ferr('fcode-err', e.message); $('fcode').value = ''; }
-    C.busy(this, false, 'ווייטער');
+    C.busy(this, false, 'Next');
   };
 
   load();

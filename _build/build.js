@@ -227,6 +227,9 @@ body:has(.stage) footer{margin-top:auto}
 .bk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:scaleX(-1)}
 .bk:hover{border-color:var(--gold);color:var(--brown)}
 .st{height:21px;width:auto;display:block}
+.sten{margin:0;font-size:19px;font-weight:700;color:var(--brown);line-height:1.2}
+/* English words read left to right inside the Yiddish page */
+.btn,.bk,.link,.way b,label.f,.sum2 span,.who,.tagb small,.cap,.seg button,.row span,.row b,#res-h,#d-h{unicode-bidi:plaintext}
 .who{font-weight:600;font-size:16px;color:var(--brown)}
 p.lead{margin:0 0 14px;font-size:15.5px;color:var(--brown)}
 p.hint,.hint{margin:12px 0 8px;font-size:13.5px;color:var(--muted)}
@@ -335,31 +338,31 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
 .xnote{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.5}
 .xnote.ok{background:#EEF4E6;color:#2F5320}.xnote.bad{background:#F8ECE8;color:#9B2C1F}
 `;
-const backBtn = `<button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button>`;
-const st = (t) => heb(t, { weight: 'medium', size: 40, cls: 'st' });
+const backBtn = `<button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>Back</button>`;
+const st = (t) => /[A-Za-z]/.test(t) ? `<h2 class="sten" dir="ltr">${esc(t)}</h2>` : heb(t, { weight: 'medium', size: 40, cls: 'st' });
 const bar = (t, back = true) => `<div class="bar">${back ? backBtn : ''}${st(t)}</div>`;
 const lock = `<p class="lock"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Secure · the card is not saved</p>`;
 const cardStep = (title, title2) => `<section class="step panel" id="s-card" hidden>
     <div id="bar-one">${bar(title)}</div><div id="bar-two" hidden>${bar(title2)}</div>
     <div class="sum"><span id="cc-what" dir="auto"></span><b>$<span id="cc-amt"></span></b></div>
     <div id="cc-ways" hidden>
-      <label class="f">וויאזוי ווילט איר באצאלן?</label>
+      <label class="f">How would you like to pay?</label>
       <div class="ways">
-        <button class="way" id="w-charity" type="button"><b>צדקה קארד</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
-        <button class="way" id="w-card" type="button"><b>קרעדיט קארד</b><small dir="ltr">Credit card</small></button>
+        <button class="way" id="w-charity" type="button"><b>Charity card</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
+        <button class="way" id="w-card" type="button"><b>Credit card</b><small dir="ltr">Visa · Mastercard · Amex · Discover</small></button>
       </div>
     </div>
     <div id="f-charity">
     <div class="cardf">
-      <div class="n"><label class="f" for="cc-num">צדקה קארד נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" data-focus></div>
+      <div class="n"><label class="f" for="cc-num">Card number</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" data-focus></div>
       <div><label class="f" for="cc-exp">Exp (MM/YY)</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
-      <div><label class="f" for="cc-cvv">CVV (אויב דא)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
+      <div><label class="f" for="cc-cvv">CVV (if any)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
     </div>
     <p class="cards">OJC · Matbia · Pledger · Donors Fund</p>
     </div>
     <div id="f-card" hidden dir="ltr">
       <label class="f">Card number</label><div class="hf" id="CrecitCardNumberId"></div>
-      <div class="cardf"><div><label class="f">Expiry</label><div class="hf" id="expDateId"></div></div><div><label class="f">CVV</label><div class="hf" id="cvvId"></div></div></div>
+      <div class="cardf"><div><label class="f">Exp (MM/YY)</label><div class="hf" id="expDateId"></div></div><div><label class="f">CVV</label><div class="hf" id="cvvId"></div></div></div>
     </div>
     <p class="err" id="cc-err"></p>
     <button class="btn" id="cc-go" disabled></button>
@@ -368,12 +371,12 @@ const cardStep = (title, title2) => `<section class="step panel" id="s-card" hid
 const resultStep = `<section class="step panel" id="s-result" hidden>
     <div class="mark"><svg class="v" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
     <h2 id="res-h"></h2><p id="res-m"></p><p id="res-ref"></p>
-    <button class="btn" id="res-again" hidden>פרובירט נאכאמאל</button>
-    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+    <button class="btn" id="res-again" hidden>Try again</button>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">Done</a>
   </section>
   <section class="step panel" id="s-closed" hidden>
     <p class="lead" id="closed-msg"></p>
-    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">Done</a>
   </section>`;
 // each script gets its own content stamp, so phones never keep an old copy after a change
 const ver = f => require('crypto').createHash('md5').update(require('fs').readFileSync(require('path').join(__dirname, '..', 'app', f))).digest('hex').slice(0, 8);
@@ -415,54 +418,54 @@ ${bg ? '<div class="stage">' : ''}${bg ? `<div class="bgv" aria-hidden="true"></
 const payPage = appPage({
   title: 'באצאלן א חשבון', en: 'See your balance and pay', docTitle: 'Pay my bill · Cascade Shul', js: 'pay.js',
   steps: `<section class="step panel" id="s-phone" hidden>
-    ${bar('לייגט אריין אייער טעלעפאן')}
+    ${bar('Enter your cell phone')}
     <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון.</p>
     <input class="in ltr" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123" data-focus>
     <p class="err" id="ph-err"></p>
-    <button class="btn" id="ph-go">ווייטער</button>
+    <button class="btn" id="ph-go">Next</button>
   </section>
   <section class="step panel" id="s-pin" hidden>
-    ${bar('אייער חשבון')}
+    ${bar('Your account')}
     <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון וואס ענדיגט זיך מיט <b id="pin-to"></b>.</p>
-    <button class="btn" id="pin-sms">שיקט מיר א טעקסט</button>
-    <button class="btn lt" id="pin-call">רופט מיך</button>
+    <button class="btn" id="pin-sms">Text me</button>
+    <button class="btn lt" id="pin-call">Call me</button>
     <p class="err" id="pin-err"></p>
     <p class="hint">אזוי קען נאר איר זען אייער חשבון.</p>
   </section>
   <section class="step panel" id="s-code" hidden>
-    ${bar('אייער חשבון')}
+    ${bar('Your account')}
     <p class="lead" id="code-to"></p>
     <input class="in pin" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="5" placeholder="•••••" data-focus>
     <p class="err" id="code-err"></p>
-    <button class="btn" id="code-go">ווייטער</button>
-    <button class="link" id="code-again" type="button">שיקט נאכאמאל</button>
+    <button class="btn" id="code-go">Next</button>
+    <button class="link" id="code-again" type="button">Send again</button>
   </section>
   <section class="step panel" id="s-pick" hidden>
-    ${bar('קלייבט אויס דעם חשבון')}
+    ${bar('Choose the account')}
     <div id="pick-list"></div>
   </section>
   <section class="step panel" id="s-bal" hidden>
-    ${bar('אייער חשבון')}
+    ${bar('Your account')}
     <p class="who" id="bal-name" dir="auto" style="text-align:center;margin:0"></p>
     <div class="big"><small>$</small><span id="bal-amt"></span></div>
     <p class="lead" id="bal-none" style="text-align:center" hidden>איר זענט גארנישט שולדיג. א שיינעם דאנק!</p>
     <div id="bal-pay">
       <div id="bal-items"></div>
       <button class="btn" id="pay-full"></button>
-      <div id="other-wrap"><label class="f" for="other">אדער שרייבט וויפיל איר ווילט באצאלן</label>
-        <div class="other"><div class="money" style="flex:1"><input class="in ltr" id="other" inputmode="decimal" autocomplete="off" placeholder="0.00"></div><button class="btn lt" id="other-go">באצאלן</button></div></div>
-      <button class="btn lt" id="pay-month">צעטיילן אויף חדשים<small>א טייל היינט, און דער רעשט יעדן חודש</small></button>
-      <a class="btn lt" id="pay-cc" hidden>באצאלן מיט א קרעדיט קארד<small>עס עפנט זיך Donor Fuse</small></a>
+      <div id="other-wrap"><label class="f" for="other">Or type an amount</label>
+        <div class="other"><div class="money" style="flex:1"><input class="in ltr" id="other" inputmode="decimal" autocomplete="off" placeholder="0.00"></div><button class="btn lt" id="other-go">Pay</button></div></div>
+      <button class="btn lt" id="pay-month">Monthly<small>א טייל היינט, און דער רעשט יעדן חודש</small></button>
+      <a class="btn lt" id="pay-cc" hidden>Pay by credit card<small>Opens Donor Fuse</small></a>
       <p class="err" id="bal-err"></p>
     </div>
   </section>
   <section class="step panel" id="s-plan" hidden>
-    ${bar('צעטיילן אויף חדשים')}
-    <p class="cap">צוזאמען</p><div class="big"><small>$</small><span id="plan-amt"></span></div>
+    ${bar('Monthly')}
+    <p class="cap">Total</p><div class="big"><small>$</small><span id="plan-amt"></span></div>
     <div id="plan-list"></div>
     <p class="hint">דער ערשטער טייל ווערט באצאלט היינט, און דערנאך יעדן חודש פון די זעלבע קארד.</p>
   </section>
-  ${cardStep('באצאלן מיט א צדקה קארד', 'באצאלן')}
+  ${cardStep('Charity card', 'Pay')}
   ${resultStep}`,
 });
 const givePage = appPage({ bg: true,
@@ -474,49 +477,49 @@ const givePage = appPage({ bg: true,
   <section class="step panel" id="s-amount" hidden>
     <div class="bar">${backBtn}<span class="who" id="amt-fund" dir="auto"></span></div>
     <div class="amts" id="amt-list"></div>
-    <label class="f" for="amt-other">אדער שרייבט א סכום</label>
+    <label class="f" for="amt-other">Or type an amount</label>
     <div class="money"><input class="in ltr" id="amt-other" inputmode="decimal" autocomplete="off" placeholder="0.00"></div>
-    <div id="day-wrap" hidden><label class="f" for="day">וועלכן טאג ווילט איר?</label><input class="in ltr" id="day" type="date"><p class="hint" id="day-heb" style="margin:6px 0 0"></p></div>
+    <div id="day-wrap" hidden><label class="f" for="day">Which day?</label><input class="in ltr" id="day" type="date"><p class="hint" id="day-heb" style="margin:6px 0 0"></p></div>
     <p class="err" id="amt-err"></p>
-    <button class="btn" id="amt-go" disabled>ווייטער</button>
+    <button class="btn" id="amt-go" disabled>Next</button>
   </section>
   <section class="step panel" id="s-who" hidden>
-    ${bar('אייער נאמען')}
+    ${bar('Your name')}
     <p class="lead">פאר די קבלה.</p>
-    <label class="f" for="who-name">נאמען</label><input class="in" id="who-name" autocomplete="name" dir="auto" data-focus>
-    <label class="f" for="who-phone">טעלעפאן</label><input class="in ltr" id="who-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123">
+    <label class="f" for="who-name">Name</label><input class="in" id="who-name" autocomplete="name" dir="auto" data-focus>
+    <label class="f" for="who-phone">Phone</label><input class="in ltr" id="who-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(718) 555-0123">
     <p class="err" id="who-err"></p>
-    <button class="btn" id="who-go">ווייטער</button>
+    <button class="btn" id="who-go">Next</button>
   </section>
-  ${cardStep('צדקה קארד', 'באצאלן')}
+  ${cardStep('Charity card', 'Pay')}
   ${resultStep}`,
 });
 const lockersPage = appPage({
   title: 'לאקערס', en: 'Renew your locker', docTitle: 'Locker · Cascade Shul', js: 'lockers.js',
   steps: `<section class="step panel" id="s-find" hidden>
-    ${bar('לייגט אריין אייער סעלפאון')}
+    ${bar('Enter your cell phone')}
     <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון.</p>
     <input class="in ltr" id="fph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(347) 555-0123" data-focus>
     <p class="err" id="fph-err"></p>
-    <button class="btn" id="fph-go">ווייטער</button>
+    <button class="btn" id="fph-go">Next</button>
   </section>
   <section class="step panel" id="s-fpin" hidden>
-    ${bar('אייער לאקער')}
+    ${bar('Your locker')}
     <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון וואס ענדיגט זיך מיט <b id="fpin-to"></b>.</p>
-    <button class="btn" id="fpin-sms">שיקט מיר א טעקסט</button>
-    <button class="btn lt" id="fpin-call">רופט מיך</button>
+    <button class="btn" id="fpin-sms">Text me</button>
+    <button class="btn lt" id="fpin-call">Call me</button>
     <p class="err" id="fpin-err"></p>
   </section>
   <section class="step panel" id="s-fcode" hidden>
-    ${bar('אייער לאקער')}
+    ${bar('Your locker')}
     <p class="lead" id="fcode-to"></p>
     <input class="in pin" id="fcode" inputmode="numeric" autocomplete="one-time-code" maxlength="5" placeholder="•••••" data-focus>
     <p class="err" id="fcode-err"></p>
-    <button class="btn" id="fcode-go">ווייטער</button>
-    <button class="link" id="fcode-again" type="button">שיקט נאכאמאל</button>
+    <button class="btn" id="fcode-go">Next</button>
+    <button class="link" id="fcode-again" type="button">Send again</button>
   </section>
   <section class="step panel" id="s-fpick" hidden>
-    ${bar('קלייבט אויס דעם לאקער')}
+    ${bar('Choose the locker')}
     <div id="fpick-list"></div>
   </section>
   <section class="step panel" id="s-main" hidden>
@@ -524,44 +527,44 @@ const lockersPage = appPage({
     <p class="demo" hidden>Test mode — nothing will be charged</p>
     <p class="who" id="who" dir="auto" style="text-align:center;margin:0 0 2px"></p>
     <p class="cap">אייער לאקער פון פאריגן יאר</p>
-    <div class="tags"><div class="tagb"><small>לאקער</small><b id="lk" dir="ltr"></b></div><div class="tagb"><small id="yr"></small><b id="pr" dir="ltr"></b></div></div>
+    <div class="tags"><div class="tagb"><small>Locker</small><b id="lk" dir="ltr"></b></div><div class="tagb"><small id="yr"></small><b id="pr" dir="ltr"></b></div></div>
     <div id="more" hidden>
       <p class="hint" style="margin-top:0">איר האט נאך לאקערס. וועלכע ווילט איר אויך נאכמאל ארויס נעמען?</p>
       <div id="more-list"></div>
     </div>
     <p class="cap" id="when"></p>
     <button class="btn" id="keep"></button>
-    <button class="btn lt" id="nope">איך דארף אים נישט מער</button>
+    <button class="btn lt" id="nope">I don't need this locker</button>
     <p class="hint" style="text-align:center">דער לאקער בלייבט אייערס ווען איר באצאלט.</p>
   </section>
   <section class="step panel" id="s-pay" hidden>
-    <div class="bar">${backBtn}<span class="who">לאקער <bdi dir="ltr" id="lk2"></bdi></span></div>
+    <div class="bar">${backBtn}<span class="who">Locker <bdi dir="ltr" id="lk2"></bdi></span></div>
     <p class="demo" hidden>Test mode — nothing will be charged</p>
     <div id="bal" hidden>
       <p class="hint" style="margin-top:0">איר זענט אויך נאך שולדיג דאס. אויב איר ווילט, קענט איר עס באצאלן מיט׳ן לאקער.</p>
       <div id="bal-list"></div>
       <div id="bal-how" hidden>
-        <div class="seg"><button type="button" id="h-now" class="on">אלעס היינט</button><button type="button" id="h-mon">יעדן חודש א טייל</button></div>
+        <div class="seg"><button type="button" id="h-now" class="on">All at once</button><button type="button" id="h-mon">Monthly</button></div>
         <div id="mon-row" hidden><select class="in" id="months"></select><p class="cap" id="permo" style="margin-top:6px"></p></div>
       </div>
     </div>
     <div class="sum2" id="sum"></div>
-    <label class="f">וויאזוי ווילט איר באצאלן?</label>
+    <label class="f">How would you like to pay?</label>
     <div class="ways">
-      <button class="way" id="w-charity" data-w="charity" type="button"><b>צדקה קארד</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
-      <button class="way" id="w-card" data-w="card" type="button"><b>קרעדיט קארד</b><small dir="ltr">Credit card</small></button>
+      <button class="way" id="w-charity" data-w="charity" type="button"><b>Charity card</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
+      <button class="way" id="w-card" data-w="card" type="button"><b>Credit card</b><small dir="ltr">Visa · Mastercard · Amex · Discover</small></button>
     </div>
     <div id="f-charity" hidden>
       <div class="cardf">
-        <div class="n"><label class="f" for="cc-num">קארד נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
+        <div class="n"><label class="f" for="cc-num">Card number</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
         <div><label class="f" for="cc-exp">Exp (MM/YY)</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
-        <div><label class="f" for="cc-cvv">CVV (אויב דא)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
+        <div><label class="f" for="cc-cvv">CVV (if any)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
       </div>
     </div>
     <p class="hint" id="f-cardlink" hidden>מיר שיקן אייך צו Donor Fuse, דארט באצאלט איר מיט א קרעדיט קארד. דער לאקער ווערט אייערס ווען ס׳איז באצאלט.</p>
     <div id="f-card" hidden dir="ltr">
       <label class="f">Card number</label><div class="hf" id="CrecitCardNumberId"></div>
-      <div class="cardf"><div><label class="f">Expiry</label><div class="hf" id="expDateId"></div></div><div><label class="f">CVV</label><div class="hf" id="cvvId"></div></div></div>
+      <div class="cardf"><div><label class="f">Exp (MM/YY)</label><div class="hf" id="expDateId"></div></div><div><label class="f">CVV</label><div class="hf" id="cvvId"></div></div></div>
     </div>
     <p class="err" id="perr"></p>
     <button class="btn" id="go" hidden></button>
@@ -571,11 +574,11 @@ const lockersPage = appPage({
   <section class="step panel" id="s-done" hidden style="text-align:center">
     <div class="mark"><svg class="v" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><svg class="w" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
     <h2 id="d-h" style="margin:0 0 8px;font-size:22px"></h2><p id="d-m" style="margin:0;font-size:15.5px;line-height:1.6"></p><p id="d-ref" class="cap" style="margin-top:8px;direction:ltr"></p>
-    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">Done</a>
   </section>
   <section class="step panel" id="s-closed" hidden>
     <p class="lead" id="closed-msg"></p>
-    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">Done</a>
   </section>`,
 });
 for (const [dir, page] of [['pay', payPage], ['give', givePage], ['lockers', lockersPage]]) {

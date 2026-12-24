@@ -107,6 +107,9 @@ body:has(.stage) footer{margin-top:auto}
 .bk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:scaleX(-1)}
 .bk:hover{border-color:var(--gold);color:var(--brown)}
 .st{height:21px;width:auto;display:block}
+.sten{margin:0;font-size:19px;font-weight:700;color:var(--brown);line-height:1.2}
+/* English words read left to right inside the Yiddish page */
+.btn,.bk,.link,.way b,label.f,.sum2 span,.who,.tagb small,.cap,.seg button,.row span,.row b,#res-h,#d-h{unicode-bidi:plaintext}
 .who{font-weight:600;font-size:16px;color:var(--brown)}
 p.lead{margin:0 0 14px;font-size:15.5px;color:var(--brown)}
 p.hint,.hint{margin:12px 0 8px;font-size:13.5px;color:var(--muted)}
@@ -229,74 +232,74 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
 <main class="app">
   <noscript><p class="panel">Please turn on JavaScript to use this page.</p></noscript>
   <section class="step panel" id="s-find" hidden>
-    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><svg class="st" role="img" aria-label="לייגט אריין אייער סעלפאון" viewBox="-2 -24.8 455.0 36.8" style="aspect-ratio:12.3651"><path d="M11.387 -20.957L11.387 5L5.586 5L5.586 -16.758L1.582 -16.758L1.582 -20.957L11.387 -20.957M25.742 -20.957L25.742 0L19.941 0L19.941 -16.758L15.781 -16.758L15.781 -20.957L25.742 -20.957M44.453 -9.355L51.465 0L44.824 0L37.109 -10.762L34.824 0L29.063 0L32.227 -13.086L35.43 -13.086L29.551 -20.957L36.23 -20.957L42.734 -11.992L44.824 -20.957L50.508 -20.957L47.5 -9.355L44.453 -9.355M74.199 -20.957L74.199 -7.715Q74.199 0 65.625 0L65.625 0L55.273 0L55.273 -4.199L65.391 -4.199Q67.031 -4.199 67.695 -4.863Q68.359 -5.527 68.359 -7.031L68.359 -7.031L68.359 -16.758L61.27 -16.758L61.27 -8.242L55.469 -8.242L55.469 -14.316L58.145 -16.758L54.59 -16.758L54.59 -20.957L74.199 -20.957M95.918 -20.957L95.918 -8.125Q95.918 0 87.344 0L87.344 0L81.797 0L81.797 -4.199L86.152 -4.199Q88.516 -4.199 89.395 -5.234L89.395 -5.234Q90.117 -6.074 90.117 -8.008L90.117 -8.008L90.117 -16.758L78.789 -16.758L78.789 -25.957L84.59 -25.957L84.59 -20.957L95.918 -20.957M119.453 -20.957L119.453 -8.516Q119.453 -4.648 117.129 -2.324Q114.805 0 110.488 0L110.488 0L99.492 0L99.492 -4.199L105.723 -4.199L102.617 -6.836L100.02 -20.957L106.055 -20.957L108.652 -4.199L110.254 -4.199Q113.652 -4.199 113.652 -7.441L113.652 -7.441L113.652 -20.957L119.453 -20.957M145.488 -20.957L145.488 -8.516Q145.488 -4.609 143.32 -2.363L143.32 -2.363Q141.016 0 136.777 0L136.777 0L133.008 0Q128.77 0 127.012 -1.875L127.012 -1.875Q125.449 -3.555 125.449 -7.52L125.449 -7.52L125.449 -14.434L128.008 -16.758L124.609 -16.758L124.609 -20.957L145.488 -20.957M139.688 -7.637L139.688 -7.637L139.688 -16.758L131.25 -16.758L131.25 -7.031Q131.25 -5.527 131.826 -4.863Q132.402 -4.199 134.043 -4.199L134.043 -4.199L136.328 -4.199Q139.688 -4.199 139.688 -7.637M174.824 -20.957L174.824 0L169.023 0L169.023 -16.758L158.984 -16.758L158.984 -20.957L174.824 -20.957M199.395 -20.957L199.395 -8.516Q199.395 -4.648 197.07 -2.324Q194.746 0 190.43 0L190.43 0L179.434 0L179.434 -4.199L185.664 -4.199L182.559 -6.836L179.961 -20.957L185.996 -20.957L188.594 -4.199L190.195 -4.199Q193.594 -4.199 193.594 -7.441L193.594 -7.441L193.594 -20.957L199.395 -20.957M213.301 -20.957L213.301 -9.355L207.5 -7.637L207.5 -16.758L203.34 -16.758L203.34 -20.957L213.301 -20.957M227.246 -20.957L227.246 -9.355L221.445 -7.637L221.445 -16.758L217.285 -16.758L217.285 -20.957L227.246 -20.957M245.742 -9.355L252.754 0L246.113 0L238.398 -10.762L236.113 0L230.352 0L233.516 -13.086L236.719 -13.086L230.84 -20.957L237.52 -20.957L244.023 -11.992L246.113 -20.957L251.797 -20.957L248.789 -9.355L245.742 -9.355M274.258 -20.957L274.258 5L268.457 5L268.457 -16.758L264.453 -16.758L264.453 -20.957L274.258 -20.957M288.418 -20.957L288.418 -9.355L282.617 -7.637L282.617 -16.758L278.457 -16.758L278.457 -20.957L288.418 -20.957M302.363 -20.957L302.363 -9.355L296.563 -7.637L296.563 -16.758L292.402 -16.758L292.402 -20.957L302.363 -20.957M322.305 -20.957L322.305 0L316.504 0L316.504 -16.758L306.465 -16.758L306.465 -20.957L322.305 -20.957M341.016 -9.355L348.027 0L341.387 0L333.672 -10.762L331.387 0L325.625 0L328.789 -13.086L331.992 -13.086L326.113 -20.957L332.793 -20.957L339.297 -11.992L341.387 -20.957L347.07 -20.957L344.063 -9.355L341.016 -9.355M380.938 -20.957L380.938 -9.316Q380.938 0 370.977 0L370.977 0L361.133 0L360.137 -20.957L365.977 -20.957L366.66 -4.199L370.781 -4.199Q375.098 -4.199 375.098 -8.398L375.098 -8.398L375.098 -16.758L370.059 -16.758L370.059 -20.957L380.938 -20.957M397.48 -20.957L401.035 0L395.078 0L393.77 -8.086L393.516 -8.086L389.961 0L384.121 0L388.77 -10.273L393.477 -10.273L392.441 -16.758L387.285 -16.758L387.285 -20.957L397.48 -20.957M413.789 -20.957L413.789 -9.355L407.988 -7.637L407.988 -16.758L403.828 -16.758L403.828 -20.957L413.789 -20.957M427.734 -20.957L427.734 -9.355L421.934 -7.637L421.934 -16.758L417.773 -16.758L417.773 -20.957L427.734 -20.957M449.258 -20.957L449.258 -8.125Q449.258 0 440.684 0L440.684 0L435.137 0L435.137 -4.199L439.492 -4.199Q441.855 -4.199 442.734 -5.234L442.734 -5.234Q443.457 -6.074 443.457 -8.008L443.457 -8.008L443.457 -16.758L432.129 -16.758L432.129 -25.957L437.93 -25.957L437.93 -20.957L449.258 -20.957" fill="#3E3210"/></svg></div>
+    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>Back</button><h2 class="sten" dir="ltr">Enter your cell phone</h2></div>
     <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון.</p>
     <input class="in ltr" id="fph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(347) 555-0123" data-focus>
     <p class="err" id="fph-err"></p>
-    <button class="btn" id="fph-go">ווייטער</button>
+    <button class="btn" id="fph-go">Next</button>
   </section>
   <section class="step panel" id="s-fpin" hidden>
-    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><svg class="st" role="img" aria-label="אייער לאקער" viewBox="-2 -24.8 222.1 36.8" style="aspect-ratio:6.0344"><path d="M17.344 -20.957L17.344 0L11.543 0L11.543 -16.758L1.504 -16.758L1.504 -20.957L17.344 -20.957M41.914 -20.957L41.914 -8.516Q41.914 -4.648 39.59 -2.324Q37.266 0 32.949 0L32.949 0L21.953 0L21.953 -4.199L28.184 -4.199L25.078 -6.836L22.48 -20.957L28.516 -20.957L31.113 -4.199L32.715 -4.199Q36.113 -4.199 36.113 -7.441L36.113 -7.441L36.113 -20.957L41.914 -20.957M66.133 -20.957L66.133 -9.316Q66.133 0 56.777 0L56.777 0L53.262 0L53.262 5L47.461 5L47.461 -10.918L53.262 -12.715L53.262 -4.004L55.566 -4.004Q58.086 -4.004 59.189 -5.166Q60.293 -6.328 60.293 -9.004L60.293 -9.004L60.293 -16.758L46.855 -16.758L46.855 -20.957L66.133 -20.957M84.434 -9.355L91.445 0L84.805 0L77.09 -10.762L74.805 0L69.043 0L72.207 -13.086L75.41 -13.086L69.531 -20.957L76.211 -20.957L82.715 -11.992L84.805 -20.957L90.488 -20.957L87.48 -9.355L84.434 -9.355M110.898 -20.957L110.898 -8.125Q110.898 0 102.324 0L102.324 0L96.777 0L96.777 -4.199L101.133 -4.199Q103.496 -4.199 104.375 -5.234L104.375 -5.234Q105.098 -6.074 105.098 -8.008L105.098 -8.008L105.098 -16.758L93.77 -16.758L93.77 -25.957L99.57 -25.957L99.57 -20.957L110.898 -20.957M139.609 -20.957L139.609 0L133.809 0L133.809 -16.758L123.77 -16.758L123.77 -20.957L139.609 -20.957M164.18 -20.957L164.18 -8.516Q164.18 -4.648 161.855 -2.324Q159.531 0 155.215 0L155.215 0L144.219 0L144.219 -4.199L150.449 -4.199L147.344 -6.836L144.746 -20.957L150.781 -20.957L153.379 -4.199L154.98 -4.199Q158.379 -4.199 158.379 -7.441L158.379 -7.441L158.379 -20.957L164.18 -20.957M178.086 -20.957L178.086 -9.355L172.285 -7.637L172.285 -16.758L168.125 -16.758L168.125 -20.957L178.086 -20.957M192.031 -20.957L192.031 -9.355L186.23 -7.637L186.23 -16.758L182.07 -16.758L182.07 -20.957L192.031 -20.957M210.527 -9.355L217.539 0L210.898 0L203.184 -10.762L200.898 0L195.137 0L198.301 -13.086L201.504 -13.086L195.625 -20.957L202.305 -20.957L208.809 -11.992L210.898 -20.957L216.582 -20.957L213.574 -9.355L210.527 -9.355" fill="#3E3210"/></svg></div>
+    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>Back</button><h2 class="sten" dir="ltr">Your locker</h2></div>
     <p class="lead">מיר שיקן א קאוד צו אייער סעלפאון וואס ענדיגט זיך מיט <b id="fpin-to"></b>.</p>
-    <button class="btn" id="fpin-sms">שיקט מיר א טעקסט</button>
-    <button class="btn lt" id="fpin-call">רופט מיך</button>
+    <button class="btn" id="fpin-sms">Text me</button>
+    <button class="btn lt" id="fpin-call">Call me</button>
     <p class="err" id="fpin-err"></p>
   </section>
   <section class="step panel" id="s-fcode" hidden>
-    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><svg class="st" role="img" aria-label="אייער לאקער" viewBox="-2 -24.8 222.1 36.8" style="aspect-ratio:6.0344"><path d="M17.344 -20.957L17.344 0L11.543 0L11.543 -16.758L1.504 -16.758L1.504 -20.957L17.344 -20.957M41.914 -20.957L41.914 -8.516Q41.914 -4.648 39.59 -2.324Q37.266 0 32.949 0L32.949 0L21.953 0L21.953 -4.199L28.184 -4.199L25.078 -6.836L22.48 -20.957L28.516 -20.957L31.113 -4.199L32.715 -4.199Q36.113 -4.199 36.113 -7.441L36.113 -7.441L36.113 -20.957L41.914 -20.957M66.133 -20.957L66.133 -9.316Q66.133 0 56.777 0L56.777 0L53.262 0L53.262 5L47.461 5L47.461 -10.918L53.262 -12.715L53.262 -4.004L55.566 -4.004Q58.086 -4.004 59.189 -5.166Q60.293 -6.328 60.293 -9.004L60.293 -9.004L60.293 -16.758L46.855 -16.758L46.855 -20.957L66.133 -20.957M84.434 -9.355L91.445 0L84.805 0L77.09 -10.762L74.805 0L69.043 0L72.207 -13.086L75.41 -13.086L69.531 -20.957L76.211 -20.957L82.715 -11.992L84.805 -20.957L90.488 -20.957L87.48 -9.355L84.434 -9.355M110.898 -20.957L110.898 -8.125Q110.898 0 102.324 0L102.324 0L96.777 0L96.777 -4.199L101.133 -4.199Q103.496 -4.199 104.375 -5.234L104.375 -5.234Q105.098 -6.074 105.098 -8.008L105.098 -8.008L105.098 -16.758L93.77 -16.758L93.77 -25.957L99.57 -25.957L99.57 -20.957L110.898 -20.957M139.609 -20.957L139.609 0L133.809 0L133.809 -16.758L123.77 -16.758L123.77 -20.957L139.609 -20.957M164.18 -20.957L164.18 -8.516Q164.18 -4.648 161.855 -2.324Q159.531 0 155.215 0L155.215 0L144.219 0L144.219 -4.199L150.449 -4.199L147.344 -6.836L144.746 -20.957L150.781 -20.957L153.379 -4.199L154.98 -4.199Q158.379 -4.199 158.379 -7.441L158.379 -7.441L158.379 -20.957L164.18 -20.957M178.086 -20.957L178.086 -9.355L172.285 -7.637L172.285 -16.758L168.125 -16.758L168.125 -20.957L178.086 -20.957M192.031 -20.957L192.031 -9.355L186.23 -7.637L186.23 -16.758L182.07 -16.758L182.07 -20.957L192.031 -20.957M210.527 -9.355L217.539 0L210.898 0L203.184 -10.762L200.898 0L195.137 0L198.301 -13.086L201.504 -13.086L195.625 -20.957L202.305 -20.957L208.809 -11.992L210.898 -20.957L216.582 -20.957L213.574 -9.355L210.527 -9.355" fill="#3E3210"/></svg></div>
+    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>Back</button><h2 class="sten" dir="ltr">Your locker</h2></div>
     <p class="lead" id="fcode-to"></p>
     <input class="in pin" id="fcode" inputmode="numeric" autocomplete="one-time-code" maxlength="5" placeholder="•••••" data-focus>
     <p class="err" id="fcode-err"></p>
-    <button class="btn" id="fcode-go">ווייטער</button>
-    <button class="link" id="fcode-again" type="button">שיקט נאכאמאל</button>
+    <button class="btn" id="fcode-go">Next</button>
+    <button class="link" id="fcode-again" type="button">Send again</button>
   </section>
   <section class="step panel" id="s-fpick" hidden>
-    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><svg class="st" role="img" aria-label="קלייבט אויס דעם לאקער" viewBox="-2 -24.8 413.9 36.8" style="aspect-ratio:11.2473"><path d="M17.344 -20.957L17.344 0L11.543 0L11.543 -16.758L1.504 -16.758L1.504 -20.957L17.344 -20.957M41.914 -20.957L41.914 -8.516Q41.914 -4.648 39.59 -2.324Q37.266 0 32.949 0L32.949 0L21.953 0L21.953 -4.199L28.184 -4.199L25.078 -6.836L22.48 -20.957L28.516 -20.957L31.113 -4.199L32.715 -4.199Q36.113 -4.199 36.113 -7.441L36.113 -7.441L36.113 -20.957L41.914 -20.957M66.133 -20.957L66.133 -9.316Q66.133 0 56.777 0L56.777 0L53.262 0L53.262 5L47.461 5L47.461 -10.918L53.262 -12.715L53.262 -4.004L55.566 -4.004Q58.086 -4.004 59.189 -5.166Q60.293 -6.328 60.293 -9.004L60.293 -9.004L60.293 -16.758L46.855 -16.758L46.855 -20.957L66.133 -20.957M84.434 -9.355L91.445 0L84.805 0L77.09 -10.762L74.805 0L69.043 0L72.207 -13.086L75.41 -13.086L69.531 -20.957L76.211 -20.957L82.715 -11.992L84.805 -20.957L90.488 -20.957L87.48 -9.355L84.434 -9.355M110.898 -20.957L110.898 -8.125Q110.898 0 102.324 0L102.324 0L96.777 0L96.777 -4.199L101.133 -4.199Q103.496 -4.199 104.375 -5.234L104.375 -5.234Q105.098 -6.074 105.098 -8.008L105.098 -8.008L105.098 -16.758L93.77 -16.758L93.77 -25.957L99.57 -25.957L99.57 -20.957L110.898 -20.957M145.039 -13.125L145.039 0L125.605 0L125.605 -14.316L128.242 -16.758L124.648 -16.758L124.648 -20.957L137.09 -20.957Q141.367 -20.957 143.281 -18.926L143.281 -18.926Q145.039 -17.031 145.039 -13.125L145.039 -13.125M131.406 -4.199L139.258 -4.199L139.258 -13.965Q139.258 -15.449 138.652 -16.104Q138.047 -16.758 136.523 -16.758L136.523 -16.758L131.406 -16.758L131.406 -4.199M169.609 -20.957L169.609 -8.516Q169.609 -4.648 167.285 -2.324Q164.961 0 160.645 0L160.645 0L149.648 0L149.648 -4.199L155.879 -4.199L152.773 -6.836L150.176 -20.957L156.211 -20.957L158.809 -4.199L160.41 -4.199Q163.809 -4.199 163.809 -7.441L163.809 -7.441L163.809 -20.957L169.609 -20.957M192.031 -20.957L192.031 -16.758L189.512 -16.758L189.512 0L183.672 0L183.672 -16.758L173.672 -16.758L173.672 -20.957L192.031 -20.957M226.699 -20.957L226.699 -8.516Q226.699 -4.609 224.531 -2.363L224.531 -2.363Q222.227 0 217.988 0L217.988 0L214.219 0Q209.98 0 208.223 -1.875L208.223 -1.875Q206.66 -3.555 206.66 -7.52L206.66 -7.52L206.66 -14.434L209.219 -16.758L205.82 -16.758L205.82 -20.957L226.699 -20.957M220.898 -7.637L220.898 -7.637L220.898 -16.758L212.461 -16.758L212.461 -7.031Q212.461 -5.527 213.037 -4.863Q213.613 -4.199 215.254 -4.199L215.254 -4.199L217.539 -4.199Q220.898 -4.199 220.898 -7.637M240.449 -20.957L240.449 -9.355L234.648 -7.637L234.648 -16.758L230.488 -16.758L230.488 -20.957L240.449 -20.957M254.59 -20.957L254.59 0L248.789 0L248.789 -16.758L244.629 -16.758L244.629 -20.957L254.59 -20.957M273.301 -9.355L280.313 0L273.672 0L265.957 -10.762L263.672 0L257.91 0L261.074 -13.086L264.277 -13.086L258.398 -20.957L265.078 -20.957L271.582 -11.992L273.672 -20.957L279.355 -20.957L276.348 -9.355L273.301 -9.355M313.223 -20.957L313.223 -9.316Q313.223 0 303.262 0L303.262 0L293.418 0L292.422 -20.957L298.262 -20.957L298.945 -4.199L303.066 -4.199Q307.383 -4.199 307.383 -8.398L307.383 -8.398L307.383 -16.758L302.344 -16.758L302.344 -20.957L313.223 -20.957M335.859 -4.199L335.859 0L317.813 0L317.813 -4.199L327.852 -4.199L327.852 -16.758L318.008 -16.758L318.008 -20.957L333.652 -20.957L333.652 -4.199L335.859 -4.199M348.594 -20.957L348.594 -9.355L342.793 -7.637L342.793 -16.758L338.633 -16.758L338.633 -20.957L348.594 -20.957M362.539 -20.957L362.539 -9.355L356.738 -7.637L356.738 -16.758L352.578 -16.758L352.578 -20.957L362.539 -20.957M384.063 -20.957L384.063 -8.125Q384.063 0 375.488 0L375.488 0L369.941 0L369.941 -4.199L374.297 -4.199Q376.66 -4.199 377.539 -5.234L377.539 -5.234Q378.262 -6.074 378.262 -8.008L378.262 -8.008L378.262 -16.758L366.934 -16.758L366.934 -25.957L372.734 -25.957L372.734 -20.957L384.063 -20.957M407.5 -20.957L407.5 -9.316Q407.5 0 398.145 0L398.145 0L394.629 0L394.629 5L388.828 5L388.828 -10.918L394.629 -12.715L394.629 -4.004L396.934 -4.004Q399.453 -4.004 400.557 -5.166Q401.66 -6.328 401.66 -9.004L401.66 -9.004L401.66 -16.758L388.223 -16.758L388.223 -20.957L407.5 -20.957" fill="#3E3210"/></svg></div>
+    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>Back</button><h2 class="sten" dir="ltr">Choose the locker</h2></div>
     <div id="fpick-list"></div>
   </section>
   <section class="step panel" id="s-main" hidden>
-    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button></div>
+    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>Back</button></div>
     <p class="demo" hidden>Test mode — nothing will be charged</p>
     <p class="who" id="who" dir="auto" style="text-align:center;margin:0 0 2px"></p>
     <p class="cap">אייער לאקער פון פאריגן יאר</p>
-    <div class="tags"><div class="tagb"><small>לאקער</small><b id="lk" dir="ltr"></b></div><div class="tagb"><small id="yr"></small><b id="pr" dir="ltr"></b></div></div>
+    <div class="tags"><div class="tagb"><small>Locker</small><b id="lk" dir="ltr"></b></div><div class="tagb"><small id="yr"></small><b id="pr" dir="ltr"></b></div></div>
     <div id="more" hidden>
       <p class="hint" style="margin-top:0">איר האט נאך לאקערס. וועלכע ווילט איר אויך נאכמאל ארויס נעמען?</p>
       <div id="more-list"></div>
     </div>
     <p class="cap" id="when"></p>
     <button class="btn" id="keep"></button>
-    <button class="btn lt" id="nope">איך דארף אים נישט מער</button>
+    <button class="btn lt" id="nope">I don't need this locker</button>
     <p class="hint" style="text-align:center">דער לאקער בלייבט אייערס ווען איר באצאלט.</p>
   </section>
   <section class="step panel" id="s-pay" hidden>
-    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>צוריק</button><span class="who">לאקער <bdi dir="ltr" id="lk2"></bdi></span></div>
+    <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>Back</button><span class="who">Locker <bdi dir="ltr" id="lk2"></bdi></span></div>
     <p class="demo" hidden>Test mode — nothing will be charged</p>
     <div id="bal" hidden>
       <p class="hint" style="margin-top:0">איר זענט אויך נאך שולדיג דאס. אויב איר ווילט, קענט איר עס באצאלן מיט׳ן לאקער.</p>
       <div id="bal-list"></div>
       <div id="bal-how" hidden>
-        <div class="seg"><button type="button" id="h-now" class="on">אלעס היינט</button><button type="button" id="h-mon">יעדן חודש א טייל</button></div>
+        <div class="seg"><button type="button" id="h-now" class="on">All at once</button><button type="button" id="h-mon">Monthly</button></div>
         <div id="mon-row" hidden><select class="in" id="months"></select><p class="cap" id="permo" style="margin-top:6px"></p></div>
       </div>
     </div>
     <div class="sum2" id="sum"></div>
-    <label class="f">וויאזוי ווילט איר באצאלן?</label>
+    <label class="f">How would you like to pay?</label>
     <div class="ways">
-      <button class="way" id="w-charity" data-w="charity" type="button"><b>צדקה קארד</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
-      <button class="way" id="w-card" data-w="card" type="button"><b>קרעדיט קארד</b><small dir="ltr">Credit card</small></button>
+      <button class="way" id="w-charity" data-w="charity" type="button"><b>Charity card</b><small dir="ltr">OJC · Matbia · Pledger · Donors Fund</small></button>
+      <button class="way" id="w-card" data-w="card" type="button"><b>Credit card</b><small dir="ltr">Visa · Mastercard · Amex · Discover</small></button>
     </div>
     <div id="f-charity" hidden>
       <div class="cardf">
-        <div class="n"><label class="f" for="cc-num">קארד נומער</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
+        <div class="n"><label class="f" for="cc-num">Card number</label><input class="in ltr" id="cc-num" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div>
         <div><label class="f" for="cc-exp">Exp (MM/YY)</label><input class="in ltr" id="cc-exp" inputmode="numeric" autocomplete="off" placeholder="MM/YY"></div>
-        <div><label class="f" for="cc-cvv">CVV (אויב דא)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
+        <div><label class="f" for="cc-cvv">CVV (if any)</label><input class="in ltr" id="cc-cvv" inputmode="numeric" autocomplete="off" placeholder="123"></div>
       </div>
     </div>
     <p class="hint" id="f-cardlink" hidden>מיר שיקן אייך צו Donor Fuse, דארט באצאלט איר מיט א קרעדיט קארד. דער לאקער ווערט אייערס ווען ס׳איז באצאלט.</p>
     <div id="f-card" hidden dir="ltr">
       <label class="f">Card number</label><div class="hf" id="CrecitCardNumberId"></div>
-      <div class="cardf"><div><label class="f">Expiry</label><div class="hf" id="expDateId"></div></div><div><label class="f">CVV</label><div class="hf" id="cvvId"></div></div></div>
+      <div class="cardf"><div><label class="f">Exp (MM/YY)</label><div class="hf" id="expDateId"></div></div><div><label class="f">CVV</label><div class="hf" id="cvvId"></div></div></div>
     </div>
     <p class="err" id="perr"></p>
     <button class="btn" id="go" hidden></button>
@@ -306,11 +309,11 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
   <section class="step panel" id="s-done" hidden style="text-align:center">
     <div class="mark"><svg class="v" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><svg class="w" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
     <h2 id="d-h" style="margin:0 0 8px;font-size:22px"></h2><p id="d-m" style="margin:0;font-size:15.5px;line-height:1.6"></p><p id="d-ref" class="cap" style="margin-top:8px;direction:ltr"></p>
-    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">Done</a>
   </section>
   <section class="step panel" id="s-closed" hidden>
     <p class="lead" id="closed-msg"></p>
-    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">צוריק צום שול סייט</a>
+    <a class="btn lt" href="/" style="text-decoration:none;text-align:center">Done</a>
   </section>
 </main>
 <footer dir="ltr">
@@ -318,6 +321,6 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
   <p class="links"><a href="/">cascadeshul.org</a> · <a href="/privacy.html">Privacy policy</a></p>
 </footer>
 <script src="/app/core.js?v=0f27aa30"></script>
-<script src="/app/lockers.js?v=e8d2a13b"></script>
+<script src="/app/lockers.js?v=e37455dc"></script>
 </body>
 </html>

@@ -17,10 +17,10 @@
     var p = $('ph').value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
     if (p.length !== 10) return err('ph-err', 'ביטע לייגט אריין א גאנצן טעלעפאן נומער (10 ציפערן).');
     B.phone = p; err('ph-err', '');
-    C.busy(this, true, 'א מאמענט...');
+    C.busy(this, true, 'One moment...');
     try { got(await C.post('/api/bill/lookup', { phone: p })); }
     catch (e) { err('ph-err', e.message); }
-    C.busy(this, false, 'ווייטער');
+    C.busy(this, false, 'Next');
   };
   $('ph').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('ph-go').click(); });
 
@@ -47,10 +47,10 @@
   $('code').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 5); if (this.value.length === 5) $('code-go').click(); });
   $('code-go').onclick = async function () {
     var c = $('code').value; if (c.length !== 5) return err('code-err', 'דער קאוד האט 5 ציפערן.');
-    C.busy(this, true, 'א מאמענט...');
+    C.busy(this, true, 'One moment...');
     try { found(await C.post('/api/bill/verify', { phone: B.phone, code: c })); }
     catch (e) { err('code-err', e.message); $('code').value = ''; }
-    C.busy(this, false, 'ווייטער');
+    C.busy(this, false, 'Next');
   };
   $('code-again').onclick = function () { $('pin-to').textContent = String(B.to).slice(-4); C.show('s-pin'); };
 
@@ -88,7 +88,7 @@
   function selShow() {
     var c = cap(), n = B.sel.length;
     $('bal-items').querySelectorAll('button.item').forEach(function (b) { b.classList.toggle('on', B.sel.indexOf(b.dataset.id) >= 0); });
-    $('pay-full').innerHTML = (n ? 'באצאלן וואס איר האט אויסגעקליבן' : 'באצאלן אלעס') + '<small dir="ltr">$' + money(c) + '</small>';
+    $('pay-full').innerHTML = (n ? 'Pay selected' : 'Pay all') + '<small dir="ltr">$' + money(c) + '</small>';
     $('other-wrap').hidden = !(c > 1);
     $('pay-month').hidden = !months(c).length;
     err('bal-err', '');
@@ -107,13 +107,13 @@
   $('pay-month').onclick = function () {
     B.amount = cap();
     $('plan-amt').textContent = money(B.amount);
-    $('plan-list').innerHTML = months(B.amount).map(function (n) { return '<button class="row" data-n="' + n + '"><span>' + n + ' חדשים</span><b>$' + money(Math.round(B.amount / n * 100) / 100) + ' א חודש</b></button>'; }).join('');
+    $('plan-list').innerHTML = months(B.amount).map(function (n) { return '<button class="row" data-n="' + n + '"><span>' + n + ' months</span><b>$' + money(Math.round(B.amount / n * 100) / 100) + ' a month</b></button>'; }).join('');
     $('plan-list').querySelectorAll('button').forEach(function (b) { b.onclick = function () { B.months = +b.dataset.n; cardOpen(); }; });
     C.show('s-plan');
   };
 
   /* 6 - the charity card */
-  function payLabel() { return B.months ? 'באצאלן \u2066$' + money(Math.round(B.amount / B.months * 100) / 100) + '\u2069 היינט' : 'באצאלן \u2066$' + money(B.amount) + '\u2069'; }
+  function payLabel() { return B.months ? 'Pay today \u2066$' + money(Math.round(B.amount / B.months * 100) / 100) + '\u2069' : 'Pay \u2066$' + money(B.amount) + '\u2069'; }
   function cardOpen() {
     C.cardClear('cc'); err('cc-err', '');
     $('cc-what').textContent = B.months ? '$' + money(Math.round(B.amount / B.months * 100) / 100) + ' יעדן חודש, ' + B.months + ' חדשים' : B.m.name;
@@ -128,7 +128,7 @@
   $('cc-go').onclick = async function () {
     var c = C.card('cc'); if (WAYS.way === 'charity' && !c.ok) return;
     if (WAYS.way === 'charity' && C.bankCard(c.number)) { C.cardClear('cc'); this.disabled = true; return err('cc-err', 'דאס איז א באנק קארד, נישט קיין צדקה קארד. דא גייט נאר א צדקה קארד.'); }
-    C.busy(this, true, 'א מאמענט...');
+    C.busy(this, true, 'One moment...');
     try {
       var pay = await WAYS.payload();
       var j = await C.post('/api/bill/charge', Object.assign({ target: { kind: 'bill', id: B.m.id, pledges: B.sel.length ? B.sel : undefined }, amount: B.amount, bill: B.token, months: B.months || undefined }, pay));
@@ -141,14 +141,14 @@
   function result(j) {
     var ok = j.state === 'approved', r = $('s-result');
     r.classList.toggle('bad', !ok);
-    $('res-h').textContent = ok ? 'א שיינעם דאנק!' : j.state === 'unclear' ? 'מיר ווייסן נישט צי ס׳איז דורכגעגאנגען' : 'די קארד איז נישט דורכגעגאנגען';
+    $('res-h').textContent = ok ? 'Paid — thank you!' : j.state === 'unclear' ? 'Please call the office' : 'Not approved';
     var b = +j.balance || 0;
     $('res-m').innerHTML = ok
       ? (j.planIssue ? 'מיר האבן באקומען <b>$' + money(B.amount) + '</b>. ביטע רעדט מיט׳ן אפיס וועגן די אנדערע חדשים.'
         : j.plan ? '<b>$' + money(j.plan.per) + '</b> יעדן חודש, ' + j.plan.months + ' חדשים. דער ערשטער חודש איז שוין באצאלט.'
           : 'מיר האבן באקומען <b>$' + money(B.amount) + '</b>.' + (b > 0 ? '<br>איר זענט נאך שולדיג <b>$' + money(b) + '</b>.' : ''))
       : esc(C.yi(j.message) || (j.state === 'unclear' ? 'ביטע רעדט מיט׳ן אפיס איידער איר באצאלט נאכאמאל.' : 'ביטע פרובירט נאכאמאל, אדער מיט אן אנדערע קארד.'));
-    $('res-ref').textContent = ok && (j.ref || j.masked) ? [j.ref ? 'Ref ' + j.ref : '', j.masked || ''].join('  ').trim() : '';
+    $('res-ref').textContent = ok && (j.ref || j.masked) ? [j.ref ? 'Confirmation: ' + j.ref : '', j.masked || ''].join('  ').trim() : '';
     $('res-again').hidden = ok || j.state === 'unclear';
     C.show('s-result');
   }

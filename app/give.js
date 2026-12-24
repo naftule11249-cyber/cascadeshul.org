@@ -54,7 +54,7 @@
     $('amt-list').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', !$('amt-other').value && b.querySelector('b').textContent === '$' + fmt(G.amount) && (b.querySelector('span') ? b.querySelector('span').textContent : '') === G.tier); });
     $('day-wrap').hidden = !isDay();
     $('amt-go').disabled = !(G.amount >= (CFG.minAmount || 1));
-    $('amt-go').textContent = G.amount ? 'ווייטער · \u2066$' + money(G.amount) + '\u2069' : 'ווייטער';
+    $('amt-go').textContent = G.amount ? 'Next · \u2066$' + money(G.amount) + '\u2069' : 'Next';
     err('amt-err', '');
   }
   (function () { var t = new Date(); $('day').min = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); })();
@@ -74,7 +74,7 @@
     err('who-err', ''); cardOpen();
   };
 
-  function payLabel() { return 'געבן $' + money(G.amount); }
+  function payLabel() { return 'Give $' + money(G.amount); }
   function cardOpen() {
     C.cardClear('cc'); err('cc-err', '');
     $('cc-what').textContent = G.fund.name + (G.tier ? ' · ' + G.tier + (G.day ? ' – ' + G.day : '') : '');
@@ -89,7 +89,7 @@
   $('cc-go').onclick = async function () {
     var c = C.card('cc'); if (WAYS.way === 'charity' && !c.ok) return;
     if (WAYS.way === 'charity' && C.bankCard(c.number)) { C.cardClear('cc'); this.disabled = true; return err('cc-err', 'דאס איז א באנק קארד, נישט קיין צדקה קארד. דא גייט נאר א צדקה קארד.'); }
-    C.busy(this, true, 'א מאמענט...');
+    C.busy(this, true, 'One moment...');
     try {
       var pay = await WAYS.payload();
       var j = await C.post('/api/give/charge', Object.assign({ target: { kind: 'fund', id: G.fund.id }, amount: G.amount, tier: G.day ? (G.tier + ' – ' + G.day).slice(0, 40) : G.tier, donor: { name: $('who-name').value.trim(), phone: $('who-phone').value } }, pay));
@@ -101,11 +101,11 @@
   function result(j) {
     var ok = j.state === 'approved';
     $('s-result').classList.toggle('bad', !ok);
-    $('res-h').textContent = ok ? 'יישר כח!' : j.state === 'unclear' ? 'מיר ווייסן נישט צי ס׳איז דורכגעגאנגען' : 'די קארד איז נישט דורכגעגאנגען';
+    $('res-h').textContent = ok ? 'Thank you!' : j.state === 'unclear' ? 'Please call the office' : 'Not approved';
     $('res-m').innerHTML = ok
       ? 'מיר האבן באקומען אייער נדבה פון <b>$' + money(G.amount) + '</b>' + (G.tier ? ' <b>(' + esc(G.tier + (G.day ? ' – ' + G.day : '')) + ')</b>' : '') + ' פאר <b>' + esc(G.fund.name) + '</b>.<br>תזכו למצוות!'
       : esc(C.yi(j.message) || (j.state === 'unclear' ? 'ביטע רעדט מיט׳ן אפיס איידער איר גיט נאכאמאל.' : 'ביטע פרובירט נאכאמאל, אדער מיט אן אנדערע קארד.'));
-    $('res-ref').textContent = ok && (j.ref || j.masked) ? [j.ref ? 'Ref ' + j.ref : '', j.masked || ''].join('  ').trim() : '';
+    $('res-ref').textContent = ok && (j.ref || j.masked) ? [j.ref ? 'Confirmation: ' + j.ref : '', j.masked || ''].join('  ').trim() : '';
     $('res-again').hidden = ok || j.state === 'unclear';
     C.show('s-result');
   }
