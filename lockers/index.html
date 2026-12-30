@@ -113,6 +113,10 @@ body:has(.stage) footer{margin-top:auto}
 .who{font-weight:600;font-size:16px;color:var(--brown)}
 p.lead{margin:0 0 14px;font-size:15.5px;color:var(--brown)}
 p.hint,.hint{margin:12px 0 8px;font-size:13.5px;color:var(--muted)}
+.nlink{display:block;width:100%;background:none;border:0;font:inherit;font-size:15px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:12px 0 2px;cursor:pointer}
+textarea.in{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border:1px solid #DCD3B4;border-radius:12px;background:#FFFEFA;color:var(--brown);outline:none;resize:vertical}
+textarea.in:focus{border-color:var(--gold)}
+.nok{color:#2E7D46!important;font-weight:600;text-align:center}
 label.f{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 6px}
 input.in{width:100%;font:inherit;font-size:19px;padding:13px 14px;border:1px solid #DCD3B4;border-radius:12px;background:#FFFEFA;color:var(--brown);outline:none}
 input.in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(154,132,36,.15)}
@@ -271,6 +275,16 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
     <button class="btn" id="keep"></button>
     <button class="btn lt" id="nope">I don't need this locker</button>
     <p class="hint" style="text-align:center">דער לאקער בלייבט אייערס ווען איר באצאלט.</p>
+    <div id="nb">
+      <button class="nlink" id="n-open" type="button" dir="rtl">עפעס שטימט נישט? שרייבט פאר די אפיס</button>
+      <div id="n-box" hidden>
+        <p class="hint" dir="rtl" style="text-align:center">למשל: דער לאקער נומער שטימט נישט, אדער א חוב איז אנדערש</p>
+        <textarea class="in" id="n-text" maxlength="500" dir="auto" rows="3"></textarea>
+        <p class="err" id="n-err"></p>
+        <button class="btn lt" id="n-send" type="button">שיקן פאר די אפיס</button>
+      </div>
+      <p class="hint nok" id="n-done" dir="rtl" hidden>באקומען – די אפיס וועט זיך מעלדן</p>
+    </div>
   </section>
   <section class="step panel" id="s-pay" hidden>
     <div class="bar"><button class="bk" type="button" onclick="CS.back()"><svg viewBox="0 0 24 24"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>Back</button><span class="who">Locker <bdi dir="ltr" id="lk2"></bdi></span></div>
@@ -321,6 +335,6 @@ input.pin{font-size:28px;text-align:center;letter-spacing:.5em;direction:ltr}
   <p class="links"><a href="/">cascadeshul.org</a> · <a href="/privacy.html">Privacy policy</a></p>
 </footer>
 <script src="/app/core.js?v=0f27aa30"></script>
-<script src="/app/lockers.js?v=e37455dc"></script>
+<script src="/app/lockers.js?v=4b0796ac"></script>
 </body>
 </html>

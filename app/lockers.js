@@ -22,9 +22,20 @@
     if (!r.ok) { var x = new Error(C.yi(j.error) || 'ס׳איז עפעס נישט גוט געגאנגען. ביטע פרובירט נאכאמאל.'); x.status = r.status; throw x; }
     return j;
   }
+  // 30 Dec 2026 his ask: a note to the office (wrong locker number, a balance that is different) - with or without paying
+  function noteReset() { $('n-open').hidden = false; $('n-box').hidden = true; $('n-done').hidden = true; $('n-text').value = ''; $('n-send').disabled = false; $('n-err').textContent = ''; }
+  $('n-open').onclick = function () { $('n-open').hidden = true; $('n-box').hidden = false; $('n-text').focus(); };
+  $('n-send').onclick = async function () {
+    var t = $('n-text').value.trim(); $('n-err').textContent = '';
+    if (t.length < 2) { $('n-err').textContent = 'ביטע שרייבט וואס שטימט נישט.'; return; }
+    $('n-send').disabled = true;
+    try { await api('note', { note: t, from: 'link' }); $('n-box').hidden = true; $('n-done').hidden = false; }
+    catch (e) { $('n-err').textContent = e.message; $('n-send').disabled = false; }
+  };
   function done(kind, title, text, ref) {
     var s = $('s-done'); s.className = 'step panel ' + kind;
     $('d-h').textContent = title; $('d-m').innerHTML = text; $('d-ref').textContent = ref || '';
+    var nb = $('nb'); if (kind === 'ok' && V) $('d-ref').after(nb); else if (nb.parentNode === s) $('s-main').appendChild(nb);
     C.show('s-done');
   }
   var callLine = function () { return V && V.phone ? '<br><span dir="ltr">' + esc(V.phone) + '</span>' : ''; };
@@ -58,6 +69,7 @@
     $('w-card').hidden = !(V.ways.card || LINK); $('w-charity').hidden = !V.ways.charity || BILLED;
     if (V.cardWaiting && V.cardWaiting.length) $('when').innerHTML += '<br><span>אויב איר האט שוין באצאלט מיט א קרעדיט קארד, קען עס נעמען א פאר מינוט ביז עס ווייזט זיך דא.</span>';
     drawBal();
+    noteReset(); $('s-main').appendChild($('nb'));
     C.show('s-main');
   }
 
